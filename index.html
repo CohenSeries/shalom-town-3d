@@ -3,22 +3,42 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Cohen's Universe v1.7 Screenshot Fixes — Shalom Town + Intro Biblical Grammar Pie Piece 2 + Cluster Dual · Cohen Series</title>
-    <meta
-      name="description"
-      content="Cohen's Universe v0.8 Feast Day Cards — cinematic study intro, bigger free-roam Shalom Town with enterable interiors (Letter Art Museum with 5 galleries, movie theater, hangar), Ancient Ruins climb-and-treasure exploration, Level 1 Gate of the First Letter and Level 2 Bet missions earning companions and mystery cards, Cluster Dual with wrist-device Duel on a lit board, and an interactive translucent Bible open at Genesis 1:1 (KJV 1769). Be a light. Be saved. Progress saves only in your browser; no personal data is collected."
-    />
+    <title>Cohen's Universe v1.9 — Shalom Town Biblical Hebrew Adventure · Cohen Series</title>
+    <meta name="description" content="Explore Shalom Town, earn the 22 Hebrew letters as allies across 23 levels, collect Feast Day Cards, open the translucent Bible at Genesis 1:1 (KJV 1769), and duel earned cards in Cluster Dual. Be a light. Be saved. No account; progress saves only on your device." />
     <meta name="theme-color" content="#07141d" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Cohen's Universe" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="./assets/icons/icon-192.png" sizes="192x192" type="image/png" />
+    <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" sizes="180x180" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cohen Series" />
+    <meta property="og:title" content="Cohen's Universe — Shalom Town Biblical Hebrew Adventure" />
+    <meta property="og:description" content="23 levels Alef to Tav, letter companions, Feast Day Cards, translucent Bible, and Cluster Dual. Be a light. Be saved." />
+    <meta property="og:image" content="./assets/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Cohen's Universe — translucent Bible concept render with gold lettering" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Cohen's Universe — Shalom Town" />
+    <meta name="twitter:description" content="Learn Biblical Hebrew through 23 letter levels, companions, feast cards, and Cluster Dual." />
+    <meta name="twitter:image" content="./assets/og-image.png" />
     <link rel="stylesheet" href="./assets/app.css" />
   </head>
   <body>
-    <div id="root"></div>
-    <noscript>
-      <p style="font-family: system-ui, sans-serif; padding: 1rem">
-        Shalom Town 3D needs JavaScript enabled to play. “Be a light. Be saved.”
-      </p>
-    </noscript>
+    <div id="root">
+      <main style="min-height:100dvh;display:flex;align-items:center;justify-content:center;background:#071a24;color:#eef7fa;font-family:system-ui,sans-serif;padding:1rem;text-align:center">
+        <div>
+          <p style="font-size:2rem;margin:0" aria-hidden="true">✡</p>
+          <h1 style="color:#f2c94c;margin:.4rem 0">Cohen's Universe</h1>
+          <p role="status">Loading Shalom Town… “Be a light. Be saved.”</p>
+        </div>
+      </main>
+    </div>
+    <noscript><p style="font-family:system-ui,sans-serif;padding:1rem">Shalom Town 3D needs JavaScript enabled to play. “Be a light. Be saved.”</p></noscript>
     <script type="module" src="./assets/app.js"></script>
   </body>
 </html>
