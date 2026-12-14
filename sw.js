@@ -1,6 +1,6 @@
-// Cohen's Universe v2.13 service worker — versioned cache, no mixing builds.
+// Cohen's Universe v2.14 service worker — versioned cache, no mixing builds.
 // Bump CACHE every release; activate deletes every older cache.
-const CACHE = "cohens-universe-v2.13";
+const CACHE = "cohens-universe-v2.14";
 const CORE = ["./", "./index.html", "./assets/app.js", "./assets/app.css", "./favicon.svg", "./manifest.webmanifest", "./assets/icons/icon-192.png", "./assets/icons/icon-512.png"];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(CORE)).then(() => self.skipWaiting()));
