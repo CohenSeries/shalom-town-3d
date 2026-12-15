@@ -1,13 +1,19 @@
-// Cohen's Universe v2.36 service worker — versioned cache, no mixing builds.
+// Cohen's Universe v2.37 service worker — versioned cache, no mixing builds.
 // Bump CACHE every release; activate deletes older shell caches.
 // v2.30: Bible volumes keep their own persistent cache (cohens-bible-v2, bumped so corrected volumes replace stale cached ones)
 // so shell updates never force re-downloading volumes already read.
 // v2.24: never cache range/video/error responses (quota + 206 safety).
-const CACHE = "cohens-universe-v2.36";
+const CACHE = "cohens-universe-v2.37";
 const BIBLE_CACHE = "cohens-bible-v2";
 const CORE = ["./", "./index.html", "./assets/app.js", "./assets/app.css", "./favicon.svg", "./manifest.webmanifest", "./assets/icons/icon-192.png", "./assets/icons/icon-512.png"];
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => Promise.allSettled(CORE.map((u) => cache.add(u)))).then(() => self.skipWaiting())); // v2.36 one 404 never kills offline
+  // v2.37 critical shell must cache before this worker may replace a
+  // working offline version; optional icons may fail without blocking.
+  const CRITICAL = ["./index.html", "./assets/app.js", "./assets/app.css"];
+  event.waitUntil(caches.open(CACHE).then(async (cache) => {
+    await Promise.all(CRITICAL.map((u) => cache.add(u)));
+    await Promise.allSettled(CORE.filter((u) => !CRITICAL.includes(u)).map((u) => cache.add(u)));
+  }).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (event) => {
   event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== BIBLE_CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
