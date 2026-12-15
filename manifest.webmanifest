@@ -1,7 +1,7 @@
 {
-  "name": "Cohen's Universe \u2014 Shalom Town",
-  "short_name": "Cohen's Universe",
-  "description": "Biblical Hebrew adventure: 23 letter levels, companions, Feast Day Cards, complete translucent KJV interlinear Bible (66 books, 31,102 pages), Cluster Dual + 3D arena, Pie Duo dual screen. Be a light. Be saved.",
+  "name": "Pie Duo \u2014 Cohen Laban Universe inside",
+  "short_name": "Pie Duo",
+  "description": "Pie Duo parent platform: open the 3D model into a spatial environment. Cohen Laban Universe (23 levels, Cluster Dual), Bible Library, Ren Hebrew Academy, Theater, Feasts, Storehouse, AI Command and Identity are independent experiences inside. Be a light. Be saved.",
   "lang": "en",
   "start_url": "./index.html",
   "scope": "./",
