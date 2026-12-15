@@ -1,4 +1,4 @@
-# Pie Duo Architecture — v2.43
+# Pie Duo Architecture — v2.44
 
 Cohen correction (2026-12-15): **Pie OS goes INSIDE Pie Duo.** Pie OS is
 not the entire Pie Duo product.
@@ -31,7 +31,7 @@ separate plugin runtime).
 
 ## Pie OS responsibilities — honest status
 
-| Responsibility | Status in v2.43 |
+| Responsibility | Status in v2.44 |
 |---|---|
 | 3D interface & navigation | Live — spatial home, portals, search, Continue, keyboard |
 | Opening/closing transitions | Live — closed 3D model → opening → Pie OS home → fold, suspend/resume |
@@ -76,7 +76,7 @@ separate plugin runtime).
 
 ## Roadmap
 
-1. Phone-proof v2.43 feel (Cohen) — Continue, drag, town fps.
+1. Phone-proof v2.44 feel (Cohen) — Continue, drag, town fps.
 2. Enforced Pie host: per-Pie namespaced storage, permission checks,
    mounted suspend/resume for every experience.
 3. Files/communications/productivity Pie Experiences (local-first,
@@ -101,3 +101,7 @@ Used as reference for emblem, Pie OS tile layout and Universe world
 feel only. Its opaque silver-white exterior conflicts with Cohen's
 earlier translucent correction, so the clear translucent color-coded
 rule stays unless Cohen overrides it.
+
+## v2.44 crystal-gold poster hero
+
+Hero device matches Cohen crystal/gold poster + silver/gold castle-tile images and Gemini translucent dual-pane reference: crystal shell, gold hinge/trim, castle world left, glossy Pie OS tiles right, cross/book/lamp emblem, starfield. Tap world → Universe; tap tile → that Pie Experience in Pie OS. Exterior remains clear translucent color-coded (8 colors), not opaque silver-white. Concept only, no hardware specs promised.
