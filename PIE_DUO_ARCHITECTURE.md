@@ -1,6 +1,8 @@
-# Pie Duo Architecture — v2.46
+# Pie Duo Architecture — v2.47
 
-> **v2.46 Pie Duo DIGITAL device correction:** Pie Duo is a digital 3D device + interactive operating environment, **not a physical hardware product**. Hierarchy: Pie Duo → Pie OS → Cohen Series (identity/Hebrew/cards/achievements) → Cohen Laban Universe (native experience, also independent at `#/universe`) → other experiences. Two separately modelled, independently interactive screens; functional 0–180° hinge; CAD Rev D = reference geometry only. 60 QA suites.
+> **v2.47 two screens span the whole screen:** hero Pie Duo fills the viewport edge-to-edge on phone/tablet/computer (camera fit spans width in portrait, height in landscape; both displays fully tappable, nothing cropped). Brand/steps/open/controls overlay the stage — slim bottom dock, hinge/colors/desk setups in a collapsible Customize panel — they never shrink the screens. 61 QA suites.
+>
+> **v2.47 Pie Duo DIGITAL device correction:** Pie Duo is a digital 3D device + interactive operating environment, **not a physical hardware product**. Hierarchy: Pie Duo → Pie OS → Cohen Series (identity/Hebrew/cards/achievements) → Cohen Laban Universe (native experience, also independent at `#/universe`) → other experiences. Two separately modelled, independently interactive screens; functional 0–180° hinge; CAD Rev D = reference geometry only. 61 QA suites.
 
 
 
@@ -80,7 +82,7 @@ separate plugin runtime).
 
 ## Roadmap
 
-1. Phone-proof v2.46 feel (Cohen) — Continue, drag, town fps.
+1. Phone-proof v2.47 feel (Cohen) — Continue, drag, town fps.
 2. Enforced Pie host: per-Pie namespaced storage, permission checks,
    mounted suspend/resume for every experience.
 3. Files/communications/productivity Pie Experiences (local-first,
