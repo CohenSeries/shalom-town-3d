@@ -1,5 +1,5 @@
 {
-  "name": "Cohen's Universe — Shalom Town",
+  "name": "Cohen's Universe \u2014 Shalom Town",
   "short_name": "Cohen's Universe",
   "description": "Biblical Hebrew adventure: 23 letter levels, companions, Feast Day Cards, complete translucent KJV interlinear Bible (66 books, 31,102 pages), Cluster Dual. Be a light. Be saved.",
   "lang": "en",
@@ -9,14 +9,29 @@
   "orientation": "any",
   "background_color": "#07141d",
   "theme_color": "#07141d",
-  "categories": ["education", "games", "entertainment"],
-  "icons": [
-    { "src": "./assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "./assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "./assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  "categories": [
+    "education",
+    "games",
+    "entertainment"
   ],
-  "screenshots": [
-    { "src": "./store/screenshot-01-town.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Draft store composition — replace with device capture before submission" },
-    { "src": "./store/screenshot-02-bible.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Draft store composition — replace with device capture before submission" }
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

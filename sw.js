@@ -1,10 +1,10 @@
-// Cohen's Universe v2.29 service worker — versioned cache, no mixing builds.
+// Cohen's Universe v2.30 service worker — versioned cache, no mixing builds.
 // Bump CACHE every release; activate deletes older shell caches.
-// v2.29: Bible volumes keep their own persistent cache (cohens-bible-v1)
+// v2.30: Bible volumes keep their own persistent cache (cohens-bible-v2, bumped so corrected volumes replace stale cached ones)
 // so shell updates never force re-downloading volumes already read.
 // v2.24: never cache range/video/error responses (quota + 206 safety).
-const CACHE = "cohens-universe-v2.29";
-const BIBLE_CACHE = "cohens-bible-v1";
+const CACHE = "cohens-universe-v2.30";
+const BIBLE_CACHE = "cohens-bible-v2";
 const CORE = ["./", "./index.html", "./assets/app.js", "./assets/app.css", "./favicon.svg", "./manifest.webmanifest", "./assets/icons/icon-192.png", "./assets/icons/icon-512.png"];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(CORE)).then(() => self.skipWaiting()));
