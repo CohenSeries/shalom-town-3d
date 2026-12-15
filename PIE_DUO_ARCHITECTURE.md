@@ -1,10 +1,12 @@
-# Pie Duo Architecture — v2.48
+# Pie Duo Architecture — v2.49
 
-> **v2.48 bright front-facing start:** Cohen screenshot fix — screens render in front of bezel/shell (no blank gray), start pose front-facing open 168°, straight-on camera, no idle turn away; bright castle left + Pie OS tiles right, whole-screen span kept. 62 QA suites.
+> **v2.49 Pie OS inside the screens:** double-tap screen → Pie OS home, single tap tile opens it, no external Open/Enter button; dark-screen root cause (comment-swallowed panel.add) fixed, unlit bright screens. 63 QA suites.
 
-> **v2.48 two screens span the whole screen:** hero Pie Duo fills the viewport edge-to-edge on phone/tablet/computer (camera fit spans width in portrait, height in landscape; both displays fully tappable, nothing cropped). Brand/steps/open/controls overlay the stage — slim bottom dock, hinge/colors/desk setups in a collapsible Customize panel — they never shrink the screens. 62 QA suites.
+> **v2.49 bright front-facing start:** Cohen screenshot fix — screens render in front of bezel/shell (no blank gray), start pose front-facing open 168°, straight-on camera, no idle turn away; bright castle left + Pie OS tiles right, whole-screen span kept. 62 QA suites.
+
+> **v2.49 two screens span the whole screen:** hero Pie Duo fills the viewport edge-to-edge on phone/tablet/computer (camera fit spans width in portrait, height in landscape; both displays fully tappable, nothing cropped). Brand/steps/open/controls overlay the stage — slim bottom dock, hinge/colors/desk setups in a collapsible Customize panel — they never shrink the screens. 62 QA suites.
 >
-> **v2.48 Pie Duo DIGITAL device correction:** Pie Duo is a digital 3D device + interactive operating environment, **not a physical hardware product**. Hierarchy: Pie Duo → Pie OS → Cohen Series (identity/Hebrew/cards/achievements) → Cohen Laban Universe (native experience, also independent at `#/universe`) → other experiences. Two separately modelled, independently interactive screens; functional 0–180° hinge; CAD Rev D = reference geometry only. 62 QA suites.
+> **v2.49 Pie Duo DIGITAL device correction:** Pie Duo is a digital 3D device + interactive operating environment, **not a physical hardware product**. Hierarchy: Pie Duo → Pie OS → Cohen Series (identity/Hebrew/cards/achievements) → Cohen Laban Universe (native experience, also independent at `#/universe`) → other experiences. Two separately modelled, independently interactive screens; functional 0–180° hinge; CAD Rev D = reference geometry only. 62 QA suites.
 
 
 
@@ -84,7 +86,7 @@ separate plugin runtime).
 
 ## Roadmap
 
-1. Phone-proof v2.48 feel (Cohen) — Continue, drag, town fps.
+1. Phone-proof v2.49 feel (Cohen) — Continue, drag, town fps.
 2. Enforced Pie host: per-Pie namespaced storage, permission checks,
    mounted suspend/resume for every experience.
 3. Files/communications/productivity Pie Experiences (local-first,
