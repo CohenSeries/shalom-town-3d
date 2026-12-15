@@ -1,4 +1,4 @@
-// Pie Duo v2.42 service worker — versioned cache, no mixing builds.
+// Pie Duo v2.43 service worker — versioned cache, no mixing builds.
 // Bump CACHE every release; activate deletes older shell caches.
 // v2.42 feel-first: shell is CACHE-FIRST (instant start/Continue on
 // Cohen's phone — no 1.5MB re-download every load). Freshness is
@@ -9,7 +9,7 @@
 // v2.30: Bible volumes keep their own persistent cache (cohens-bible-v2)
 // so shell updates never force re-downloading volumes already read.
 // v2.24: never cache range/video/error responses (quota + 206 safety).
-const CACHE = "pie-duo-v2.42";
+const CACHE = "pie-duo-v2.43";
 const BIBLE_CACHE = "cohens-bible-v2";
 const CORE = ["./", "./index.html", "./assets/app.js", "./assets/app.css", "./favicon.svg", "./manifest.webmanifest", "./assets/icons/icon-192.png", "./assets/icons/icon-512.png"];
 self.addEventListener("install", (event) => {
@@ -46,7 +46,7 @@ self.addEventListener("fetch", (event) => {
     }));
     return;
   }
-  // v2.42 cache-first everything same-origin (shell + models + art):
+  // v2.43 cache-first everything same-origin (shell + models + art):
   // instant repeat loads; misses fetch once and are kept (bounded).
   // Navigations fall back to cached index for deep links/offline.
   event.respondWith(

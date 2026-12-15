@@ -1,0 +1,103 @@
+# Pie Duo Architecture — v2.43
+
+Cohen correction (2026-12-15): **Pie OS goes INSIDE Pie Duo.** Pie OS is
+not the entire Pie Duo product.
+
+## Hierarchy
+
+```text
+1. PIE DUO
+   Overarching physical + digital 3D platform / device concept
+   (translucent openable/closable model; CAD in ../pie-duo-cad/)
+   │
+2. PIE OS  (inside Pie Duo)
+   Operating system that powers and manages Pie Duo
+   │
+3. PIE EXPERIENCES  (inside Pie OS)
+   Applications, environments, interactive experiences
+   │
+4. COHEN LABAN UNIVERSE
+   One major Pie Experience inside Pie OS — not the entire platform
+   (beside Bible Library, Ren Hebrew Academy, Theater, Feasts,
+    Storehouse, AI Command, Identity; Creator/Spatial planned)
+```
+
+Removing Universe must leave Pie Duo + Pie OS + other experiences
+running. Universe gets no privileged access: same manifest/SDK shape
+as every Pie (name, permissions, entry, size mode
+widget/portal/full-immersion, agent tools, 2D fallback, declared
+sandbox bounds — declared architecture today, not yet an enforced
+separate plugin runtime).
+
+## Pie OS responsibilities — honest status
+
+| Responsibility | Status in v2.43 |
+|---|---|
+| 3D interface & navigation | Live — spatial home, portals, search, Continue, keyboard |
+| Opening/closing transitions | Live — closed 3D model → opening → Pie OS home → fold, suspend/resume |
+| Applications & independent environments | Live — manifest registry, hash routes `#/pie/<id>` |
+| AI agents (Ren, Claude, ChatGPT) | Ren inside Pie OS; Claude/ChatGPT/Gemini consulted through their own sites, not live inside, approval gates |
+| User accounts & security | Local identity/progress in browser + manual save code; no account/backend faked |
+| Gaming & entertainment | Live — Universe, Cluster Dual, Theater, Feasts |
+| Education & Cohen Academy | Live — Ren Hebrew Academy, Bible Library |
+| Marketplace & commerce | Storehouse enquiries only; no prices/checkout/payment |
+| Files, communications, productivity | Planned Pie Experiences — not built |
+| Cross-device synchronization | Responsive PWA + manual save code; cloud sync planned |
+| VR & spatial computing | WebXR entry in Universe settings (headset unverified); full spatial Pie OS planned |
+
+## Four implementation layers (mapped to hierarchy)
+
+1. **Pie Duo platform/device** — physical CAD concept + digital 3D
+   platform; WebGL today; foldable/WebXR/WebGPU/native are
+   device/render profiles. The folding device is one profile; it
+   does not limit the platform, and Pie OS is not the whole product.
+2. **Pie OS shell + services** — 3D interface, portals, input,
+   open/close lifecycle (launch/suspend/resume/close), local
+   identity/data, AI-agent roles, notifications (local feast choice).
+3. **Pie Experiences** — registered manifests; future apps and
+   entirely different virtual environments register here without
+   depending on Cohen Laban Universe.
+4. **Device/render** — phone web first; spatial/VR/native later,
+   each proven on real devices before claims.
+
+## CAD ↔ software integration
+
+- CAD package: `../pie-duo-cad/` — 53 separate components, articulated
+  hinge, STEP/STL/FBX/GLB/.blend, translucent Cohen-color materials.
+  That model is the **Pie Duo device** (level 1).
+- Opening the device (physical concept or 3D model on site) boots
+  **Pie OS** (level 2): hinge posture drives layout (closed glance →
+  peeking wake → book/tabletop → wide → flat multi-pane); controls
+  never sit across the hinge.
+- Screens show Pie OS; tiles launch **Pie Experiences** (level 3).
+- Hardware is concept prototype — not manufactured, safety-tested or
+  certified; no specs/price/supplier claimed. Software prototype on
+  existing devices first.
+
+## Roadmap
+
+1. Phone-proof v2.43 feel (Cohen) — Continue, drag, town fps.
+2. Enforced Pie host: per-Pie namespaced storage, permission checks,
+   mounted suspend/resume for every experience.
+3. Files/communications/productivity Pie Experiences (local-first,
+   child-safe: no public profiles/DMs/open chat by default).
+4. Accounts + cross-device sync only with legal/privacy gates
+   (entity, COPPA/children's notice, Terms/Privacy final).
+5. Marketplace checkout only after trademark, supplier, safety,
+   tax/refund gates; Storehouse stays enquiries-only until then.
+6. Spatial/VR Pie OS on a real headset; WebGPU/native profiles.
+7. Physical Pie Duo prototype only after software proves the need
+   and electrical/battery/radio/safety gates are met.
+
+Motto: "Be a light. Be saved." Cross/Cohen logo only; never Star of
+David, never one-eye button. Bible opened/studied, never a weapon.
+Letters are allies. No invented scripture/prices/reviews/income.
+
+## Concept image reference (Cohen, 2026-12-15)
+
+`workspace/user/files/a_clean_studio_product_showcase_concept_render_o_0_4x3m.png`
+— gold cross/book/lamp emblem, dual-screen Pie OS tiles, castle world.
+Used as reference for emblem, Pie OS tile layout and Universe world
+feel only. Its opaque silver-white exterior conflicts with Cohen's
+earlier translucent correction, so the clear translucent color-coded
+rule stays unless Cohen overrides it.
