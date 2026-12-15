@@ -1,7 +1,7 @@
 {
   "name": "Cohen's Universe \u2014 Shalom Town",
   "short_name": "Cohen's Universe",
-  "description": "Biblical Hebrew adventure: 23 letter levels, companions, Feast Day Cards, complete translucent KJV interlinear Bible (66 books, 31,102 pages), Cluster Dual. Be a light. Be saved.",
+  "description": "Biblical Hebrew adventure: 23 letter levels, companions, Feast Day Cards, complete translucent KJV interlinear Bible (66 books, 31,102 pages), Cluster Dual + 3D arena, Pie Duo dual screen. Be a light. Be saved.",
   "lang": "en",
   "start_url": "./index.html",
   "scope": "./",
@@ -33,5 +33,6 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "id": "./index.html"
 }
