@@ -1,4 +1,8 @@
-# Pie Duo Architecture — v2.45
+# Pie Duo Architecture — v2.46
+
+> **v2.46 Pie Duo DIGITAL device correction:** Pie Duo is a digital 3D device + interactive operating environment, **not a physical hardware product**. Hierarchy: Pie Duo → Pie OS → Cohen Series (identity/Hebrew/cards/achievements) → Cohen Laban Universe (native experience, also independent at `#/universe`) → other experiences. Two separately modelled, independently interactive screens; functional 0–180° hinge; CAD Rev D = reference geometry only. 60 QA suites.
+
+
 
 Cohen correction (2026-12-15): **Pie OS goes INSIDE Pie Duo.** Pie OS is
 not the entire Pie Duo product.
@@ -7,7 +11,7 @@ not the entire Pie Duo product.
 
 ```text
 1. PIE DUO
-   Overarching physical + digital 3D platform / device concept
+   Complete digital 3D device — not a physical hardware product
    (translucent openable/closable model; CAD in ../pie-duo-cad/)
    │
 2. PIE OS  (inside Pie Duo)
@@ -47,7 +51,7 @@ separate plugin runtime).
 
 ## Four implementation layers (mapped to hierarchy)
 
-1. **Pie Duo platform/device** — physical CAD concept + digital 3D
+1. **Pie Duo digital device** — interactive 3D model; CAD Rev D reference geometry only
    platform; WebGL today; foldable/WebXR/WebGPU/native are
    device/render profiles. The folding device is one profile; it
    does not limit the platform, and Pie OS is not the whole product.
@@ -65,18 +69,18 @@ separate plugin runtime).
 - CAD package: `../pie-duo-cad/` — 53 separate components, articulated
   hinge, STEP/STL/FBX/GLB/.blend, translucent Cohen-color materials.
   That model is the **Pie Duo device** (level 1).
-- Opening the device (physical concept or 3D model on site) boots
+- Opening the digital device boots
   **Pie OS** (level 2): hinge posture drives layout (closed glance →
   peeking wake → book/tabletop → wide → flat multi-pane); controls
   never sit across the hinge.
 - Screens show Pie OS; tiles launch **Pie Experiences** (level 3).
-- Hardware is concept prototype — not manufactured, safety-tested or
+- No physical hardware product: nothing manufactured, safety-tested or
   certified; no specs/price/supplier claimed. Software prototype on
   existing devices first.
 
 ## Roadmap
 
-1. Phone-proof v2.45 feel (Cohen) — Continue, drag, town fps.
+1. Phone-proof v2.46 feel (Cohen) — Continue, drag, town fps.
 2. Enforced Pie host: per-Pie namespaced storage, permission checks,
    mounted suspend/resume for every experience.
 3. Files/communications/productivity Pie Experiences (local-first,
