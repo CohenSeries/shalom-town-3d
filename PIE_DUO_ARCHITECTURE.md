@@ -1,5 +1,7 @@
-# Pie Duo Architecture — v2.50
+# Pie Duo Architecture — v2.51
 
+> **v2.51 Cohen phone feedback:** gamepad out of the way (small translucent rest joystick, hidden when a real gamepad connects, contextual buttons only, no keyboard hint over play); one readable hotbar with plain tool names (Staff/Bible/Pointer/Sword); every level states why it matters (letter meaning → mechanic → card/companion) with a journey next-step line; Dalet Hoverboard + Shalom Ark Runner verse-light/engine trails and plain ability prompts (Boost/Ollie/Trick/Light Shield, Autopilot/Seat/Rise/Land); richer Cohen Series grade (exposure/fog). 65 QA suites.
+>
 > **v2.50 Pie OS on both screens + double-tap station:** Pie Duo is only the digital 3D shell; Pie OS lives fully functional on both screens; in-OS Pie Duo feature (Screen 2 panel) removed. Double-tap anywhere stations Pie Duo steady in its dock (gold ring, wide hinge), then type to search (left screen) and tap plain-word tiles (right screen) — single tap opens right away. Double-tap gold frame / Pick it up / S key to hold it again. Ergonomic gestures: drag rotate (12px slop), flick/two-finger-tap flip, pinch zoom, two-finger drag hinge, long-press customize, 48px+ targets, focus rings. 64 QA suites.
 
 
