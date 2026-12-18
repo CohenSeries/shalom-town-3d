@@ -1,4 +1,7 @@
-# Pie Duo Architecture — v2.51
+# Pie Duo Architecture — v2.52
+
+> **v2.52 Pie Duo Platform — reference home + town/controller/avatar:** Pie Duo stationed on its gold base like Cohen's image — left screen Home/Cohen Laban Universe/Academy/Gallery/Store/Settings with live clock + motto, right screen Enter the Universe hero + Bible/Hebrew Learning/Games/Movies/Achievements/Community/Cloud Sync/Charity tiles with honest labels (save code by hand — no cloud yet; enquiries only — no donations taken here); better Shalom Town (gold plaza ring, Hebrew banners, lamp pools, guide stones); better gaming controller (radial stick curve, Start places/Select guide/L3 run/R3 centre, gentle rumble where supported, touch joystick curve + double-tap run); more avatar options (presets, preview, skin/hair/style/glasses/cape/pants/trim, randomize; old saves migrate). 66 QA suites.
+
 
 > **v2.51 Cohen phone feedback:** gamepad out of the way (small translucent rest joystick, hidden when a real gamepad connects, contextual buttons only, no keyboard hint over play); one readable hotbar with plain tool names (Staff/Bible/Pointer/Sword); every level states why it matters (letter meaning → mechanic → card/companion) with a journey next-step line; Dalet Hoverboard + Shalom Ark Runner verse-light/engine trails and plain ability prompts (Boost/Ollie/Trick/Light Shield, Autopilot/Seat/Rise/Land); richer Cohen Series grade (exposure/fog). 65 QA suites.
 >
