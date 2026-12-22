@@ -1,3 +1,7 @@
+> **v3.5 Pie Duo Platform — Scholar RPG:** Cohen spec, clean modular architecture (`src/game/rpg/state.ts` stamina/trust/inventory/glyphs localStorage, `input.ts` WASD/sprint/jump/hoverboard boost/gamepad map, `camera.ts` ergonomic rate-limited no-spin third-person camera, `world.ts` glyph pickups + rival scholar + GLB swap slots, `hud.ts` radar/objective lines). Objective: Enter the Cohen Laban Universe — gather 3 of 8 Hebrew glyphs on the Waterfront Promenade, raced kindly by Rival Scholar Noam; radar minimap shows glyph + rival dots; stamina gates sprint/boost only, never movement; pause button/Esc + Resume; in-app Reduced Motion toggle saved on device. Portland-waterfront mood, original Shalom Town design (no copied sign/stag/place names). One-unity Pie Duo/Pie OS, premium shell, controller always visible, every save/Bible/card preserved. 73 QA suites.
+
+> **v3.4 Pie Duo Platform — Waterfront Promenade:** like Cohen's reference — reachable promenade deck along the north edge overlooking the river, two lit bridges, snow mountain and sunset, with gold rail, lamps, benches, planters and a parked glowing hoverboard; mission HUD (Pure Shekels counter in-game only, never dollars, no wanted stars; town clock; bottom mission strip naming the real next mission and place), circular minimap with river band, glowing wrist letter device on the avatar. Original design (no copied HUD art/sign/place names); scenery only, no colliders or blocked doors. One-unity Pie Duo/Pie OS, premium glass shell, game-inside-the-game, controller always visible, every save/Bible/card preserved. 72 QA suites.
+
 > **v3.3 Pie Duo Platform — Shalom Town Riverfront:** like Cohen's reference — wide river with two lit suspension bridges, snow-capped mountain and sunset glow beyond town, glass towers, evergreen banks, neon ✝ SHALOM TOWN sign, boats, bridge train, hot-air balloons, flying cars on sky lanes and hoverboard riders cruising the avenues, and a gold-ring sky race (three racers looping river and town) — the town rendering alive. Original design (no Portland sign/stag/place names copied); scenery/traffic only, no colliders or blocked doors. One-unity Pie Duo/Pie OS, premium glass shell, game-inside-the-game, controller always visible, every save/Bible/card preserved. 71 QA suites.
 
 > **v3.2 Pie Duo Platform — One Unity:** pick up Pie Duo and use Pie OS at the same time, always (Cohen) — no button outside, no double click, no station/pick-up mode. Pie OS is live on both screens from the first frame while the device is held: tap a tile/menu to open it, drag sideways on a screen (or drag the frame) to turn Pie Duo in your hand — a drag never opens a tile — drag up/down to scroll a screen, type to search, flick/two-finger-tap to flip, pinch to zoom, two fingers for the hinge, press-and-hold to customize. The live Pie OS layer tilts with the held device and fades as the gold emblem back comes round. Premium glass shell, game-inside-the-game, alive town, controller always visible, every save/Bible/card preserved. 70 QA suites.
@@ -176,3 +180,64 @@ Cohen sent two Shalom Town reference renders (river, bridges, snow mountain, sun
 - **Perf:** riverfront group is horizon scenery exempt from distance culling; instanced pines, shared materials, no shadows on scenery, mobile counts reduced.
 - **Preserved:** one-unity Pie Duo/Pie OS (no outside button, no double click), premium glass shell, game-inside-the-game, alive neighbour routines, controller always visible, every save/Bible/card/setting, cross/logo only, honest labels.
 - **Unverified:** Cohen real-phone look/feel — riverfront visibility from plaza/north districts, flying-car/hoverboard readability, fps/heat with traffic. No screenshot proof on VM.
+
+## v3.4 Waterfront Promenade (2026-12-22)
+
+Cohen sent a reference render (avatar on a waterfront promenade at
+sunset, mission HUD, circular minimap, money counter) and said
+"Make it". Built original, mood only:
+
+- Reachable promenade deck segments east/west along the north edge
+  (centre Tav/Lamed districts clear), wet-sheen paving, gold rail,
+  lamps with glow, benches, planters, parked glowing hoverboard,
+  "🌅 Waterfront Promenade — שָׁלוֹם" label; river/bridges/mountain/
+  sunset/flying traffic from v3.3 beyond it. Scenery only, no
+  colliders, no doors blocked.
+- Mission HUD: top-right Pure Shekels counter (in-game only, never
+  dollars, no wanted stars) + level progress + town clock from the
+  player's chosen time of day; bottom-centre mission strip with the
+  real next mission and place (e.g. SHALOM TOWN // WATERFRONT
+  PROMENADE). Hide bars hides them; controller always stays.
+- Circular minimap: round disc, river band north, streets, N,
+  gold facing arrow, ✝️ guide with metres.
+- Avatar: glowing wrist letter device with cross on the forearm;
+  Dalet Hoverboard riding unchanged.
+
+Preserved: one-unity Pie Duo/Pie OS, premium glass shell,
+game-inside-the-game, alive town, controller always visible, every
+save/Bible/card/setting, cross/logo only, honest labels.
+**Unverified:** Cohen real-phone look/feel — promenade view, HUD
+strip vs joystick/buttons at phone size, minimap readability,
+fps/heat. No screenshot proof on VM.
+
+## v3.5 Scholar RPG (2026-12-22)
+
+Cohen spec: clean modular browser 3D third-person RPG, Shalom Town
+waterfront, ergonomic camera no spin, WASD sprint jump hoverboard
+boost gamepad, scholar rig bracer, stamina trust inventory objective
+Enter Cohen Laban Universe, NPC rival glyph pickups save localStorage,
+HUD radar objective pause Reduced Motion, architecture
+state/input/camera/world/HUD GLB swap.
+
+- Modules `src/game/rpg/`: state (sanitized localStorage
+  `cohen-v35-rpg`, collect/trust/inventory, stamina step), input
+  (one contract table), camera (rate-limited drag, capped inertia,
+  clamped pitch — no spin), world (8 glyph pickups, rival step,
+  GLB_SLOTS swap registry wired into MODEL_SPECS), hud (lines/note).
+- Glyph race: glowing Hebrew rings on promenade + avenue; player
+  gather = trust +2 + glyph card; Rival Scholar Noam walks kindly
+  (3.1 m/s, slower than sprint) and may gather first; 3 glyphs =
+  Entered the Cohen Laban Universe. Radar dots for glyphs + rival.
+- Stamina drains sprint/boost, regens walk/rest, empty ends sprint
+  only. Pause chip/Esc + overlay Resume. Reduced Motion toggle
+  (saved `cohen-reduced-motion`) or OS preference: no glyph spin/bob,
+  existing reduced-motion paths honored.
+- Scholar rig + glowing bracer (v3.4), hoverboard boost, gamepad,
+  WASD/jump unchanged and covered by the input contract.
+
+Preserved: one-unity, premium shell, controller always visible,
+every save/Bible/card, cross/logo only, honest labels, original
+design (no copied Portland sign/stag/place names).
+**Unverified:** Cohen phone look/feel — camera no-spin feel, stamina
+pace, rival race fairness, HUD pill width with stamina/trust,
+fps/heat.
