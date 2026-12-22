@@ -1,3 +1,5 @@
+> **v3.2 Pie Duo Platform — One Unity:** pick up Pie Duo and use Pie OS at the same time, always (Cohen) — no button outside, no double click, no station/pick-up mode. Pie OS is live on both screens from the first frame while the device is held: tap a tile/menu to open it, drag sideways on a screen (or drag the frame) to turn Pie Duo in your hand — a drag never opens a tile — drag up/down to scroll a screen, type to search, flick/two-finger-tap to flip, pinch to zoom, two fingers for the hinge, press-and-hold to customize. The live Pie OS layer tilts with the held device and fades as the gold emblem back comes round. Premium glass shell, game-inside-the-game, alive town, controller always visible, every save/Bible/card preserved. 70 QA suites.
+
 > **v3.1 Pie Duo Platform — New Cohen Series Inside:** original game-inside-the-game in Pie OS (Cohen + Erie, keys, Letter Cogs א ב ג, teamwork gates, backtracking; Kid-Cosmo-type lesson, original design) + alive Shalom Town neighbour routines (home/work/café/chapel/school/fountain by time of day, greet/talk reactions). Premium Mac-quality glass shell preserved; every save, Bible place/bookmark, card, companion and setting preserved. Pie Duo digital 3D device first, Pie OS on both screens, double-tap stations it; gaming controller always visible in play and the dock never covers the game. 69 QA suites.
 
 # Pie Duo Architecture — v3.0
@@ -148,3 +150,16 @@ Cohen: "completely revamp the whole thing starting fresh and get something Mac o
 - **Game inside the game:** new live Pie Experience `inside` (Cohen Series Inside, key 9, dock Home + 9 live) — Cohen + Erie handheld letter quest: keys, Letter Cogs, Seen-in-Light bridge, goggles/lamp shadow, plate+lever team gate, Dalet/Tav doors, backtracking (dead end = missing tool). Original design; stationed reference tiles unchanged (reachable via dock/home/search/key 9).
 - **Alive town:** named neighbours keep daily routines by time of day (home/work/café/chapel/school/fountain/hangar/pond), dwell at activities, greet/wave/step-aside, turn to talk with nearby neighbours. Mobile neighbour count unchanged.
 - **Preserved:** premium glass menu bar + dock, Pie Duo device first, Pie OS on both screens, double-tap station, controller always visible (dock never in Universe), all prior storage keys + Bible volumes/cache; new key `cohen-v31-inside` only.
+
+## v3.2 One Unity (2026-12-22)
+
+Cohen: "You should be able to pick up the Pie Duo and use its os at the same time. Not a button outside not a double click. One fun unity. pick up the pie Duo and use this OS at the same time always that's the point."
+
+- The stationed/picked-up mode is removed. Pie OS is live on both screens from the first frame, while the device is held and turned. No outside button enters or unlocks Pie OS; Flip/Fold/Customize live on the left screen. No double-tap/double-click anywhere on Pie Duo.
+- Gesture arbitration (`src/game/v320.ts`): tap within 12px uses Pie OS instantly (no second-tap wait); sideways drag on a screen — or any drag on frame/background — turns the held device and cancels the tap, so turning never opens a tile; vertical drag scrolls that screen (`touch-action: pan-y`); search typing and results own their touch; pinch zooms, two-finger drag works the hinge, two-finger tap/flick flips, press-and-hold customizes; keys F/O/R.
+- Canvas screen taps (raycast UV) open tiles/menu directly too, so the drawn screens and the DOM Pie OS agree.
+- The DOM Pie OS layer tilts with the held device (dampened, from the 3D tick) and fades/untouches as the gold emblem back comes round — shell and OS stay one thing.
+- Canon preserved: Pie Duo digital device first, Pie OS on both screens, no Pie Duo feature inside Pie OS, translucent colours, cross/logo only, honest labels, controller always visible in play, every save/Bible/card/setting preserved.
+- Unverified: Cohen real-phone feel — tap vs sideways-turn vs scroll on his phone, tilt readability, flip fade, search typing while held.
+
+- Reference image (`Pie_Duo__Cohen_Laban_Universe_0_0vqa.png`) is look only: premium gold cross/book/lamp emblem, Earth + Jerusalem screens, glass panels, letter gems Alef–Tav, Learn · Play · Collect · Interact. Corrections applied: Jerusalem sand → holy water capsule (Shores of Sharon & Jordan, no blessing/healing claim); menorah on the figure's back is drift — cross/Cohen Series logo only, never Star of David or one-eye; opaque closed shell not adopted — translucent colour-coded shell stands; capsule names in the image are not canon and were not adopted.
