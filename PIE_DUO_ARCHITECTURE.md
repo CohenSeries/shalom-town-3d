@@ -1,4 +1,7 @@
-# Pie Duo Architecture — v2.52
+# Pie Duo Architecture — v2.53
+
+> **v2.53 Pie Duo Platform — controller always on:** Cohen screenshot fix — gaming controller (joystick + action buttons) always visible and usable in play; Hide bars hides only bars, never the controller; Show buttons restores all bars/buttons readable at full opacity (no idle fade on buttons); connected gamepad adds input without removing touch; bigger solid rest joystick. 67 QA suites.
+
 
 > **v2.52 Pie Duo Platform — reference home + town/controller/avatar:** Pie Duo stationed on its gold base like Cohen's image — left screen Home/Cohen Laban Universe/Academy/Gallery/Store/Settings with live clock + motto, right screen Enter the Universe hero + Bible/Hebrew Learning/Games/Movies/Achievements/Community/Cloud Sync/Charity tiles with honest labels (save code by hand — no cloud yet; enquiries only — no donations taken here); better Shalom Town (gold plaza ring, Hebrew banners, lamp pools, guide stones); better gaming controller (radial stick curve, Start places/Select guide/L3 run/R3 centre, gentle rumble where supported, touch joystick curve + double-tap run); more avatar options (presets, preview, skin/hair/style/glasses/cape/pants/trim, randomize; old saves migrate). 66 QA suites.
 
