@@ -1,3 +1,5 @@
+> **v3.1 Pie Duo Platform — New Cohen Series Inside:** original game-inside-the-game in Pie OS (Cohen + Erie, keys, Letter Cogs א ב ג, teamwork gates, backtracking; Kid-Cosmo-type lesson, original design) + alive Shalom Town neighbour routines (home/work/café/chapel/school/fountain by time of day, greet/talk reactions). Premium Mac-quality glass shell preserved; every save, Bible place/bookmark, card, companion and setting preserved. Pie Duo digital 3D device first, Pie OS on both screens, double-tap stations it; gaming controller always visible in play and the dock never covers the game. 69 QA suites.
+
 # Pie Duo Architecture — v3.0
 
 > **v3.0 Pie Duo Platform — Fresh Shell:** premium adult glass shell (clean menu bar, floating dock, window cards; desktop-OS quality inspiration, original Cohen design) strangler-wrapping the same Pie OS experiences — every save, Bible place/bookmark, card, companion and setting preserved (same storage keys, same 12 Bible volumes, same save codes). Pie Duo digital 3D device first, Pie OS on both screens, double-tap stations it; gaming controller always visible in play and the dock never covers the game. 68 QA suites.
@@ -139,3 +141,10 @@ Cohen: "completely revamp the whole thing starting fresh and get something Mac o
 - **Controller contract (crew audit):** dock never renders inside Universe, so joystick + action buttons are always visible; gamepad Start/Select in clean view now show their sheet instead of hiding the controller invisibly.
 - **Canon:** Pie Duo digital 3D shell only, Pie OS on both screens (stationed screens preserved), double-tap stations, no Pie Duo feature inside Pie OS, honest cloud/charity labels, cross/logo only.
 - **Next revamp steps (not claimed in v3.0):** unify stationed desktop chrome with open Pie OS chrome (one menu bar/dock/search), retire duplicate Universe header nav, canvas-preview sync from registry, phone-feel check with Cohen before further features.
+
+
+## v3.1 New Cohen Series Inside (2026-12-22)
+
+- **Game inside the game:** new live Pie Experience `inside` (Cohen Series Inside, key 9, dock Home + 9 live) — Cohen + Erie handheld letter quest: keys, Letter Cogs, Seen-in-Light bridge, goggles/lamp shadow, plate+lever team gate, Dalet/Tav doors, backtracking (dead end = missing tool). Original design; stationed reference tiles unchanged (reachable via dock/home/search/key 9).
+- **Alive town:** named neighbours keep daily routines by time of day (home/work/café/chapel/school/fountain/hangar/pond), dwell at activities, greet/wave/step-aside, turn to talk with nearby neighbours. Mobile neighbour count unchanged.
+- **Preserved:** premium glass menu bar + dock, Pie Duo device first, Pie OS on both screens, double-tap station, controller always visible (dock never in Universe), all prior storage keys + Bible volumes/cache; new key `cohen-v31-inside` only.
