@@ -1,6 +1,6 @@
-# Pie Duo Architecture — v2.53
+# Pie Duo Architecture — v3.0
 
-> **v2.53 Pie Duo Platform — controller always on:** Cohen screenshot fix — gaming controller (joystick + action buttons) always visible and usable in play; Hide bars hides only bars, never the controller; Show buttons restores all bars/buttons readable at full opacity (no idle fade on buttons); connected gamepad adds input without removing touch; bigger solid rest joystick. 67 QA suites.
+> **v3.0 Pie Duo Platform — Fresh Shell:** premium adult glass shell (clean menu bar, floating dock, window cards; desktop-OS quality inspiration, original Cohen design) strangler-wrapping the same Pie OS experiences — every save, Bible place/bookmark, card, companion and setting preserved (same storage keys, same 12 Bible volumes, same save codes). Pie Duo digital 3D device first, Pie OS on both screens, double-tap stations it; gaming controller always visible in play and the dock never covers the game. 68 QA suites.
 
 
 > **v2.52 Pie Duo Platform — reference home + town/controller/avatar:** Pie Duo stationed on its gold base like Cohen's image — left screen Home/Cohen Laban Universe/Academy/Gallery/Store/Settings with live clock + motto, right screen Enter the Universe hero + Bible/Hebrew Learning/Games/Movies/Achievements/Community/Cloud Sync/Charity tiles with honest labels (save code by hand — no cloud yet; enquiries only — no donations taken here); better Shalom Town (gold plaza ring, Hebrew banners, lamp pools, guide stones); better gaming controller (radial stick curve, Start places/Select guide/L3 run/R3 centre, gentle rumble where supported, touch joystick curve + double-tap run); more avatar options (presets, preview, skin/hair/style/glasses/cape/pants/trim, randomize; old saves migrate). 66 QA suites.
@@ -131,3 +131,11 @@ Hero device matches Cohen crystal/gold poster + silver/gold castle-tile images a
 ## Desk & background setups (v2.45)
 
 Hero stage scenes, picker persisted locally (`cohen-pie-duo-scene`): Poster Desk (default, reflective dark desk + gold/blue rings + starfield), Silver Studio, Starfield, Translucent Candy, Chapel Town, Plain Clean. Cheap scene groups toggled without rebuild; on-demand render/rest kept.
+
+## v3.0 Fresh Shell plan (strangler, premium adult quality)
+Cohen: "completely revamp the whole thing starting fresh and get something Mac os looking something very quality" + "shouldn't look like kid made it — premium adult quality."
+- **Fresh shell, preserved core:** new glass menu bar (brand, plain menus, live clock, identity, Fold) + floating glass dock (Home + 8 live experiences, plain labels, running dot, refined glyph squircles) + refined window cards wrap the SAME experiences. Desktop-OS quality is inspiration only — original Cohen design, no Apple assets/branding/trade dress.
+- **Preservation contract (crew audit):** same origin/path, exact 19 storage keys, Progress schema v4, save-code codec untouched, 12 Bible volumes + `cohens-bible-v2` cache untouched, routes unchanged, Universe stays mounted once entered. Cohen loses no progress.
+- **Controller contract (crew audit):** dock never renders inside Universe, so joystick + action buttons are always visible; gamepad Start/Select in clean view now show their sheet instead of hiding the controller invisibly.
+- **Canon:** Pie Duo digital 3D shell only, Pie OS on both screens (stationed screens preserved), double-tap stations, no Pie Duo feature inside Pie OS, honest cloud/charity labels, cross/logo only.
+- **Next revamp steps (not claimed in v3.0):** unify stationed desktop chrome with open Pie OS chrome (one menu bar/dock/search), retire duplicate Universe header nav, canvas-preview sync from registry, phone-feel check with Cohen before further features.
