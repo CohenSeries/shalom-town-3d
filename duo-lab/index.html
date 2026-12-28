@@ -79,12 +79,12 @@ const screenMat=makeScreenTexture(side);const screen=new THREE.Mesh(screenGeo,sc
 const rimline=new THREE.Mesh(new THREE.BoxGeometry(3.91,2.54,.018),goldMat);rimline.position.z=.174;g.add(rimline);
 const inner=new THREE.Mesh(new THREE.BoxGeometry(3.72,2.34,.012),darkMat);inner.position.z=.178;g.add(inner);
 const visibleScreen=new THREE.Mesh(screenGeo,screenMat);visibleScreen.position.z=.19;g.add(visibleScreen);
-const button=new THREE.Mesh(new THREE.CapsuleGeometry(.055,.22,4,8),goldMat);button.rotation.z=Math.PI/2;button.position.set(side==='left'?-1.99:.0,-.15,0);g.add(button);
+const button=new THREE.Mesh(new THREE.CapsuleGeometry(.055,.22,4,8),goldMat);button.rotation.z=Math.PI/2;button.position.set(side==='left'?-1.99:1.99,-.15,0);g.add(button);
 const cameraDot=new THREE.Mesh(new THREE.CircleGeometry(.035,20),new THREE.MeshBasicMaterial({color:0x10151a}));cameraDot.position.set(side==='left'?1.78:-1.78,1.08,.2);g.add(cameraDot);
 panels.push({side,group:g,screen,visibleScreen});return g;}
 makePanel(leftPivot,'left');makePanel(rightPivot,'right');
-const hinge=new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,2.48,32),goldMat);hinge.rotation.x=Math.PI/2;hinge.position.set(0,0,.02);device.add(hinge);
-for(let i=0;i<3;i++){const cap=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.055,24),darkMat);cap.rotation.x=Math.PI/2;cap.position.set(0,-1.1+i*1.1,.02);device.add(cap);}
+const hinge=new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,2.48,32),goldMat);hinge.position.set(0,0,.02);device.add(hinge);
+for(let i=0;i<3;i++){const cap=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.055,24),darkMat);cap.position.set(0,-1.1+i*1.1,.02);device.add(cap);}
 const seam=new THREE.Mesh(new THREE.BoxGeometry(.08,2.44,.09),goldMat);seam.position.set(0,0,.12);device.add(seam);
 const shadow=new THREE.Mesh(new THREE.CircleGeometry(4.8,64),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.35}));shadow.rotation.x=-Math.PI/2;shadow.position.y=-.96;device.add(shadow);
 const state={mode:'dual',orientation:'landscape',angle:165,color:'clear',active:'universe',loaded:new Set(['universe']),spin:false};
