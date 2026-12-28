@@ -5,6 +5,7 @@ import { readFile } from "node:fs/promises";
 const registry = JSON.parse(await readFile(new URL("../PIE_CARTRIDGE_REGISTRY.json", import.meta.url), "utf8"));
 const deviceLab = await readFile(new URL("../duo-lab/index.html", import.meta.url), "utf8");
 const readme = await readFile(new URL("../README.md", import.meta.url), "utf8");
+const goldAlone = await readFile(new URL("../gold-alone.html", import.meta.url), "utf8");
 
 test("cartridge registry has unique IDs across available and planned entries", () => {
   const all = [...registry.available, ...registry.planned];
@@ -47,4 +48,21 @@ test("only experiences with declared routes claim integrated launch", () => {
 test("progress preservation and state separation are explicit", () => {
   assert.ok(registry.invariants.some((line) => /never deletes.*saved progress/i.test(line)));
   assert.ok(registry.invariants.some((line) => /active experience/i.test(line) && /showcase/i.test(line)));
+});
+
+
+test("Gold Alone cartridge registration is a valid quoted hyphenated key", () => {
+  assert.match(deviceLab, /['"]gold-alone['"]:\{title:['"]Gold Alone['"]/);
+  assert.match(deviceLab, /gold-alone\.html/);
+});
+
+test("Gold Alone vault damage is time-based and rate-limited", () => {
+  assert.match(goldAlone, /r\.breachCooldown=Math\.max\(0,r\.breachCooldown-dt\)/);
+  assert.match(goldAlone, /integrity=Math\.max\(0,integrity-8\);r\.breachCooldown=1/);
+  assert.equal((goldAlone.match(/breachCooldown:0/g) ?? []).length, 4,
+    "both raiders must initialize cooldowns in new games and replay resets");
+});
+
+test("Gold Alone gadget effects cannot repeatedly hit the same raider", () => {
+  assert.match(goldAlone, /!e\.hit\.includes\(r\)/);
 });
