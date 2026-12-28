@@ -11,7 +11,7 @@ The Device Lab is a separate, safe-to-test interactive 3D prototype. It includes
 - Dual display mode (two independent workspaces).
 - Unified display mode (one continuous workspace spanning both panels).
 - Focus mode, hinge-angle control, orbit/zoom, and landscape/portrait/tabletop presentation.
-- Local cartridge loading for Cohen Laban Universe, Cohen Series, Bible Library, Ren Hebrew Academy, Theater, and Storehouse.
+- Local cartridge loading for Cohen Laban Universe, Cohen Series, Cluster Dual, Bible Library, Ren Hebrew Academy, Theater, Storehouse, Alef–Bet, and Hebrew Grammar.
 
 The embedded cartridge workspace and cartridge actions in the Device Lab are a local prototype only. They do not imply accounts, cloud sync, purchases, physical cartridges, or a finished production service.
 
