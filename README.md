@@ -39,8 +39,13 @@ Motto: **Be a light. Be saved.**
 
 ## Integrated cartridge behavior
 
-The Device Lab is the canonical interactive Pie Duo entry point. Its Pie OS cartridge shelf supports up to four simultaneously docked experiences in this browser prototype. Each inserted experience remains visible as a tab, can be selected independently, and has its own eject action. Ejecting first protrudes the selected tab; users can drag it back to the shelf or confirm removal. The removed experience remains available on the shelf for reinsertion, and its local progress is stored separately from the dock state.
+The Device Lab is the canonical interactive Pie Duo entry point. Its Pie OS cartridge shelf supports up to twelve simultaneously docked experiences in this browser prototype. Each inserted experience remains visible as a tab, can be selected independently, and has its own eject action. Ejecting first protrudes the selected tab; users can drag it back to the shelf or confirm removal. The removed experience remains available on the shelf for reinsertion, and its local progress is stored separately from the dock state.
 
 Cluster Dual is available as a Pie OS cartridge. Its in-experience **Eject cartridge** control returns to the Device Lab and identifies the Cluster Dual tab for removal. The cartridge magazine and game progress are local to this browser; this does not imply account sync or production multiplayer.
 
 The four-slot capacity is a current software prototype limit, not a physical hardware specification. Touch, keyboard, gamepad, reduced-motion, and real-device behavior still require manual acceptance testing.
+
+
+## Canonical cartridge registry
+
+`PIE_CARTRIDGE_REGISTRY.json` is the current source of truth for cartridge IDs, prototype capacity, lifecycle rules, and implementation status. The Device Lab's twelve-cartridge limit is a software prototype limit, not a physical hardware specification. Several catalogue entries are still shell placeholders; the registry distinguishes them from experiences with working launch routes. See `PIE_DUO_CARTRIDGE_ARCHITECTURE.md` for the lifecycle and release contract.
