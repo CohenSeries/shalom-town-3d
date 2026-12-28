@@ -1,0 +1,97 @@
+# Bible Cartridge — Product & Engineering Specification
+Version: 0.1 · Status: implementation contract, not a claim of completed features
+
+## Product placement
+- Pie Duo is the parent digital platform.
+- Pie OS owns cartridge discovery, insertion/loading, opening, swapping, ejection, and app permissions.
+- Bible Library is an independent Pie Experience delivered by the Bible Cartridge.
+- Cohen Series remains a separate experience inside Pie OS; it may link to Hebrew learning resources without taking ownership of Bible reading progress.
+
+## Experience promise
+A beautiful, legible, study-first digital Bible that feels like opening a collectible translucent book. The visual treatment must never reduce scripture readability or imply that decorative animation is scripture content.
+
+## Canonical content scope
+- Canon: 66-book Protestant Bible, with an explicit Old Testament / New Testament boundary and canonical book order.
+- Primary English reading text: KJV 1769 standard text, with source, edition, provenance, and license metadata recorded per dataset.
+- Original-language layers: Hebrew for Old Testament and Greek for New Testament only where a verified, licensed source is available. Preserve source morphology/Strong's identifiers when supplied; never synthesize missing words or silently align uncertain tokens.
+- 1611 KJV: disabled/labelled unavailable until a verified source and rights review are completed.
+- Apocrypha/deuterocanonical books: not included in the 66-book default canon; future optional collection only if separately specified.
+- Every displayed verse must retain a stable book/chapter/verse reference and dataset version.
+
+## Reader modes
+1. Read — uncluttered page, adjustable type, previous/next chapter, chapter and book navigation.
+2. Study — parallel English / Hebrew / Greek columns or synchronized verse rows; tap a word for lexical detail.
+3. Compare — two or more verified translations/editions side by side; never label an unavailable text as a translation.
+4. Listen — reserved until licensed audio is supplied; no generated narration presented as an authorized recording.
+5. Presentation — clean, large-type, dual-screen teaching view.
+
+## Translucent book design
+- Each Bible book receives a distinct, consistent translucent page tint. Use a restrained palette tested for contrast; color is navigation metadata, never the only means of identification.
+- Pages remain opaque enough behind text to maintain WCAG AA contrast in light and dark environments.
+- Use a frosted-glass page surface, subtle edge tint, restrained gold navigation accents, and a readable high-contrast text layer.
+- Page-turn animation may use a fold/hinge transition inspired by the Pie Duo's dual-panel motion. Provide reduced-motion and instant-turn options.
+- No parallax, glow, texture, or animation may pass behind glyphs at a level that harms legibility.
+- Dual-screen mode: left page is reading context; right page is notes, lexical detail, cross references, or a second verified text. Unified mode: one continuous reading surface. Portrait mode: one-column reading with a bottom sheet for study details.
+
+## Navigation and persistence
+- Browse by testament, book, chapter, and verse.
+- Search exact phrase and reference; advanced search must disclose which text layers are indexed.
+- Bookmarks, highlights, notes, reading position, recent passages, font settings, and display preferences persist independently of cartridge dock state.
+- Ejecting or swapping the cartridge never deletes reading data.
+- Initial prototype storage is local to the browser/device. Do not imply cloud sync, account backup, or cross-device sync until implemented and tested.
+- Export/import backup must be an explicit, user-initiated feature with a clear format and privacy notice.
+
+## Word-study contract
+Each lexical detail panel may show only source-backed fields: lemma, transliteration, morphology, Strong's number, gloss/definition, and source citation. Unknown fields are omitted or marked unavailable. A Strong's number is an index, not proof that a particular gloss is correct in context. Show the original word and its verse alignment when source data supports it.
+
+## Data model (minimum)
+- DatasetManifest: datasetId, version, canonId, language, edition, sourceName, sourceUrl, licenseId, attributionText, retrievedAt, checksum, reviewStatus.
+- Book: bookId, canonOrder, testament, displayName, abbreviation, languageTintToken, chapterCount.
+- Chapter: bookId, chapterNumber, verseCount.
+- Verse: bookId, chapterNumber, verseNumber, text, language, editionId, sourceRecordId.
+- TokenAlignment: verseRef, tokenIndex, surfaceForm, lemmaId, morphologyId, strongsId, alignmentConfidence, sourceRecordId.
+- LexiconEntry: lemmaId, language, transliteration, glosses, definition, sourceRecordId.
+- UserAnnotation: annotationId, userIdOrLocalProfileId, verseRef, kind, content, colorToken, createdAt, updatedAt.
+- ReadingState: profileId, verseRef, updatedAt, history[].
+
+All source-derived records retain provenance. Dataset updates must not silently overwrite user annotations.
+
+## Content integrity and safety checks
+- Validate all 66 book records and expected chapter/verse structure against a named reference manifest before calling the dataset complete.
+- Detect missing verses, duplicate references, malformed Unicode, broken Hebrew/Greek combining marks, invalid Strong's identifiers, and orphaned token alignments.
+- Right-to-left text must use correct bidi isolation; punctuation and verse numbers must not reverse or detach.
+- Do not claim a full interlinear Bible until every included verse has passed source coverage and alignment checks. Report coverage separately for Hebrew, Greek, and English.
+- Provide a visible correction/report pathway for suspected source or alignment errors.
+
+## Accessibility and quality gates
+- Keyboard and screen-reader navigation for books, chapters, verses, tabs, dialogs, and lexical panels.
+- Adjustable font size, line spacing, margins, and high-contrast mode.
+- Color is always paired with book name and icon/label.
+- Reduced motion, no-animation mode, touch targets sized for mobile, and stable focus after page turns.
+- Verify readability at phone, tablet, desktop, and both Pie Duo screen configurations.
+
+## Acceptance test matrix
+1. Canon: exactly 66 default books in canonical order; no duplicate IDs; every book opens.
+2. Navigation: book/chapter/verse jump, previous/next, search, and return-to-position work.
+3. Scripture: no placeholder text is presented as scripture; every verse resolves to a versioned source record.
+4. Interlinear: Hebrew/Greek only appears where verified; alignment and RTL rendering survive resize, rotation, and screen-mode changes.
+5. Study: lexical panels show provenance; unavailable fields do not fabricate values.
+6. Persistence: bookmarks, notes, highlights, and reading position survive reload and cartridge eject/reinsert.
+7. Visual: translucent pages remain readable in light/dark backgrounds and on both displays.
+8. Motion: page turns complete, do not trap input, and respect reduced-motion settings.
+9. Offline: explicitly downloaded/installed datasets remain readable without a network; missing datasets show a clear offline state.
+10. Privacy: local-only storage is accurately disclosed; no sync claim without a tested backend.
+11. Performance: long chapters and rapid page turns do not freeze the reader or leak event listeners.
+12. Regression: Pie OS cartridge switching, other cartridges, Cohen Series saves, and existing Bible bookmarks remain intact.
+
+## Build sequence
+- B0 — Audit current Bible data, reader modules, storage keys, source manifests, and existing QA before changing code.
+- B1 — Make a source-backed 66-book catalogue and coverage report; do not fill missing scripture with placeholders.
+- B2 — Build the readable 2D reader and persistence layer first.
+- B3 — Add Hebrew/Greek alignment and lexical panels with coverage indicators.
+- B4 — Add translucent book/page styling and motion only after contrast tests pass.
+- B5 — Integrate the reader into Pie OS cartridge load/open/eject flows.
+- B6 — Run automated tests plus manual phone/tablet/dual-screen acceptance and independent review.
+
+## Current known limitations
+This document defines the target contract. It does not certify that all 66 books, all verse data, complete interlinear alignment, audio, cloud sync, or the production cartridge are implemented. Verify the repository and source datasets before making those claims.
