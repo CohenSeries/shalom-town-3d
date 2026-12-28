@@ -119,3 +119,42 @@ The current default-branch source was inspected after this contract was added.
 2. Run the reader in the browser against every volume and verify navigation/search/bookmark persistence, including eject/reinsert through Pie OS.
 3. Close gaps between current reader behavior and the target contract (especially notes/highlights, text-size controls, and explicit dataset coverage reporting).
 4. Only then proceed to visual polish for translucent pages and animated turns, preserving reduced-motion and contrast behavior.
+
+
+## Visual and collectible experience update — 2026-12-28
+
+The visual brief is now a first-class product requirement, not optional decoration.
+
+### The Living Glass Bible
+- The Bible must feel like a premium, collectible translucent book while remaining unmistakably a Bible and immediately readable.
+- The translucent treatment must exist on the reading pages themselves, not only on the cover, cartridge shell, or promotional artwork.
+- Use layered optical depth: a lightly frosted page body, fine luminous page edges, restrained internal refraction, and a soft book-edge glow. Keep all effects behind or outside the text-safe area.
+- Use warm metallic-gold details only for navigation, edition marks, and small hardware-like accents. Never use gold or glow as the primary scripture text color.
+- Each of the 66 books has a stable translucent color identity. Book name, testament, chapter, and verse remain visible as text labels; color is never the only navigation cue.
+- Page opening and turning should feel like a beautifully engineered dual-panel book: the two halves open, settle, and turn with believable depth. Provide instant-turn and reduced-motion alternatives.
+- The physical-looking digital cartridge is a collectible object in its own right: translucent jewel material, a visible title/edition mark, distinctive edge treatment, a clear identity label, and a matching shelf presentation. Avoid visual clutter and avoid making it resemble a generic USB stick.
+- The cartridge must communicate that it contains the complete Bible reading/study experience, not merely a shortcut that launches a remote website.
+
+### Visual modes and finishes
+- Crystal: clear/frosted glass with restrained gold details.
+- Prismatic: controlled spectral edge refraction and fine holographic accents; scripture remains neutral and high contrast.
+- Emerald: translucent emerald shell and subtle green page-edge identity.
+- Royal: translucent amethyst shell with restrained gold details.
+- These are design directions for future selectable editions, not claims that separate production cartridges currently exist.
+
+### Readability rules
+- Scripture text sits on a stable, high-contrast reading plane. Translucency is expressed through page material, edges, depth, and surrounding surfaces—not by lowering text opacity.
+- Decorative highlights, reflections, page tint, and background motion must not reduce the contrast of scripture, references, or controls.
+- Offer a plain high-contrast reading surface at all times.
+- Verify text contrast and Hebrew/Greek diacritics at phone size, both Pie Duo panels, unified landscape, portrait, and tabletop layouts.
+- Never animate scripture glyphs, distort text during a page turn, or place moving reflections across active lines.
+
+### New visual acceptance gates
+1. A reader can identify the current Bible book without relying on color alone.
+2. All 66 book tints are distinguishable while keeping the scripture text neutral and readable.
+3. Text remains legible over every supported page material, theme, and screen mode.
+4. Page opening/turning works with touch, keyboard, reduced motion, and instant-turn settings.
+5. The cartridge is recognizable as a Bible experience when docked and when displayed on the digital shelf.
+6. The visual system does not imply that a concept render is a manufactured physical product.
+7. A plain high-contrast mode remains available without loss of navigation or study features.
+
