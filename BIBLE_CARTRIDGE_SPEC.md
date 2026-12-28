@@ -135,43 +135,36 @@ The current default-branch source was inspected after this contract was added.
 1. Add a repeatable data-validation script that decompresses all 12 volumes and checks book coverage, chapter/verse structure, duplicate references, source IDs, Unicode integrity, and token alignment.
 2. Run the reader in the browser against every volume and verify navigation/search/bookmark persistence, including eject/reinsert through Pie OS.
 3. Close gaps between current reader behavior and the target contract (especially notes/highlights, text-size controls, and explicit dataset coverage reporting).
-4. Only then proceed to visual polish for translucent pages and animated turns, preserving reduced-motion and contrast behavior.
+4. Only then proceed to scroll-first visual implementation, preserving readable text, reduced-motion, and contrast behavior.
 
 
-## Visual and collectible experience update — 2026-12-28
+## Scroll-first visual and collectible experience update — 2026-12-28
 
-The visual brief is now a first-class product requirement, not optional decoration.
+The visual brief is now a first-class product requirement, not optional decoration. This revision supersedes earlier book/page-based visual descriptions for the primary reader.
 
-### The Living Glass Bible
-- The Bible must feel like a premium, collectible translucent book while remaining unmistakably a Bible and immediately readable.
-- The translucent treatment must exist on the reading pages themselves, not only on the cover, cartridge shell, or promotional artwork.
-- Use layered optical depth: a lightly frosted page body, fine luminous page edges, restrained internal refraction, and a soft book-edge glow. Keep all effects behind or outside the text-safe area.
-- Use warm metallic-gold details only for navigation, edition marks, and small hardware-like accents. Never use gold or glow as the primary scripture text color.
+### The Bible Scrolls Cartridge
+- The primary reading object is a translucent scroll, not a book, page stack, or facing-page spread.
+- A refined pair of rollers may reveal a broad parchment-glass reading surface. The rollers frame the text and never overlap the reading area.
+- Scripture sits on a stable, high-contrast reading plane. Translucency is expressed through the material, edges, depth, and surrounding surfaces—not by lowering text opacity.
+- Use warm metallic-gold details for navigation and restrained roller accents. Scripture itself remains neutral, crisp, and high contrast.
 - Each of the 66 books has a stable translucent color identity. Book name, testament, chapter, and verse remain visible as text labels; color is never the only navigation cue.
-- Page opening and turning should feel like a beautifully engineered dual-panel book: the two halves open, settle, and turn with believable depth. Provide instant-turn and reduced-motion alternatives.
-- The physical-looking digital cartridge is a collectible object in its own right: translucent jewel material, a visible title/edition mark, distinctive edge treatment, a clear identity label, and a matching shelf presentation. Avoid visual clutter and avoid making it resemble a generic USB stick.
-- The cartridge must communicate that it contains the complete Bible reading/study experience, not merely a shortcut that launches a remote website.
+- Unrolling and repositioning should feel smooth and deliberate, but must never warp, blur, stretch, or animate scripture glyphs.
+- The cartridge communicates that it contains the complete Bible reading/study experience, not merely a shortcut to a remote website.
+- The scroll experience must support a static reading view and reduced-motion behavior at all times.
 
-### Visual modes and finishes
-- Crystal: clear/frosted glass with restrained gold details.
-- Prismatic: controlled spectral edge refraction and fine holographic accents; scripture remains neutral and high contrast.
-- Emerald: translucent emerald shell and subtle green page-edge identity.
-- Royal: translucent amethyst shell with restrained gold details.
-- These are design directions for future selectable editions, not claims that separate production cartridges currently exist.
+### Reading layouts
+- Focus: one uncluttered, high-contrast scroll with adjustable typography.
+- Dual: scripture scroll on one panel, study tools on the other.
+- Span: one continuous scroll across both panels.
+- Portrait: one readable column; never shrink text to fit a panoramic layout.
+- Study: synchronized language rows or columns only where Hebrew/Greek source coverage and alignment are verified.
 
-### Readability rules
-- Scripture text sits on a stable, high-contrast reading plane. Translucency is expressed through page material, edges, depth, and surrounding surfaces—not by lowering text opacity.
-- Decorative highlights, reflections, page tint, and background motion must not reduce the contrast of scripture, references, or controls.
-- Offer a plain high-contrast reading surface at all times.
-- Verify text contrast and Hebrew/Greek diacritics at phone size, both Pie Duo panels, unified landscape, portrait, and tabletop layouts.
-- Never animate scripture glyphs, distort text during a page turn, or place moving reflections across active lines.
-
-### New visual acceptance gates
-1. A reader can identify the current Bible book without relying on color alone.
-2. All 66 book tints are distinguishable while keeping the scripture text neutral and readable.
-3. Text remains legible over every supported page material, theme, and screen mode.
-4. Page opening/turning works with touch, keyboard, reduced motion, and instant-turn settings.
-5. The cartridge is recognizable as a Bible experience when docked and when displayed on the digital shelf.
-6. The visual system does not imply that a concept render is a manufactured physical product.
-7. A plain high-contrast mode remains available without loss of navigation or study features.
-
+### Readability acceptance gates
+1. Scripture is the clearest element in every layout and edition.
+2. Type size, line spacing, margins, and contrast can be adjusted by the reader.
+3. Hebrew/Greek shaping, diacritics, and right-to-left ordering remain correct at all supported sizes.
+4. Reflections, glow, color tint, and motion never cross active reading lines in a way that harms legibility.
+5. Static-scroll and reduced-motion modes remain fully usable.
+6. All 66 book identities are distinguishable, with written labels as well as color.
+7. The interface works at phone, tablet, desktop, dual-panel, unified-wide, and portrait sizes.
+8. Concept artwork is never represented as proof of implemented software or manufactured hardware.
