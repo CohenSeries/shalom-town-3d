@@ -13,14 +13,14 @@ checks = {
         "Tav Final Gate",
     ],
     "index.html": [
-        "four simultaneous digital cartridges",
+        "up to 12 simultaneously docked digital cartridges",
         "22 Hebrew letters",
         "Alef Gate C0",
         "seven capsules C1–C7",
         "Tav Final Gate",
     ],
     "privacy.html": [
-        "four-slot cartridge magazine",
+        "twelve-slot cartridge magazine",
         "pie-duo-cartridge-state-v1",
         "cohen-cluster-dual-save-v2",
     ],
