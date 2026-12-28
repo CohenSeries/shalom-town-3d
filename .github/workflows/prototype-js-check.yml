@@ -20,6 +20,8 @@ jobs:
           node-version: 22
       - name: Check Cohen Series canon and Pie Duo architecture copy
         run: python3 qa/check-canon.py
+      - name: Validate all 66 Bible books and 12 compressed volumes
+        run: python3 qa/check-bible.py
       - name: Syntax-check every inline script
         shell: bash
         run: |
@@ -33,7 +35,7 @@ jobs:
           files = sorted(Path(".").rglob("*.html"))
           checked = 0
           failed = False
-          pattern = re.compile(r"<script\b(?![^>]*\bsrc=)[^>]*>(.*?)</script\s*>", re.I | re.S)
+          pattern = re.compile(r"<script\\b(?![^>]*\\bsrc=)[^>]*>(.*?)</script\\s*>", re.I | re.S)
           with tempfile.TemporaryDirectory() as tmp:
               for html_path in files:
                   source = html_path.read_text(encoding="utf-8")
