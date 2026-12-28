@@ -1,0 +1,43 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const registry = JSON.parse(await readFile(new URL("../PIE_CARTRIDGE_REGISTRY.json", import.meta.url), "utf8"));
+const deviceLab = await readFile(new URL("../duo-lab/index.html", import.meta.url), "utf8");
+const readme = await readFile(new URL("../README.md", import.meta.url), "utf8");
+
+test("cartridge registry has unique IDs across available and planned entries", () => {
+  const all = [...registry.available, ...registry.planned];
+  const ids = all.map((item) => item.id);
+  assert.equal(new Set(ids).size, ids.length, "cartridge IDs must be unique");
+  for (const item of all) {
+    assert.match(item.id, /^[a-z0-9-]+$/);
+    assert.ok(item.name && item.category && item.launchStatus);
+  }
+});
+
+test("prototype dock capacity is explicit and agrees with Device Lab", () => {
+  assert.equal(registry.capacity.prototypeMaxDocked, 12);
+  assert.match(deviceLab, /state\.loaded\.size>=12/);
+  assert.match(deviceLab, /of 12 prototype dock positions occupied/);
+  assert.match(readme, /twelve simultaneously docked experiences/i);
+  assert.equal(registry.capacity.physicalHardwareLimit, null);
+});
+
+test("available registry IDs match the Device Lab cartridge shelf", () => {
+  const shelfIds = [...deviceLab.matchAll(/data-cart="([^"]+)"/g)].map((match) => match[1]);
+  const registryIds = registry.available.map((item) => item.id);
+  assert.deepEqual([...new Set(shelfIds)].sort(), [...registryIds].sort());
+});
+
+test("only experiences with declared routes claim integrated launch", () => {
+  for (const item of registry.available) {
+    if (item.launchStatus === "integrated-route") assert.ok(item.route, item.id + " needs a route");
+    if (item.launchStatus === "planned") assert.equal(item.route ?? null, null);
+  }
+});
+
+test("progress preservation and state separation are explicit", () => {
+  assert.ok(registry.invariants.some((line) => /never deletes.*saved progress/i.test(line)));
+  assert.ok(registry.invariants.some((line) => /active experience/i.test(line) && /showcase/i.test(line)));
+});
