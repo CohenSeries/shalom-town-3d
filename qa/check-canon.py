@@ -14,6 +14,7 @@ checks = {
     ],
     "index.html": [
         "up to 12 simultaneously docked digital cartridges",
+        "up to 12 simultaneously docked digital cartridges in the browser prototype",
         "22 Hebrew letters",
         "Alef Gate C0",
         "seven capsules C1–C7",
@@ -36,7 +37,7 @@ checks = {
 }
 forbidden = {
     "about.html": ["23 letter levels", "23 letters"],
-    "index.html": ["one Pie Duo cartridge slot", "23 levels Alef to Tav"],
+    "index.html": ["one Pie Duo cartridge slot", "23 levels Alef to Tav", "four simultaneous digital cartridges"],
     "privacy.html": ["one Pie Duo slot", "one cartridge slot"],
     "play.html": ["Number value decides ordinary rounds.", "Number value decides the round."],
 }
