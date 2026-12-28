@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d19"><title>Gold Alone 0.2 — Winterlight Mansion</title>
+<style>
+:root{color-scheme:dark;--gold:#f1c978;--ice:#9fe6ff;--glass:#111c2ddd;--line:#e8c77b55}
+*{box-sizing:border-box}body{margin:0;background:#070b14;color:#f8f3e8;font:14px/1.4 system-ui,sans-serif;overflow:hidden}
+#game{position:fixed;inset:0}canvas{display:block;width:100%;height:100%;touch-action:none}
+header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;pointer-events:none;background:linear-gradient(#060a14cc,transparent)}
+.brand{font-size:11px;letter-spacing:.25em;color:var(--gold)}.brand strong{display:block;color:white;font-size:23px;letter-spacing:.12em}
+.pill{border:1px solid var(--line);border-radius:30px;padding:7px 11px;background:#101a2bbb;font-size:11px}
+#hud{position:fixed;left:16px;top:90px;display:grid;gap:8px;width:160px}
+.stat,.panel{background:var(--glass);border:1px solid var(--line);border-radius:13px;padding:10px 12px;backdrop-filter:blur(14px)}
+.stat span{display:block;color:#a9bfd1;font-size:10px;letter-spacing:.14em}.stat b{font-size:19px}
+#mission{position:fixed;right:16px;top:90px;width:min(280px,35vw)}
+.panel h2{margin:0 0 6px;color:var(--gold);font-size:11px;letter-spacing:.17em;text-transform:uppercase}.panel p{margin:0;color:#d0d9e5;font-size:12px}
+#actions{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:min(700px,94vw)}
+button{color:#fff;background:linear-gradient(135deg,#c9953b44,#4aa7d033);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font:inherit;cursor:pointer;backdrop-filter:blur(12px)}
+button:active{transform:scale(.97)}button:focus-visible{outline:2px solid var(--ice)}
+#message{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;text-align:center;padding:9px 15px;border-radius:20px;background:#0a1324d9;border:1px solid #d8b66a55;color:#f8e7c0;font-size:12px}
+#intro,#result{position:fixed;inset:0;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at center,#172a45c9,#050914ee);backdrop-filter:blur(9px)}
+.card{max-width:600px;text-align:center;padding:30px;border:1px solid #e6bd6a88;border-radius:22px;background:linear-gradient(145deg,#17243aeF,#080e1bf5);box-shadow:0 25px 90px #000b}
+.eyebrow{color:var(--gold);font-size:10px;letter-spacing:.3em}.card h1{font-size:clamp(42px,8vw,76px);line-height:.92;letter-spacing:.08em;margin:14px 0}.card p{color:#c9d8e7}.gold{color:var(--gold)}.hidden{display:none!important}
+#touch{position:fixed;bottom:18px;left:16px;display:none;grid-template-columns:repeat(3,42px);gap:4px}
+#touch button{padding:7px 0}.blank{visibility:hidden}
+@media(max-width:700px){#hud{top:72px;left:8px;width:118px;gap:5px}.stat{padding:7px}.stat b{font-size:15px}#mission{top:72px;right:8px;width:42vw;padding:8px}#mission p{font-size:10px}header{padding:10px}.brand strong{font-size:18px}#touch{display:grid}#actions{left:auto;right:8px;bottom:18px;transform:none;width:calc(100vw - 170px);gap:5px}#actions button{font-size:11px;padding:9px 8px;flex:1}#message{bottom:112px}}
+</style>
+</head>
+<body>
+<div id="game"></div>
+<header><div class="brand">PIE DUO • ORIGINAL CARTRIDGE<strong>GOLD ALONE</strong></div><div class="pill">BUILD 0.2 · 3D MANSION SLICE</div></header>
+<div id="hud">
+ <div class="stat"><span>WINTERLIGHT CORE</span><b id="core">100%</b></div>
+ <div class="stat"><span>STYLE SCORE</span><b id="score">0000</b></div>
+ <div class="stat"><span>TIME LEFT</span><b id="time">03:00</b></div>
+ <div class="stat"><span>GADGETS</span><b id="gadgets">0 / 3</b></div>
+</div>
+<section id="mission" class="panel"><h2>Mission · Protect the Core</h2><p>Explore the mansion, arm all three harmless gadgets, and keep the raiders away from the Winterlight vault. Move with WASD / arrows. Press E near a station. Drag to orbit the camera.</p></section>
+<div id="message">The Winterlight mansion is yours. Find the glowing gadget stations.</div>
+<div id="actions"><button id="foam">① FOAM BURST</button><button id="decoy">② HOLO-DECOY</button><button id="glitter">③ GLITTER SLIDE</button><button id="pause">PAUSE</button><button id="reset">RESTART</button></div>
+<div id="touch"><button class="blank">·</button><button data-key="w">▲</button><button class="blank">·</button><button data-key="a">◀</button><button data-key="s">▼</button><button data-key="d">▶</button></div>
+<div id="intro"><div class="card"><div class="eyebrow">A PIE DUO ORIGINAL · THE WINTERLIGHT HEIST</div><h1>GOLD <span class="gold">ALONE</span></h1><p>Meridian City glows beneath the winter sky. Two salvage raiders have entered the mansion. The Winterlight Core must not fall into their hands.</p><p><b>Explore. Invent. Outsmart. Protect the light.</b></p><button id="start">ENTER THE MANSION</button><p style="font-size:11px">Prototype 0.2 · Browser 3D vertical slice · Original characters and world</p></div></div>
+<div id="result" class="hidden"><div class="card"><div class="eyebrow">WINTERLIGHT REPORT</div><h1 id="resultTitle">NIGHT SAVED</h1><p id="resultText"></p><button id="again">PLAY AGAIN</button></div></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const root=document.querySelector('#game'),msg=document.querySelector('#message'),$=id=>document.getElementById(id);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x091323);scene.fog=new THREE.Fog(0x091323,20,48);
+const camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,100);camera.position.set(0,8,13);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;root.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xc8e6ff,0x33243a,2));
+const keyLight=new THREE.DirectionalLight(0xffd99a,3.1);keyLight.position.set(-7,12,8);keyLight.castShadow=true;keyLight.shadow.mapSize.set(1024,1024);scene.add(keyLight);
+const fill=new THREE.PointLight(0x70cfff,28,24);fill.position.set(7,5,-7);scene.add(fill);
+const mat=(c,rough=.6,metal=0,extra={})=>new THREE.MeshStandardMaterial({color:c,roughness:rough,metalness:metal,...extra});
+const mats={floor:mat(0x34465a),wall:mat(0x172a40),gold:mat(0xe5b957,.28,.55),wood:mat(0x5c3e2c),cream:mat(0xd9c9aa),blue:mat(0x345c7a),glass:mat(0x79c8e8,.15,.2,{transparent:true,opacity:.42}),red:mat(0xc66c55),dark:mat(0x101a2a),green:mat(0x276b5a)};
+function box(x,y,z,sx,sy,sz,m,shadow=true){const o=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),m);o.position.set(x,y,z);o.castShadow=shadow;o.receiveShadow=true;scene.add(o);return o}
+function cylinder(x,y,z,r1,r2,h,m,seg=20){const o=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,seg),m);o.position.set(x,y,z);o.castShadow=true;scene.add(o);return o}
+function sphere(x,y,z,r,m){const o=new THREE.Mesh(new THREE.SphereGeometry(r,18,14),m);o.position.set(x,y,z);o.castShadow=true;scene.add(o);return o}
+// Mansion footprint, open front for camera visibility.
+box(0,-.18,0,22,.35,18,mats.floor);
+for(const [x,z,sx,sz] of [[0,-9,22,.35],[-11,0,.35,18],[11,0,.35,18]])box(x,2.2,z,sx,4.4,sz,mats.wall);
+for(let i=0;i<5;i++){const x=-8.5+i*4.25;box(x,2.5,-8.78,3.6,3.3,.08,mats.glass);box(x,4.2,-8.8,3.7,.12,.18,mats.gold);box(x,0.85,-8.8,3.7,.12,.18,mats.gold)}
+box(0,4.45,-.2,22,.2,18,mat(0x0d1829),false);
+for(const x of [-10,10])for(const z of [-8,8])cylinder(x,2.2,z,.25,.34,4.4,mats.gold);
+box(-7,.35,-4,4,.7,2.1,mats.wood);box(-7,.72,-4,3.8,.12,1.9,mats.cream);
+box(7,.35,-4,3.5,.7,2,mats.blue);box(7,.72,-4,3.35,.12,1.8,mats.cream);
+box(0,.18,5,5,.35,2.6,mats.wood);box(0,.4,5,4.8,.12,2.4,mats.gold);
+for(const x of [-1.8,1.8])for(const z of [4.1,5.9])box(x,-.05,z,.18,.5,.18,mats.wood);
+// Winterlight tree and vault.
+cylinder(-8,.75,-6,.8,.9,1.4,mats.wood);for(let i=0;i<4;i++){const c=new THREE.Mesh(new THREE.ConeGeometry(1.15-i*.19,1.5,9),mats.green);c.position.set(-8,1.7+i*.75,-6);c.castShadow=true;scene.add(c)}
+for(let i=0;i<20;i++){const a=i*2.4,r=.7+(i%4)*.12;sphere(-8+Math.cos(a)*r,1.3+(i%6)*.45,-6+Math.sin(a)*r,.07,i%3?mats.gold:mats.glass)}
+box(0,.7,-1,1.8,1.4,1.4,mats.dark);box(0,1.5,-1,1.4,.15,1.1,mats.gold);const core=sphere(0,2.1,-1,.52,new THREE.MeshStandardMaterial({color:0xffd36b,emissive:0xffa51f,emissiveIntensity:2,roughness:.18}));const coreLight=new THREE.PointLight(0xffbd4b,18,10);coreLight.position.set(0,2,-1);scene.add(coreLight);
+for(let i=0;i<8;i++){const x=-9+(i%4)*6,z=-1+Math.floor(i/4)*4;box(x,.2,z,.8,.4,.8,mats.wood);sphere(x,.55,z,.32,mats.gold)}
+// Decorative ceiling lamps.
+for(const x of [-7,0,7]){cylinder(x,4,-2,.07,.07,.7,mats.gold);sphere(x,3.55,-2,.23,new THREE.MeshStandardMaterial({color:0xffe0a0,emissive:0xffc45c,emissiveIntensity:1.4}))}
+const player=new THREE.Group();const body=new THREE.Mesh(new THREE.CapsuleGeometry(.38,.8,4,8),mat(0xd6a84d));body.position.y=.78;body.castShadow=true;player.add(body);const head=sphere(0,1.55,0,.29,mat(0xe7c49b));player.add(head);const scarf=box(0,1.15,0,.68,.13,.35,mat(0x3f91aa));player.add(scarf);player.position.set(0,0,6);scene.add(player);
+function raider(x,z,color){const g=new THREE.Group();const b=new THREE.Mesh(new THREE.CapsuleGeometry(.42,.65,4,8),mat(color));b.position.y=.72;b.castShadow=true;g.add(b);const visor=box(0,1.35,.32,.52,.18,.08,mats.glass);g.add(visor);const pack=box(0,.75,-.38,.55,.55,.25,mats.dark);g.add(pack);g.position.set(x,0,z);scene.add(g);return {mesh:g,stun:0,speed:1.35+Math.random()*.25,active:true}}
+const enemies=[raider(-8,-6,0xc56b57),raider(8,-6,0x8d78bd)];
+const stationDefs=[{id:'foam',name:'Foam Burst',pos:new THREE.Vector3(-7,0,1),color:0x9feaff},{id:'decoy',name:'Holo-Decoy',pos:new THREE.Vector3(7,0,1),color:0xb69aff},{id:'glitter',name:'Glitter Slide',pos:new THREE.Vector3(0,0,7.5),color:0xffd36b}];
+const stations=stationDefs.map(d=>{const g=new THREE.Group();const base=cylinder(0,.12,0,.65,.65,.24,mats.dark);g.add(base);const orb=new THREE.Mesh(new THREE.OctahedronGeometry(.38),new THREE.MeshStandardMaterial({color:d.color,emissive:d.color,emissiveIntensity:1.5}));orb.position.y=.8;g.add(orb);g.position.copy(d.pos);scene.add(g);return {...d,mesh:g,armed:false,orb}});
+const traps=[];let running=false,paused=false,elapsed=0,score=0,integrity=100,armed=0,last=0,combo=0,comboClock=0;const keys=new Set();let yaw=0,drag=null;
+function say(t){msg.textContent=t}function hud(){$('core').textContent=integrity+'%';$('score').textContent=String(score).padStart(4,'0');$('time').textContent='0'+Math.floor(Math.max(0,180-elapsed)/60)+':'+String(Math.ceil(Math.max(0,180-elapsed)%60)).padStart(2,'0');$('gadgets').textContent=armed+' / 3'}
+function activate(id){if(!running||paused)return;const s=stations.find(s=>s.id===id&&!s.armed);if(!s)return;if(player.position.distanceTo(s.pos)>2.4){say('Move closer to the glowing '+s.name+' station.');return}s.armed=true;armed++;score+=75;s.orb.material.emissiveIntensity=.15;s.orb.material.color.setHex(0x5ee0b5);const ring=new THREE.Mesh(new THREE.TorusGeometry(1.4,.08,8,36),mat(s.color,.25,.3,{emissive:s.color,emissiveIntensity:.8}));ring.rotation.x=Math.PI/2;ring.position.set(s.pos.x,.15,s.pos.z);scene.add(ring);traps.push({id:s.id,pos:s.pos.clone(),radius:2.6,life:18,ring,hit:new Set()});say(s.name+' armed. Lead a raider into its radius.');hud()}
+function interact(){const s=stations.filter(s=>!s.armed).sort((a,b)=>player.position.distanceTo(a.pos)-player.position.distanceTo(b.pos))[0];if(s)activate(s.id);else say('All three gadgets are armed. Keep the raiders away from the Core!')}
+function finish(win){running=false;$('resultTitle').textContent=win?'NIGHT SAVED':'CORE COMPROMISED';$('resultText').textContent=win?'You protected the Winterlight Core with '+score+' style points. The city shines on.':'The raiders breached the vault. Final style score: '+score+'. Try another route and chain the gadgets.';$('result').classList.remove('hidden')}
+function start(){elapsed=0;score=0;integrity=100;armed=0;combo=0;comboClock=0;running=true;paused=false;player.position.set(0,0,6);enemies[0].mesh.position.set(-8,0,-6);enemies[1].mesh.position.set(8,0,-6);enemies.forEach(e=>{e.stun=0;e.active=true;e.mesh.visible=true});traps.splice(0).forEach(t=>scene.remove(t.ring));stations.forEach(s=>{s.armed=false;s.orb.material.emissiveIntensity=1.5;s.orb.material.color.setHex(s.color)});$('intro').classList.add('hidden');$('result').classList.add('hidden');say('Find the three glowing stations. Protect the Winterlight Core.');hud();last=performance.now()}
+function update(dt){if(!running||paused)return;elapsed+=dt;comboClock=Math.max(0,comboClock-dt);if(comboClock===0)combo=0;
+let f=(keys.has('w')||keys.has('ArrowUp')?1:0)-(keys.has('s')||keys.has('ArrowDown')?1:0),side=(keys.has('d')||keys.has('ArrowRight')?1:0)-(keys.has('a')||keys.has('ArrowLeft')?1:0);const v=new THREE.Vector3(side,0,-f);if(v.lengthSq()>0){v.normalize().applyAxisAngle(new THREE.Vector3(0,1,0),yaw);player.position.addScaledVector(v,dt*4.3);player.rotation.y=Math.atan2(v.x,v.z)}player.position.x=THREE.MathUtils.clamp(player.position.x,-9.7,9.7);player.position.z=THREE.MathUtils.clamp(player.position.z,-7.7,8.3);
+const targetCam=new THREE.Vector3(player.position.x+Math.sin(yaw)*10,7.5,player.position.z+Math.cos(yaw)*10);camera.position.lerp(targetCam,.07);camera.lookAt(player.position.x,1,player.position.z);
+for(const e of enemies){if(!e.active)continue;if(e.stun>0){e.stun-=dt;e.mesh.rotation.y+=dt*3;continue}const p=e.mesh.position,to=player.position.clone().sub(p);to.y=0;const coreVec=new THREE.Vector3(0,0,-1).sub(p);coreVec.y=0;const goal=to.length()<8?to:coreVec;if(goal.length()>0){goal.normalize();p.addScaledVector(goal,e.speed*dt);e.mesh.rotation.y=Math.atan2(goal.x,goal.z)}if(p.distanceTo(new THREE.Vector3(0,0,-1))<1.7){integrity=Math.max(0,integrity-14*dt);say('The raiders are pressuring the Winterlight vault!')}}
+for(const t of traps){t.life-=dt;t.ring.scale.setScalar(1+.08*Math.sin(elapsed*5));for(const e of enemies){if(e.active&&e.stun<=0&&e.mesh.position.distanceTo(t.pos)<t.radius&&!t.hit.has(e)){t.hit.add(e);e.stun=t.id==='decoy'?5.5:7;combo++;comboClock=8;score+=200+combo*75;say((t.id==='foam'?'FOAM FLOOD!':t.id==='decoy'?'HOLOGRAM HIJINKS!':'GLITTER SLIDE!')+' Combo x'+combo+' · +'+(200+combo*75));}}}
+if(integrity<=0)finish(false);else if(elapsed>=180)finish(true);hud()}
+function frame(t){const dt=Math.min(.04,(t-last)/1000||0);last=t;update(dt);core.rotation.y+=dt*.6;core.scale.setScalar(1+.05*Math.sin(t*.003));renderer.render(scene,camera);requestAnimationFrame(frame)}
+$('start').onclick=start;$('again').onclick=start;$('foam').onclick=()=>activate('foam');$('decoy').onclick=()=>activate('decoy');$('glitter').onclick=()=>activate('glitter');$('reset').onclick=start;$('pause').onclick=()=>{if(!running)return;paused=!paused;$('pause').textContent=paused?'RESUME':'PAUSE';say(paused?'Game paused.':'Back in the mansion.')};window.addEventListener('keydown',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;keys.add(k);if(k==='e')interact();if(k==='Escape'&&running){paused=!paused;$('pause').textContent=paused?'RESUME':'PAUSE'}});window.addEventListener('keyup',e=>keys.delete(e.key.length===1?e.key.toLowerCase():e.key));window.addEventListener('blur',()=>keys.clear());
+$('touch').querySelectorAll('[data-key]').forEach(b=>{const k=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();keys.add(k)});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys.delete(k)))});
+renderer.domElement.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};renderer.domElement.setPointerCapture(e.pointerId)});renderer.domElement.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag.x)*.006;drag={x:e.clientX,y:e.clientY}});renderer.domElement.addEventListener('pointerup',()=>drag=null);renderer.domElement.addEventListener('pointercancel',()=>drag=null);
+window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7))});
+hud();requestAnimationFrame(frame);
+</script>
+</body></html>
