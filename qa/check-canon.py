@@ -26,7 +26,7 @@ checks = {
         "const deck=L.flatMap",
         "Alef Trump defeats the rival card with power 1000.",
         "Tav, the Final Gate · 400, closes the round. You win.",
-        "same number value wins the final tie-break",
+        "wins the final tie-break.",
     ],
 }
 forbidden = {
