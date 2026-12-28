@@ -8,7 +8,7 @@
 
 ## 1. Product definition
 
-A premium, collectible, wearable 63 × 88 mm badge with a translucent glass-like body, crisp Paleo Hebrew and modern Hebrew artwork, a refined gold-toned identity detail, and an optional sealed Jerusalem-sand capsule. It should feel like a small piece of futuristic educational jewelry or a museum-quality achievement token—not a thick toy, opaque plaque, or generic keychain.
+A premium, collectible, wearable 63 × 88 mm badge with a translucent glass-like body, crisp Paleo Hebrew and modern Hebrew artwork, a refined gold-toned identity detail, and an optional sealed holy-water capsule. It should feel like a small piece of futuristic educational jewelry or a museum-quality achievement token—not a thick toy, opaque plaque, or generic keychain.
 
 The 22 standard badge designs share one mechanical platform. Only the letter artwork, capsule identity, translucent accent tint, and companion-specific graphic elements change. Keep Alef Gate (C0) and Tav Final Gate as distinct special editions rather than silently folding them into the 22-card run.
 
@@ -32,12 +32,12 @@ The 22 standard badge designs share one mechanical platform. Only the letter art
 | Overall tolerance | ±0.05 mm | Aspirational; validate achievable process and measurement |
 | Maximum warp | 0.4 mm | Prototype acceptance target; inspect on flat plate |
 | Lanyard hole location | 9 mm from top edge, top-center/top-right direction | Exact hole diameter and edge clearance still need dimensioned drawing |
-| Sand recess | Ø10.1 mm × 1.0 mm deep | Existing concept; geometry does not yet reconcile with fill volume |
+| Holy-water reservoir | Ø10.1 mm × 1.0 mm deep | Replace with a liquid-compatible reservoir; final volume and geometry require calculation and testing |
 | Clear dome | approx. Ø10 mm × 2.5 mm dome height | Existing concept; mating lip and retaining method unresolved |
 | Seal | Silicone micro O-ring | Cross-section, hardness, squeeze, groove, and supplier grade unresolved |
-| Sand fill | 0.3 cc | Existing concept; requires larger reservoir or revised fill quantity |
+| Holy-water fill | 0.3 cc | Target volume not yet fixed; determine from reservoir geometry, headspace, fill process, and thermal expansion |
 
-**Do not release manufacturing CAD until the sand reservoir, dome, and O-ring are dimensioned as one sealed assembly.** The current 10.1 mm × 1.0 mm recess is not a plausible 0.3 cc reservoir. Select the desired fill quantity after a volume calculation and physical sample test.
+**Do not release manufacturing CAD until the holy-water reservoir, dome, and O-ring are dimensioned as one sealed assembly.** The current 10.1 mm × 1.0 mm recess holds only about 0.080 cc before tolerances, so it cannot hold 0.3 cc. Redesign the liquid chamber and dome as one sealed assembly; set a smaller verified fill volume or increase the chamber envelope. Include headspace for thermal expansion and a controlled filling/closing process.
 
 ## 4. Material and process recommendation
 
@@ -54,7 +54,7 @@ For repeatable high-clarity parts, obtain quotes for optical clear cast/acrylic 
 - Do not use brittle resin for a badge intended to be worn or handled roughly without impact testing.
 - Do not use uncured resin or an unverified coating in skin-contact areas.
 - Round and polish edges; inspect hole strength and lanyard pull-out.
-- Keep sand sealed away from skin and children; use a mechanically retained dome and validated seal.
+- Keep holy water hermetically contained and inaccessible during ordinary wear; use a mechanically retained, liquid-compatible dome and validated seal. Do not market the badge as a drinking vessel or imply the contents are sterile. Confirm fluid compatibility, leakage resistance, evaporation control, and safe handling.
 - Test temperature, drop, scratch, UV/color stability, and repeated lanyard loading before sale.
 - Provide material and care information with the finished product.
 
@@ -64,7 +64,7 @@ Each badge design should ship as a controlled package:
 1. Native editable CAD source (parametric STEP or native CAD project).
 2. 3MF print file with named parts, units in millimeters, and intended orientation.
 3. STL mesh export for broad printer compatibility.
-4. 2D dimensioned drawing PDF: front, back, side, section through sand reservoir, lanyard detail, and assembly detail.
+4. 2D dimensioned drawing PDF: front, back, side, section through holy-water reservoir, lanyard detail, and assembly detail.
 5. Exploded assembly view and bill of materials.
 6. Artwork source: vector SVG/PDF for Hebrew letterforms and permitted brand elements.
 7. Revision notes, material assumptions, print settings tested, and inspection checklist.
@@ -80,7 +80,7 @@ These are proposed positioning tiers, not final prices:
 |---|---|---:|
 | Digital Designer File | STL/3MF plus personal-use license and preview render | $24 |
 | Translucent Made-to-Order | Finished printed badge, polished/finished and inspected | $59 |
-| Premium Collector Edition | Finished translucent badge, sealed sand feature, refined metallic-look detail, presentation case, numbered certificate | $99 |
+| Premium Collector Edition | Finished translucent badge, sealed holy-water feature, refined metallic-look detail, presentation case, numbered certificate | $99 |
 
 Before publishing prices, calculate material, machine time, labor, failed-print allowance, finishing, assembly, packaging, payment fees, taxes, shipping, returns, and margin. A downloadable file must not imply that a customer may resell prints or redistribute the file. State printer/material compatibility and the exact license.
 
@@ -110,8 +110,8 @@ Before publishing prices, calculate material, machine time, labor, failed-print 
 ## 8. Decisions still required before production CAD
 
 1. Exact lanyard-hole diameter and whether the hole is centered or offset.
-2. Whether the sand feature is mandatory on every badge or reserved for premium editions.
-3. Whether the 0.3 cc fill quantity is fixed or can be reduced to suit the compact recess.
+2. Whether the holy-water feature is mandatory on every badge or reserved for premium editions.
+3. Final holy-water fill volume and headspace after the reservoir is redesigned.
 4. Whether the badge is a rigid wearable card or a display collectible with a separate lanyard adapter.
 5. Preferred final manufacturing route after supplier sample comparison.
 6. Final Hebrew glyph artwork, companion illustration, and color mapping for all 22 badges.
