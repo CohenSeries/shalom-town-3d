@@ -1,25 +1,28 @@
 # The Living Glass Bible — Visual System
-Version: 1.0 · Status: design direction and acceptance contract; not yet implemented in the reader
+Version: 1.1 · Status: design direction and acceptance contract; not yet implemented in the reader
 
 ## Product promise
-A translucent, color-coded Bible that makes people stop and look twice, then invites them to open it and read comfortably. The Bible is the product; the visual technology serves the text.
+A translucent, color-coded Bible scroll experience that makes people stop and look twice, then invites them to read comfortably for hours. The scroll is the product; the visual technology serves the scripture.
 
-## Signature experience
-1. Shelf: a collectible jewel-like cartridge appears with its title, edition, and completion/progress details.
-2. Reveal: opening the cartridge reveals a luminous book object, not a generic app tile.
-3. Unfold: the Pie Duo's two display panels open into a two-page book spread with a controlled hinge-like motion.
-4. Read: translucent pages settle into a stable reading plane with high-contrast scripture.
-5. Study: the second panel can host notes, cross references, and source-backed lexical detail; the reader can switch to a unified continuous spread.
-6. Return: closing the book returns to the cartridge experience. Ejecting it never erases the reader's saved position or annotations.
+## Signature experience — scroll first
+1. Shelf: a collectible jewel-like cartridge appears with its title, edition, and reading progress.
+2. Reveal: opening the cartridge reveals a luminous scroll assembly, not a generic app tile or a book.
+3. Unroll: one or two refined rollers reveal a broad, translucent parchment-glass reading surface.
+4. Read: the scroll settles into a stable plane. Scripture is crisp, opaque, high contrast, and immediately readable.
+5. Study: a companion panel can show verified Hebrew/Greek alignment, notes, cross references, and lexical detail; alternatively the scroll spans both displays.
+6. Navigate: readers can roll/unroll, move through the text, zoom, jump directly to book/chapter/verse, or switch to a static reading view.
+7. Return: closing the experience returns to the cartridge shelf. Ejecting it never erases saved position or annotations.
 
-## Material language
-- Page body: softly frosted, translucent glass-like material with a stable neutral text plane.
-- Page edge: thin, book-specific translucent tint; subtle internal light, never a neon border.
-- Page stack: visible layered depth and fine edge separation.
-- Cover: premium clear or tinted glass-like cover with restrained gold title treatment.
-- Hardware cues: precise seams, polished chamfers, soft reflections, no oversized screws or fake mechanical clutter.
-- Text: neutral high-contrast ink; scripture is never rendered as low-opacity glass lettering.
-- Motion: smooth, deliberate opening and page turns; no motion behind the reading line.
+## Readability is a release gate
+- Scripture must be the highest-clarity element in the interface. No reflections, animation, glow, texture, or translucent text may reduce legibility.
+- Use a neutral, high-contrast text plane over the translucent material. Text itself is never low-opacity.
+- Offer adjustable type size, line spacing, paragraph/verse spacing, margins, and a plain high-contrast mode.
+- Keep line lengths comfortable; do not scale text down to fit a panoramic scroll. On narrow screens use a single reading column.
+- Keep book/chapter/verse references visible and verse boundaries clear.
+- Hebrew and Greek must use suitable fonts, correct shaping, diacritics, and bidi isolation. Never use decorative fonts for scripture.
+- Provide a static-scroll mode, reduced motion, keyboard access, screen-reader labels, and touch-friendly controls.
+- Test readability at phone width, tablet, desktop, dual-screen, unified-wide, and portrait orientations, in bright and dim environments.
+- Decorative color coding must always be accompanied by the written book name and another navigation cue.
 
 ## 66-book color identity
 Every book receives a stable tint token. Color should be coordinated by testament and family while remaining individually distinguishable. Each book is also named in text and may use a small non-color marker. A color registry must live in source data rather than being duplicated across components.
