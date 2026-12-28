@@ -1,0 +1,29 @@
+name: Pie Duo cartridge contract
+on:
+  pull_request:
+    paths:
+      - "PIE_CARTRIDGE_REGISTRY.json"
+      - "PIE_DUO_CARTRIDGE_ARCHITECTURE.md"
+      - "duo-lab/index.html"
+      - "README.md"
+      - "tests/**"
+      - ".github/workflows/pie-duo-cartridges.yml"
+  push:
+    branches: [main]
+    paths:
+      - "PIE_CARTRIDGE_REGISTRY.json"
+      - "PIE_DUO_CARTRIDGE_ARCHITECTURE.md"
+      - "duo-lab/index.html"
+      - "README.md"
+      - "tests/**"
+      - ".github/workflows/pie-duo-cartridges.yml"
+
+jobs:
+  registry-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/pie-duo-cartridge-registry.test.mjs
