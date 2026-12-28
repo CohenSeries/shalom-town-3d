@@ -27,3 +27,11 @@ Cartridge actions in the Device Lab are a local prototype only. They do not impl
 4. **Cartridges** — the install/load/eject metaphor for experiences; removing one must not erase saved progress.
 
 Motto: **Be a light. Be saved.**
+
+## Integrated cartridge behavior
+
+The Device Lab is the canonical interactive Pie Duo entry point. Its Pie OS cartridge shelf supports up to four simultaneously docked experiences in this browser prototype. Each inserted experience remains visible as a tab, can be selected independently, and has its own eject action. Ejecting first protrudes the selected tab; users can drag it back to the shelf or confirm removal. The removed experience remains available on the shelf for reinsertion, and its local progress is stored separately from the dock state.
+
+Cluster Dual is available as a Pie OS cartridge. Its in-experience **Eject cartridge** control returns to the Device Lab and identifies the Cluster Dual tab for removal. The cartridge magazine and game progress are local to this browser; this does not imply account sync or production multiplayer.
+
+The four-slot capacity is a current software prototype limit, not a physical hardware specification. Touch, keyboard, gamepad, reduced-motion, and real-device behavior still require manual acceptance testing.

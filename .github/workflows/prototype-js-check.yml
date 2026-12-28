@@ -1,0 +1,56 @@
+name: Prototype JavaScript checks
+
+on:
+  push:
+    branches: [main, "feat/**"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  inline-js:
+    name: Validate inline JavaScript in HTML prototypes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check Cohen Series canon and Pie Duo architecture copy
+        run: python3 qa/check-canon.py
+      - name: Syntax-check every inline script
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          import subprocess
+          import tempfile
+          import sys
+
+          files = sorted(Path(".").rglob("*.html"))
+          checked = 0
+          failed = False
+          pattern = re.compile(r"<script\b(?![^>]*\bsrc=)[^>]*>(.*?)</script\s*>", re.I | re.S)
+          with tempfile.TemporaryDirectory() as tmp:
+              for html_path in files:
+                  source = html_path.read_text(encoding="utf-8")
+                  for index, match in enumerate(pattern.finditer(source), start=1):
+                      script = match.group(1).strip()
+                      if not script:
+                          continue
+                      script_path = Path(tmp) / f"inline-{checked + 1}.mjs"
+                      script_path.write_text(script, encoding="utf-8")
+                      result = subprocess.run(["node", "--check", str(script_path)], text=True, capture_output=True)
+                      checked += 1
+                      if result.returncode:
+                          failed = True
+                          print(f"FAIL: {html_path} inline script {index}")
+                          print(result.stderr)
+                      else:
+                          print(f"PASS: {html_path} inline script {index}")
+          print(f"Checked {checked} inline scripts across {len(files)} HTML files.")
+          sys.exit(1 if failed else 0)
+          PY
