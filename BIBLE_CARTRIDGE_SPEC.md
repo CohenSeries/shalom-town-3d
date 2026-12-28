@@ -103,8 +103,10 @@ The current default-branch source was inspected after this contract was added.
 ### Verified in source
 - `assets/app.js` contains a Bible reader component with book/chapter/verse selectors, page navigation, single-page and facing-page layouts, keyboard arrows, touch swipe, KJV-only toggle, large-text toggle, and a 1611 availability notice.
 - The reader declares a 31,102-page sequence ending at Revelation 22:21 and maps the 66 canonical book records into 12 lazy-loaded data volumes.
+- The reader's in-app descriptive string reports 447,743 tappable original-language tokens, broken down as 447,125 verse words plus 618 heading/subscription tokens. This is a source-declared count, not an independently recomputed validation result.
 - All 12 referenced files were confirmed to exist in the repository: `assets/bible/vol-1.json.gz` through `vol-12.json.gz`.
 - The reader code includes KJV phrase search, reference lookup, Strong's-number search, original-word/gloss search, tappable word details, and on-device current-page/bookmark storage.
+- The app's in-code product description calls the reader a complete translucent, colour-coded KJV interlinear Bible. Treat that as an intended/current product claim only; the page-material rendering and reading quality still require browser/device inspection and contrast testing.
 - Bookmarks are capped at 50 and stored in localStorage; current page is also stored locally.
 - The app source describes the STEP Bible original-word data as CC BY 4.0 and the KJV 1769 text as the standardised reading layer. `NOTICE.md` records attribution and says the 1611 layer remains empty pending a verified source.
 
