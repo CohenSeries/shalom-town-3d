@@ -1,5 +1,5 @@
 # Bible Cartridge — Product & Engineering Specification
-Version: 0.1 · Status: implementation contract, not a claim of completed features
+Version: 0.2 · Status: implementation contract, not a claim of completed features
 
 ## Product placement
 - Pie Duo is the parent digital platform.
@@ -8,7 +8,7 @@ Version: 0.1 · Status: implementation contract, not a claim of completed featur
 - Cohen Series remains a separate experience inside Pie OS; it may link to Hebrew learning resources without taking ownership of Bible reading progress.
 
 ## Experience promise
-A beautiful, legible, study-first digital Bible that feels like opening a collectible translucent book. The visual treatment must never reduce scripture readability or imply that decorative animation is scripture content.
+A beautiful, legible, study-first digital Bible presented as collectible translucent scrolls. Scrolls—not books, page stacks, or facing pages—are the primary reading metaphor. The visual treatment must never reduce scripture readability or imply that decorative animation is scripture content.
 
 ## Canonical content scope
 - Canon: 66-book Protestant Bible, with an explicit Old Testament / New Testament boundary and canonical book order.
@@ -25,7 +25,22 @@ A beautiful, legible, study-first digital Bible that feels like opening a collec
 4. Listen — reserved until licensed audio is supplied; no generated narration presented as an authorized recording.
 5. Presentation — clean, large-type, dual-screen teaching view.
 
-## Translucent book design
+## Scroll-first translucent design (authoritative)
+- The primary reader is a translucent scroll, not a book, page stack, or facing-page layout.
+- Scripture rests on a stable, high-contrast reading plane over a softly translucent parchment-glass surface. The material may glow at its edges; text itself stays crisp, opaque, and readable.
+- The scroll may be revealed from one or two refined rollers. Rollers are visual framing and navigation affordances, never obstacles over text.
+- Horizontal unfolding/rolling reveals scripture in stable reading columns. Text must not stretch, warp, blur, or reflow unpredictably during motion.
+- Provide explicit controls for unroll/roll, scroll position, zoom, book/chapter/verse jump, and continuous reading. Users must also be able to stop motion and read a static scroll.
+- Keep a persistent reference label visible (book, chapter, verse range) and provide clear boundaries between verses.
+- Read mode prioritizes large comfortable type, line length, spacing, and contrast. Study mode may show synchronized English/Hebrew/Greek rows or columns only where source coverage is verified.
+- Dual-screen mode: the scroll may span both screens, or one screen may hold scripture while the other holds study tools. Unified mode: one continuous wide scroll. Portrait mode: a legible single-column viewport with simple scroll controls; do not force tiny panoramic text.
+- Reduced-motion and no-animation modes are required. Motion and reflections must never pass over active reading lines.
+- Color-coded book identity remains visible in labels/tabs, but color is never the sole identifier.
+
+## Retired book-page concept (not the primary reader)
+- Facing pages, page stacks, scroll movement, and book-spine metaphors are superseded for the main Bible reading experience. They may exist only as optional archival/alternate presentation experiments and must not be the default.
+
+## Legacy translucent book design (reference only)
 - Each Bible book receives a distinct, consistent translucent page tint. Use a restrained palette tested for contrast; color is navigation metadata, never the only means of identification.
 - Pages remain opaque enough behind text to maintain WCAG AA contrast in light and dark environments.
 - Use a frosted-glass page surface, subtle edge tint, restrained gold navigation accents, and a readable high-contrast text layer.
@@ -77,7 +92,7 @@ All source-derived records retain provenance. Dataset updates must not silently 
 4. Interlinear: Hebrew/Greek only appears where verified; alignment and RTL rendering survive resize, rotation, and screen-mode changes.
 5. Study: lexical panels show provenance; unavailable fields do not fabricate values.
 6. Persistence: bookmarks, notes, highlights, and reading position survive reload and cartridge eject/reinsert.
-7. Visual: translucent pages remain readable in light/dark backgrounds and on both displays.
+7. Visual: translucent scroll surfaces remain readable in light/dark backgrounds and on both displays.
 8. Motion: page turns complete, do not trap input, and respect reduced-motion settings.
 9. Offline: explicitly downloaded/installed datasets remain readable without a network; missing datasets show a clear offline state.
 10. Privacy: local-only storage is accurately disclosed; no sync claim without a tested backend.
