@@ -27,6 +27,8 @@ checks = {
         "Alef Trump defeats the rival card with power 1000.",
         "Tav, the Final Gate · 400, closes the round. You win.",
         "wins the final tie-break.",
+        "Alef and Tav cancel each other out. No winner and no points.",
+        "Alef and Tav cancel each other out; this clash is a draw with no points",
     ],
 }
 forbidden = {
