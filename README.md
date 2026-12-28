@@ -1,2 +1,29 @@
-# shalom-town-3d
-Universe v0.6 - Shalom Town 3D (GitHub Pages deployment)
+# Pie Duo — Cohen Laban Universe inside
+
+Pie Duo is the parent digital platform. Pie OS lives inside it. Cohen Laban Universe and the other Cohen experiences live inside Pie OS as apps and cartridges.
+
+## Play the interactive 3D Pie Duo
+
+**[Open the Pie Duo 3D Device Lab](https://cohenseries.github.io/shalom-town-3d/duo-lab/)**
+
+The Device Lab is a separate, safe-to-test interactive 3D prototype. It includes:
+- A foldable two-panel Pie Duo model with a gold hinge and translucent color finishes.
+- Dual display mode (two independent workspaces).
+- Unified display mode (one continuous workspace spanning both panels).
+- Focus mode, hinge-angle control, orbit/zoom, and landscape/portrait/tabletop presentation.
+- Local cartridge loading for Cohen Laban Universe, Cohen Series, Bible Library, Ren Hebrew Academy, Theater, and Storehouse.
+
+Cartridge actions in the Device Lab are a local prototype only. They do not imply accounts, cloud sync, purchases, physical cartridges, or a finished production service.
+
+## Existing experience
+
+[Open the existing Shalom Town 3D / Pie Duo application](https://cohenseries.github.io/shalom-town-3d/)
+
+## Product architecture
+
+1. **Pie Duo** — parent digital platform and interactive 3D device.
+2. **Pie OS** — operating system rendered on the device displays.
+3. **Pie experiences** — apps, games, learning spaces, media, and workspaces.
+4. **Cartridges** — the install/load/eject metaphor for experiences; removing one must not erase saved progress.
+
+Motto: **Be a light. Be saved.**
