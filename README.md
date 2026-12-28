@@ -47,4 +47,4 @@ Cluster Dual is available as a Pie OS cartridge. Its in-experience **Eject cartr
 
 Bible Library now opens the existing reader inside Pie OS through the `#/pie/bible` route. This integrates the current reader; it does not complete the scroll-first visual redesign. The current facing-page presentation still needs to be replaced by the translucent, readable scroll experience, and Hebrew/Greek token alignment must not be described as fully verified until its coverage and alignment checks are complete.
 
-The four-slot capacity is a current software prototype limit, not a physical hardware specification. Touch, keyboard, gamepad, reduced-motion, and real-device behavior still require manual acceptance testing.
+The twelve-slot capacity is a current software prototype limit, not a physical hardware specification. Touch, keyboard, gamepad, reduced-motion, and real-device behavior still require manual acceptance testing.
