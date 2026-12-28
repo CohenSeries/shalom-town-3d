@@ -43,7 +43,7 @@ The Device Lab is the canonical interactive Pie Duo entry point. Its Pie OS cart
 
 Cluster Dual is available as a Pie OS cartridge. Its in-experience **Eject cartridge** control returns to the Device Lab and identifies the Cluster Dual tab for removal. The cartridge magazine and game progress are local to this browser; this does not imply account sync or production multiplayer.
 
-The four-slot capacity is a current software prototype limit, not a physical hardware specification. Touch, keyboard, gamepad, reduced-motion, and real-device behavior still require manual acceptance testing.
+The twelve-slot capacity is only the current browser software prototype limit; it does not define or restrict the expandable physical cartridge magazine. Touch, keyboard, gamepad, reduced-motion, and real-device behavior still require manual acceptance testing.
 
 
 ## Canonical cartridge registry
