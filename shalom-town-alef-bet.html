@@ -32,10 +32,16 @@ const letters=[
 ["ש","Shin","sh / s","Teeth (traditional pictograph)","שׁ is /sh/; שׂ is /s/."],
 ["ת","Tav","t","Mark / sign (traditional pictograph)","The final letter of the Hebrew alphabet."]
 ];
-let index=Number(localStorage.getItem("shalom-alef-index-v1")||0),earned=JSON.parse(localStorage.getItem("shalom-alef-earned-v1")||"[]"),locked=false,choiceOrder=[];
+let index=0,earned=[],locked=false;
 const $=id=>document.getElementById(id);
-function save(){localStorage.setItem("shalom-alef-index-v1",String(index));localStorage.setItem("shalom-alef-earned-v1",JSON.stringify(earned))}
-function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+try{
+  const storedIndex=Number(localStorage.getItem("shalom-alef-index-v1")||0);
+  const storedEarned=JSON.parse(localStorage.getItem("shalom-alef-earned-v1")||"[]");
+  if(Number.isInteger(storedIndex)&&storedIndex>=0&&storedIndex<letters.length)index=storedIndex;
+  if(Array.isArray(storedEarned))earned=[...new Set(storedEarned.filter(glyph=>letters.some(letter=>letter[0]===glyph)))];
+}catch{index=0;earned=[];}
+function save(){try{localStorage.setItem("shalom-alef-index-v1",String(index));localStorage.setItem("shalom-alef-earned-v1",JSON.stringify(earned))}catch{}}
+function shuffle(items){const result=[...items];for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]]}return result}
 function render(){index=Math.min(index,21);const x=letters[index];$("heroGlyph").textContent=x[0];$("letterTitle").textContent="Meet "+x[1];$("letterSound").textContent="Sound: "+x[2];$("letterForm").textContent="Form: "+x[0]+(index===10?" · final ך":index===12?" · final ם":index===13?" · final ן":index===16?" · final ף":index===17?" · final ץ":"");$("letterMeaning").textContent=x[3]+". "+x[4];$("stage").textContent="MISSION "+String(index+1).padStart(2,"0")+" · LETTER RECOGNITION";$("prompt").textContent="The guide shows "+x[0]+". Choose its name to earn this companion.";const opts=shuffle([x,...shuffle(letters.filter((_,i)=>i!==index)).slice(0,3)]);$("answers").innerHTML="";opts.forEach(o=>{const b=document.createElement("button");b.textContent=o[0]+"  ·  "+o[1];b.onclick=()=>{if(locked)return;locked=true;if(o===x){$("feedback").textContent="Correct! "+x[1]+" joins your companion team.";if(!earned.includes(x[0]))earned.push(x[0]);$("next").disabled=false;save();roster()}else{$("feedback").textContent="Not quite. Look at the letter shape and try the mission again.";locked=false}};$("answers").append(b)});$("count").textContent=earned.length+" / 22 companions";$("bar").style.width=(earned.length/22*100)+"%";$("next").disabled=!earned.includes(x[0]);$("next").textContent=index===21?"Finish Alef–Bet Journey":"Continue journey";$("feedback").textContent=earned.includes(x[0])?"Companion already earned. Replay to practice.":"";locked=false;roster()}
 function roster(){$("roster").innerHTML=earned.length?letters.filter(x=>earned.includes(x[0])).map(x=>'<span class="companion"><b style="font-size:1.4rem">'+x[0]+'</b> '+x[1]+'</span>').join(""):"No companions earned yet."}
 $("next").onclick=()=>{if(!earned.includes(letters[index][0]))return;if(index<21)index++;save();render()};

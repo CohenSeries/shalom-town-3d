@@ -16,9 +16,15 @@ const missions=[
 {stage:"MISSION 05 · VERBS",title:"Time-shift challenge",example:"כָּתַב · כּוֹתֵב · יִכְתֹּב",lesson:"Hebrew verbs change form. These examples illustrate a past form (katav, he wrote), a present masculine singular participle (kotev, writing/writes), and a future form (yikhtov, he will write).",prompt:"Which form is the past-tense example here?",answers:["כָּתַב · katav","כּוֹתֵב · kotev","יִכְתֹּב · yikhtov","כ־ת־ב · root only"],correct:0,why:"Correct. כָּתַב (katav) is the third-person masculine singular past form."},
 {stage:"MISSION 06 · SENTENCES",title:"Become a reader",example:"הַיֶּלֶד קוֹרֵא",lesson:"הַיֶּלֶד קוֹרֵא means “the boy reads / is reading.” הַ־ marks “the”; קוֹרֵא is a masculine singular present participle from the Q-R-A reading family.",prompt:"What is the sentence saying?",answers:["The boy reads.","The house is big.","The girl writes.","Peace is here."],correct:0,why:"Correct. You used vocabulary, the definite article, and a verb form to understand a sentence."}
 ];
-let current=Number(localStorage.getItem("shalom-grammar-index-v1")||0),done=JSON.parse(localStorage.getItem("shalom-grammar-done-v1")||"[]"),locked=false;
+let current=0,done=[],locked=false;
 const $=id=>document.getElementById(id);
-function save(){localStorage.setItem("shalom-grammar-index-v1",String(current));localStorage.setItem("shalom-grammar-done-v1",JSON.stringify(done))}
+try{
+  const storedIndex=Number(localStorage.getItem("shalom-grammar-index-v1")||0);
+  const storedDone=JSON.parse(localStorage.getItem("shalom-grammar-done-v1")||"[]");
+  if(Number.isInteger(storedIndex)&&storedIndex>=0&&storedIndex<missions.length)current=storedIndex;
+  if(Array.isArray(storedDone))done=[...new Set(storedDone.filter(n=>Number.isInteger(n)&&n>=0&&n<missions.length))];
+}catch{current=0;done=[];}
+function save(){try{localStorage.setItem("shalom-grammar-index-v1",String(current));localStorage.setItem("shalom-grammar-done-v1",JSON.stringify(done))}catch{}}
 function render(){current=Math.min(current,5);const m=missions[current];$("stage").textContent=m.stage;$("title").textContent=m.title;$("example").textContent=m.example;$("lesson").textContent=m.lesson;$("prompt").textContent=m.prompt;$("answers").innerHTML="";m.answers.forEach((a,i)=>{const b=document.createElement("button");b.textContent=a;b.onclick=()=>{if(locked)return;locked=true;if(i===m.correct){if(!done.includes(current))done.push(current);$("feedback").textContent=m.why;$("next").disabled=false;save();updateMap()}else{$("feedback").textContent="Not yet. Re-read the clue and try another answer.";locked=false}};$("answers").append(b)});$("feedback").textContent=done.includes(current)?"Mission complete. Replay to practice.":"";$("next").disabled=!done.includes(current);$("next").textContent=current===5?"Journey complete":"Next mission";$("count").textContent=done.length+" / 6 missions";$("bar").style.width=(done.length/6*100)+"%";locked=false;updateMap()}
 function updateMap(){$("map").innerHTML=missions.map((m,i)=>'<div class="unit '+(done.includes(i)?"done":"")+'"><b>'+(done.includes(i)?"✓ ":"")+m.stage+'</b><div>'+m.title+'</div></div>').join("")}
 $("next").onclick=()=>{if(!done.includes(current))return;if(current<5)current=(current+1)%6;save();render()};
