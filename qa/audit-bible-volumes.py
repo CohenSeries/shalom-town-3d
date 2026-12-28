@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import gzip
 import json
-import math
 import sys
 from collections import Counter
 from pathlib import Path
@@ -50,7 +49,7 @@ def audit(path: Path) -> tuple[bool, dict[str, Any]]:
     object_count = 0
     array_count = 0
     surrogate_paths: list[str] = []
-    candidate_refs: Counter[tuple[Any, Any, Any]] = Counter()
+    candidate_refs: Counter[tuple[str, str, str]] = Counter()
     tokenish_arrays = 0
 
     for node_path, node in walk(payload):
@@ -58,7 +57,8 @@ def audit(path: Path) -> tuple[bool, dict[str, Any]]:
             object_count += 1
             key_counts.update(str(key) for key in node)
             if all(key in node for key in ("bookId", "chapterNumber", "verseNumber")):
-                candidate_refs[(node["bookId"], node["chapterNumber"], node["verseNumber"])] += 1
+                candidate_ref = tuple(json.dumps(node[key], ensure_ascii=False, sort_keys=True) for key in ("bookId", "chapterNumber", "verseNumber"))
+                candidate_refs[candidate_ref] += 1
         elif isinstance(node, list):
             array_count += 1
             leaf = node_path.lower()
