@@ -3,7 +3,6 @@ import gzip
 import json
 import re
 import sys
-import unicodedata
 
 APP = Path("assets/app.js")
 DATA = Path("assets/bible")
@@ -130,10 +129,10 @@ if books:
                 book_valid = False
             all_refs.add(ref)
             chapter_refs.setdefault(chapter, []).append(verse_number)
-            if previous_ref is not None and ref[1:] <= previous_ref:
+            if previous_ref is not None and (chapter, verse_number) <= previous_ref:
                 fail(f"{book['name']} verse records are not in canonical chapter/verse order")
                 book_valid = False
-            previous_ref = ref
+            previous_ref = (chapter, verse_number)
             verified_records += 1
 
         expected_chapters = set(range(1, book["chapters"] + 1))
