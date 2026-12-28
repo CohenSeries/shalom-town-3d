@@ -52,12 +52,12 @@ if(r[1]==='Alef')rv=1000;
 $('playerGlyph').textContent=p[0];$('rivalGlyph').textContent=r[0];$('playerName').textContent=p[1]+' · '+card.facet;$('rivalName').textContent=r[1]+' · '+rival.facet;$('playerValue').textContent='Number / power · '+pv;$('rivalValue').textContent='Number / power · '+rv;
 if(p[1]==='Alef'&&alefMode==='reset'){message+='Both cards return to the deck. No winner this round.'}
 else if(p[1]==='Tav'&&r[1]!=='Tav'){save.points+=20;message+='Tav, the Final Gate, closes this match as the 400-point finisher. You win.';save.wins++;duelActive=false}
-else const pf=facets.indexOf(card.facet),rf=facets.indexOf(rival.facet);
+else { const pf=facets.indexOf(card.facet),rf=facets.indexOf(rival.facet);
 if(pf>rf){message+=' Your '+card.facet+' card outranks the rival facet.';save.points+=10}
 else if(pf<rf){message+=' Rival '+rival.facet+' facet outranks your card.'}
 else if(pv>rv){message+=' Same facet: your number value '+pv+' wins the tie-break.';save.points+=10}
 else if(pv<rv){message+=' Same facet: rival number value '+rv+' wins the tie-break.'}
-else{message+=' Exact tie: same facet and same number value.'}
+else{message+=' Exact tie: same facet and same number value.'}}
 $('duelMessage').textContent=message;persist();$('duelStatus').textContent=duelActive?'ROUND COMPLETE · DRAW AGAIN':'FINAL GATE · MATCH COMPLETE';if(duelActive)drawHand();else $('duelChoices').replaceChildren()}
 $('newDuel').addEventListener('click',startDuel);$('alefRule').addEventListener('click',()=>{alefMode=alefMode==='trump'?'reset':'trump';$('alefRule').textContent='Alef: '+(alefMode==='trump'?'Trump 1000':'Reset round');$('duelMessage').textContent='Alef mode set to '+alefMode+'. The next Alef card uses this power.'});
 window.addEventListener('keydown',e=>{if(['1','2','3','4'].includes(e.key)){const list=mode==='learn'?[...$('answers').children]:mode==='duel'?[...$('duelChoices').children]:[];list[+e.key-1]?.click()}if(e.key==='Enter'){if(mode==='learn')ask();else if(mode==='duel'&&!duelActive)startDuel()}if(e.key.toLowerCase()==='h'&&mode==='learn')$('hint').click()});
