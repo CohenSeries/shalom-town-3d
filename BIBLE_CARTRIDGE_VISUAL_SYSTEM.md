@@ -28,7 +28,7 @@ A translucent, color-coded Bible scroll experience that makes people stop and lo
 Every book receives a stable tint token. Color should be coordinated by testament and family while remaining individually distinguishable. Each book is also named in text and may use a small non-color marker. A color registry must live in source data rather than being duplicated across components.
 
 ## Edition families
-- Crystal: clear/frosted glass, warm gold title, clear page edges.
+- Crystal: clear/frosted glass, warm gold title, clear scroll edges.
 - Prismatic: restrained spectral edge light and fine holographic details.
 - Emerald: rich translucent green cartridge shell and subtle green edge identity.
 - Royal: translucent amethyst shell and restrained gold title details.
@@ -40,7 +40,7 @@ These are future digital edition themes, not proof of physical manufacturing or 
 - Unified: a continuous reading surface spans both panels.
 - Portrait: single-column scripture with study details in a bottom sheet.
 - Focus: scripture only, with controls minimized.
-- Accessibility: plain high-contrast surface, adjustable type and spacing, keyboard/screen-reader support, reduced motion, and instant page turns.
+- Accessibility: plain high-contrast surface, adjustable type and spacing, keyboard/screen-reader support, reduced motion, and static-scroll fallback.
 
 ## Content integrity
 - KJV 1769 remains the primary English reading layer as described in the repository notice.
@@ -53,8 +53,8 @@ These are future digital edition themes, not proof of physical manufacturing or 
 1. Validate the 12 compressed data volumes and publish a coverage report.
 2. Capture current reader behavior in automated tests before visual changes.
 3. Add the book color registry and neutral high-contrast text plane.
-4. Add translucent page materials and edge depth behind feature flags.
-5. Add book opening/page-turn motion with reduced-motion and instant-turn fallbacks.
+4. Add translucent scroll materials and roller detailing behind feature flags.
+5. Add scroll reveal/reposition motion with reduced-motion and static-scroll fallbacks.
 6. Verify dual, unified, portrait, and focus modes on real viewport sizes.
 7. Integrate cartridge shelf/open/eject transitions without coupling saved reading state to cartridge presence.
 
