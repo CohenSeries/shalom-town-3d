@@ -14,6 +14,129 @@
 @media(max-width:560px){.shell{padding:10px 10px 24px}.top{padding-bottom:12px}.brand h1{font-size:14px}.status{font-size:9px}.layout{gap:10px}.stage,.viewport,canvas#device{min-height:370px}.stage{border-radius:16px}.side{display:flex}.sidecard{padding:13px;border-radius:16px}.stagefoot{bottom:10px}.hint{max-width:55%;font-size:9px}}
 
 .inserted-wrap{margin-top:12px;padding:12px;border:1px solid #31505b;border-radius:14px;background:linear-gradient(145deg,#ffffff08,#ffffff02)}.inserted-heading{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:9px}.inserted-heading strong{font-size:11px;color:#e5d08a}.inserted-heading small{font-size:9px;color:#9eb6bf}.inserted-carts{display:flex;gap:8px;overflow-x:auto;padding:8px 4px 12px;min-height:68px;align-items:flex-end}.inserted-tab{flex:0 0 auto;min-width:105px;max-width:150px;position:relative;border:1px solid #6c9ca6;border-radius:10px 10px 4px 4px;padding:8px 8px 7px;background:linear-gradient(145deg,#b8f2f333,#ffffff0a 55%,#d4af3730);box-shadow:inset 0 0 12px #ffffff1b,0 5px 12px #0004;transition:transform .22s,border-color .22s;cursor:grab}.inserted-tab.showcase{transform:translateY(-9px) scale(1.025);border-color:#b9f1f4;box-shadow:0 0 0 1px #b9f1f466,0 0 22px #79d8d066}.inserted-tab .tab-showcase{margin-top:5px;padding:5px 6px;border:1px solid #58747b;border-radius:7px;text-align:center;color:#b9f1f4}.inserted-tab.active{border-color:#e6c77d;box-shadow:0 0 0 1px #e6c77d66,0 0 18px #d4af3730}.inserted-tab.eject-ready{transform:translateY(-13px);border-color:#f4d58a;box-shadow:0 0 22px #f4d58a66}.inserted-tab button{display:block;width:100%;border:0;background:transparent;color:#edf5f6;text-align:left;font-size:10px;padding:2px;overflow-wrap:anywhere}.inserted-tab .tab-eject{margin-top:5px;padding:5px 6px;border:1px solid #58747b;border-radius:7px;text-align:center;color:#f1d995}.cartridge-status{font-size:10px;color:#a9c4c9;margin:5px 0 0;min-height:15px}.launch{flex-wrap:wrap}.launch>div{min-width:100px;flex:1}.launch button[hidden]{display:none!important}
+
+.app-runtime{display:none;margin-top:12px;border:1px solid #3d6570;border-radius:15px;overflow:hidden;background:#071820;box-shadow:0 12px 32px #0005}.app-runtime.open{display:block}.app-runtime-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:linear-gradient(120deg,#173744,#10232d);border-bottom:1px solid #31505b}.app-runtime-head strong{font-size:11px;color:#f0d98d}.app-runtime-head span{display:block;font-size:9px;color:#a9c0c6;margin-top:2px}.app-runtime-body{min-height:300px}.app-runtime iframe{display:block;width:100%;height:460px;border:0;background:#091522}.app-placeholder{padding:24px 18px;min-height:300px;background:radial-gradient(ellipse at 50% 0,#1b3d49,#091820 75%)}.app-placeholder h3{margin:0 0 8px;color:#f0d98d;font-size:18px}.app-placeholder p{color:#b3c8ce;font-size:12px;line-height:1.6}.app-placeholder .app-chip{display:inline-block;margin:5px 5px 0 0;padding:6px 9px;border:1px solid #42616a;border-radius:99px;color:#bfe6e2;font-size:10px}@media(max-width:560px){.app-runtime iframe{height:390px}}
+
+/* Pie Duo visual cleanup — quiet glass, consistent spacing, clear interaction states. */
+:root {
+  --bg: #07131b;
+  --panel: rgba(16, 34, 44, .76);
+  --panel2: rgba(23, 48, 60, .78);
+  --gold: #d4af37;
+  --ink: #f4f7f8;
+  --muted: #a9bac1;
+  --line: rgba(177, 210, 218, .18);
+  --accent: #91ddd5;
+  --glass-shadow: 0 18px 48px rgba(0, 0, 0, .28);
+}
+body {
+  background:
+    radial-gradient(ellipse at 50% -12%, rgba(55, 112, 127, .28), transparent 48%),
+    linear-gradient(160deg, #0b1b25 0%, #07131b 56%, #050b10 100%);
+}
+.stage, .sidecard {
+  border-color: var(--line);
+  background: linear-gradient(145deg, rgba(22, 46, 57, .82), rgba(8, 22, 30, .88));
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.stage { border-radius: 24px; }
+.side { gap: 14px; }
+.sidecard {
+  border-radius: 18px;
+  padding: 18px;
+}
+.sidecard h2 {
+  color: #ead59a;
+  letter-spacing: .12em;
+  margin-bottom: 14px;
+}
+.sidecard p, .footnote { color: #b1c1c7; }
+.status, .anglepill {
+  background: rgba(12, 29, 38, .72);
+  border-color: var(--line);
+  backdrop-filter: blur(12px);
+}
+.btn, .iconbtn, .modebtn, .cart, .inserted-tab {
+  transition: border-color .18s ease, background .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.btn, .iconbtn, .modebtn {
+  background: rgba(255, 255, 255, .045);
+  border-color: rgba(185, 213, 219, .2);
+}
+.btn.primary {
+  background: linear-gradient(135deg, #e4c66d, #b28a2d);
+  border-color: #f0d98d;
+  box-shadow: 0 5px 18px rgba(212, 175, 55, .16);
+}
+.btn:focus-visible, .iconbtn:focus-visible, .modebtn:focus-visible,
+.cart:focus-visible, .swatch:focus-visible, .inserted-tab button:focus-visible,
+input:focus-visible, select:focus-visible {
+  outline: 2px solid #f0d98d;
+  outline-offset: 3px;
+}
+.modebtn.active {
+  background: rgba(116, 183, 171, .16);
+  border-color: rgba(212, 175, 55, .68);
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 55, .18);
+}
+.cart {
+  background: rgba(255, 255, 255, .035);
+  border-color: rgba(185, 213, 219, .16);
+  border-radius: 13px;
+  min-height: 60px;
+}
+.cart.loaded {
+  background: rgba(93, 159, 133, .14);
+  border-color: rgba(133, 210, 178, .56);
+}
+.inserted-wrap {
+  border-color: var(--line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .035);
+}
+.inserted-tab {
+  background: linear-gradient(145deg, rgba(166, 226, 224, .17), rgba(255, 255, 255, .045) 58%, rgba(212, 175, 55, .12));
+  border-color: rgba(176, 220, 224, .34);
+  border-radius: 12px 12px 7px 7px;
+}
+.inserted-tab.active {
+  border-color: #e4c66d;
+  box-shadow: 0 0 0 1px rgba(228, 198, 109, .22), 0 8px 24px rgba(0, 0, 0, .2);
+}
+.inserted-tab.showcase {
+  box-shadow: 0 0 0 1px rgba(145, 221, 213, .35), 0 8px 22px rgba(80, 170, 167, .13);
+}
+.launch, .app-runtime {
+  border-color: var(--line);
+  background: rgba(5, 19, 27, .62);
+  border-radius: 15px;
+}
+.app-runtime-head {
+  background: rgba(30, 59, 69, .82);
+}
+.app-runtime iframe { background: #09151d; }
+.cartridge-status, .screenread { color: #b7c8cd; }
+@media (max-width: 900px) {
+  .layout { gap: 12px; }
+  .side { gap: 12px; }
+}
+@media (max-width: 560px) {
+  .stage { border-radius: 18px; }
+  .sidecard { padding: 15px; }
+  .cart { min-height: 58px; }
+  .inserted-tab { min-width: 118px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -36,7 +159,7 @@
 <button class="cart" data-cart="academy"><span class="glyph">ל</span><span><b>Ren Hebrew Academy</b><small>Learning studio</small></span></button>
 <button class="cart" data-cart="theater"><span class="glyph">▷</span><span><b>Theater</b><small>Movies & music</small></span></button>
 <button class="cart" data-cart="store"><span class="glyph">◇</span><span><b>Storehouse</b><small>Store & giving</small></span></button>
-</div><div class="inserted-wrap"><div class="inserted-heading"><strong>Docked cartridge showcase</strong><small>Expandable dock · choose one to display</small></div><div class="row" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 8px"><label for="showcasePosition" style="font-size:10px;color:#a9c4c9">Showcase rail</label><select id="showcasePosition" class="btn" style="padding:7px 9px"><option value="side">Side rail</option><option value="top">Top rail</option><option value="bottom">Bottom rail</option></select><span style="font-size:9px;color:#9eb6bf">Display cartridge and active game are independent.</span></div><div id="insertedCarts" class="inserted-carts" role="group" aria-label="Inserted cartridges"></div><p id="cartridgeStatus" class="cartridge-status" role="status" aria-live="polite">Universe cartridge is docked.</p></div><div class="launch"><div><strong id="activeTitle">Cohen Laban Universe</strong><br><span id="activeDesc">Ready on Pie OS</span></div><button class="btn primary" id="launch">Open</button><button class="btn" id="ejectActive">⏏ Eject active</button><button class="btn" id="cancelEject" hidden>Cancel</button></div><div class="screenread"><i></i><span id="statusText">Universe cartridge loaded · app available in Home</span></div><p class="footnote">Prototype cartridge actions are local to this browser. No purchase, account, cloud sync, or physical cartridge is implied.</p></section>
+</div><div class="inserted-wrap"><div class="inserted-heading"><strong>Docked cartridge showcase</strong><small>Expandable dock · choose one to display</small></div><div class="row" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 8px"><label for="showcasePosition" style="font-size:10px;color:#a9c4c9">Showcase rail</label><select id="showcasePosition" class="btn" style="padding:7px 9px"><option value="side">Side rail</option><option value="top">Top rail</option><option value="bottom">Bottom rail</option></select><span style="font-size:9px;color:#9eb6bf">Display cartridge and active game are independent.</span></div><div id="insertedCarts" class="inserted-carts" role="group" aria-label="Inserted cartridges"></div><p id="cartridgeStatus" class="cartridge-status" role="status" aria-live="polite">Universe cartridge is docked.</p></div><div class="launch"><div><strong id="activeTitle">Cohen Laban Universe</strong><br><span id="activeDesc">Ready on Pie OS</span></div><button class="btn primary" id="launch">Open</button><button class="btn" id="ejectActive">⏏ Eject active</button><button class="btn" id="cancelEject" hidden>Cancel</button></div><div id="appRuntime" class="app-runtime" aria-label="Pie OS application workspace"><div class="app-runtime-head"><div><strong id="appRuntimeTitle">Pie OS workspace</strong><span id="appRuntimeHint">Experience running inside Pie OS</span></div><button class="btn" id="closeApp" type="button">⌂ Pie OS Home</button></div><div class="app-runtime-body"><iframe id="appFrame" title="Pie OS cartridge application" allow="fullscreen; autoplay; gamepad" loading="lazy" hidden></iframe><div id="appPlaceholder" class="app-placeholder" hidden><h3 id="appPlaceholderTitle"></h3><p id="appPlaceholderDesc"></p><p>This cartridge is installed in the Pie OS prototype. Its dedicated experience is still being built; this workspace does not represent a finished production app.</p><span class="app-chip">Local prototype</span><span class="app-chip">Progress-safe eject</span></div></div></div><div class="screenread"><i></i><span id="statusText">Universe cartridge loaded · app available in Home</span></div><p class="footnote">Prototype cartridge actions are local to this browser. No purchase, account, cloud sync, or physical cartridge is implied.</p></section>
 </aside>
 </main>
 <p style="color:#718b95;font-size:10px;text-align:center;margin:16px 0 0">COHEN SERIES · “BE A LIGHT. BE SAVED.” · PIE DUO DIGITAL CONCEPT MODEL</p>
@@ -92,10 +215,10 @@ const hinge=new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,2.48,32),goldMat);
 for(let i=0;i<3;i++){const cap=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.055,24),darkMat);cap.position.set(0,-1.1+i*1.1,.02);device.add(cap);}
 const seam=new THREE.Mesh(new THREE.BoxGeometry(.08,2.44,.09),goldMat);seam.position.set(0,0,.12);device.add(seam);
 const shadow=new THREE.Mesh(new THREE.CircleGeometry(4.8,64),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.35}));shadow.rotation.x=-Math.PI/2;shadow.position.y=-.96;device.add(shadow);
-const state={mode:'dual',orientation:'landscape',angle:165,color:'clear',active:'universe',display:'universe',displayPosition:'side',loaded:new Set(['universe']),spin:false,ejectReady:null};
-const cartridges={universe:{title:'Cohen Laban Universe',desc:'Explore · Learn · Play · Collect'},series:{title:'Cohen Series',desc:'Alef-Bet learning journey'},cluster:{title:'Cluster Dual',desc:'Learn · Collect · Play · Duel'},bible:{title:'Bible Library',desc:'Read · Study · Compare'},academy:{title:'Ren Hebrew Academy',desc:'Hebrew lessons and practice'},theater:{title:'Theater',desc:'Movies and Shalom Sound'},store:{title:'Storehouse',desc:'Store · Charity · Community'},alefbet:{title:'Shalom Town: Alef–Bet Journey',desc:'22 Hebrew letters · sounds · significance · companions',url:'../shalom-town-alef-bet.html'},grammar:{title:'Shalom Town: Hebrew Grammar Journey',desc:'Roots · prefixes · suffixes · verbs · reading',url:'../shalom-town-hebrew-grammar.html'}};
+const state={mode:'dual',orientation:'landscape',angle:165,color:'clear',active:'universe',display:'universe',displayPosition:'side',loaded:new Set(['universe']),spin:false,ejectReady:null,appOpen:false};
+const cartridges={universe:{title:'Cohen Laban Universe',desc:'Explore · Learn · Play · Collect'},series:{title:'Cohen Series',desc:'Alef-Bet learning journey'},cluster:{title:'Cluster Dual',desc:'Learn · Collect · Play · Duel'},bible:{title:'Bible Library',desc:'Read · Study · Compare',url:'../#/pie/bible'},academy:{title:'Ren Hebrew Academy',desc:'Hebrew lessons and practice'},theater:{title:'Theater',desc:'Movies and Shalom Sound'},store:{title:'Storehouse',desc:'Store · Charity · Community'},alefbet:{title:'Shalom Town: Alef–Bet Journey',desc:'22 Hebrew letters · sounds · significance · companions',url:'../shalom-town-alef-bet.html'},grammar:{title:'Shalom Town: Hebrew Grammar Journey',desc:'Roots · prefixes · suffixes · verbs · reading',url:'../shalom-town-hebrew-grammar.html'}};
 const cartridgeStorageKey='pie-duo-cartridge-state-v1';
-try{const saved=JSON.parse(localStorage.getItem(cartridgeStorageKey)||'null');if(saved&&Array.isArray(saved.loaded)){const valid=saved.loaded.filter(id=>Object.prototype.hasOwnProperty.call(cartridges,id));state.loaded=new Set(valid);state.active=valid.includes(saved.active)?saved.active:(valid[0]||null);state.display=valid.includes(saved.display)?saved.display:(valid[0]||null);state.displayPosition=['side','top','bottom'].includes(saved.displayPosition)?saved.displayPosition:'side';}}catch{}
+try{const saved=JSON.parse(localStorage.getItem(cartridgeStorageKey)||'null');if(saved&&Array.isArray(saved.loaded)){const valid=saved.loaded.filter(id=>Object.prototype.hasOwnProperty.call(cartridges,id));state.loaded=new Set(valid.slice(0,12));state.active=state.loaded.has(saved.active)?saved.active:([...state.loaded][0]||null);state.display=state.loaded.has(saved.display)?saved.display:([...state.loaded][0]||null);state.displayPosition=['side','top','bottom'].includes(saved.displayPosition)?saved.displayPosition:'side';}}catch{}
 const finishes={clear:0xbde8e9,gold:0xe2c58b,earth:0x9b7355,stone:0xbac7ca,teal:0x70c8c2,blue:0x86b6ed,ember:0xd98a70,violet:0xb99ae0};
 function updateScreens(){if(state.mode==='unified'){paintUnified();screenCanvases.forEach(p=>{p.ctx.clearRect(0,0,900,600);p.ctx.drawImage(unifiedCanvas,p.side==='left'?0:900,0,900,600,0,0,900,600);});}else{screenCanvases.forEach(paintScreen);}screenMats.forEach(t=>t.needsUpdate=true);}
 function setAngle(a){state.angle=Math.max(0,Math.min(180,Number(a)));document.getElementById('hinge').value=state.angle;document.getElementById('hingeValue').textContent=Math.round(state.angle)+'°';document.getElementById('angleLabel').textContent=(state.angle<8?'CLOSED':state.angle>172?'FLAT / OPEN':'OPEN')+' · '+Math.round(state.angle)+'°';leftPivot.rotation.y=(180-state.angle)*Math.PI/180;}
@@ -103,17 +226,20 @@ function setMode(m){state.mode=m;document.querySelectorAll('[data-mode]').forEac
 function setOrientation(o){state.orientation=o;document.querySelectorAll('[data-orient]').forEach(b=>b.classList.toggle('active',b.dataset.orient===o));device.rotation.z=o==='portrait'?Math.PI/2:o==='tabletop'?0:0;device.rotation.x=o==='tabletop'?.18:0;device.rotation.y=o==='tabletop'?-.08:0;controls.target.set(0,0,0);updateScreens();}
 function setFinish(c){state.color=c;shellMat.color.setHex(finishes[c]);document.querySelectorAll('.swatch').forEach(b=>b.classList.toggle('active',b.dataset.color===c));}
 function saveCartridgeState(){try{localStorage.setItem(cartridgeStorageKey,JSON.stringify({version:1,loaded:[...state.loaded],active:state.active,display:state.display,displayPosition:state.displayPosition}));}catch{}}
-function renderCartridgeState(message){document.querySelectorAll('.cart').forEach(b=>{b.classList.toggle('loaded',state.loaded.has(b.dataset.cart));b.setAttribute('aria-pressed',String(state.active===b.dataset.cart));});const wrap=document.getElementById('insertedCarts');wrap.replaceChildren();for(const id of state.loaded){const tab=document.createElement('div');tab.className='inserted-tab'+(state.active===id?' active':'')+(state.display===id?' showcase':'')+(state.ejectReady===id?' eject-ready':'');tab.draggable=state.ejectReady===id;tab.dataset.cartridge=id;const select=document.createElement('button');select.type='button';select.textContent=(state.active===id?'● ':'')+cartridges[id].title;select.setAttribute('aria-label','Select '+cartridges[id].title);select.addEventListener('click',()=>{state.active=id;state.ejectReady=null;saveCartridgeState();renderCartridgeState(cartridges[id].title+' is now active.');updateScreens();});const eject=document.createElement('button');eject.type='button';eject.className='tab-eject';eject.textContent=state.ejectReady===id?'Remove from Pie Duo':'Eject';eject.setAttribute('aria-label',(state.ejectReady===id?'Remove ':'Prepare to eject ')+cartridges[id].title);eject.addEventListener('click',()=>state.ejectReady===id?ejectCart(id):prepareEject(id));tab.addEventListener('dragstart',e=>{if(state.ejectReady!==id){e.preventDefault();return;}e.dataTransfer.setData('text/plain',id);e.dataTransfer.effectAllowed='move';});const showcase=document.createElement('button');showcase.type='button';showcase.className='tab-showcase';showcase.textContent=state.display===id?'★ Display cartridge':'Set as display';showcase.setAttribute('aria-pressed',String(state.display===id));showcase.addEventListener('click',()=>{state.display=id;saveCartridgeState();renderCartridgeState(cartridges[id].title+' is now your showcased display cartridge.');});tab.append(select,showcase,eject);wrap.append(tab);}document.getElementById('showcasePosition').value=state.displayPosition;document.getElementById('activeTitle').textContent=state.active?cartridges[state.active].title:'No cartridge loaded';document.getElementById('activeDesc').textContent=state.active?cartridges[state.active].desc:'Choose an experience from the shelf';document.getElementById('ejectActive').disabled=!state.active;document.getElementById('cancelEject').hidden=!state.ejectReady;document.getElementById('cartridgeStatus').textContent=message||(state.ejectReady?' '+cartridges[state.ejectReady].title+' is protruding. Drag it back to the shelf or choose Remove.':state.loaded.size+' of 4 cartridge slots occupied.');document.getElementById('statusText').textContent=(state.active?cartridges[state.active].title+' active':'No cartridge active')+' · Display: '+(state.display?cartridges[state.display].title:'none')+' · '+state.displayPosition+' showcase rail';}
+function renderCartridgeState(message){document.querySelectorAll('.cart').forEach(b=>{b.classList.toggle('loaded',state.loaded.has(b.dataset.cart));b.setAttribute('aria-pressed',String(state.active===b.dataset.cart));});const wrap=document.getElementById('insertedCarts');wrap.replaceChildren();for(const id of state.loaded){const tab=document.createElement('div');tab.className='inserted-tab'+(state.active===id?' active':'')+(state.display===id?' showcase':'')+(state.ejectReady===id?' eject-ready':'');tab.draggable=state.ejectReady===id;tab.dataset.cartridge=id;const select=document.createElement('button');select.type='button';select.textContent=(state.active===id?'● ':'')+cartridges[id].title;select.setAttribute('aria-label','Select '+cartridges[id].title);select.addEventListener('click',()=>{closeActiveApp();state.active=id;state.ejectReady=null;saveCartridgeState();renderCartridgeState(cartridges[id].title+' is now active.');updateScreens();});const eject=document.createElement('button');eject.type='button';eject.className='tab-eject';eject.textContent=state.ejectReady===id?'Remove from Pie Duo':'Eject';eject.setAttribute('aria-label',(state.ejectReady===id?'Remove ':'Prepare to eject ')+cartridges[id].title);eject.addEventListener('click',()=>state.ejectReady===id?ejectCart(id):prepareEject(id));tab.addEventListener('dragstart',e=>{if(state.ejectReady!==id){e.preventDefault();return;}e.dataTransfer.setData('text/plain',id);e.dataTransfer.effectAllowed='move';});const showcase=document.createElement('button');showcase.type='button';showcase.className='tab-showcase';showcase.textContent=state.display===id?'★ Display cartridge':'Set as display';showcase.setAttribute('aria-pressed',String(state.display===id));showcase.addEventListener('click',()=>{state.display=id;saveCartridgeState();renderCartridgeState(cartridges[id].title+' is now your showcased display cartridge.');});tab.append(select,showcase,eject);wrap.append(tab);}document.getElementById('showcasePosition').value=state.displayPosition;document.getElementById('activeTitle').textContent=state.active?cartridges[state.active].title:'No cartridge loaded';document.getElementById('activeDesc').textContent=state.active?cartridges[state.active].desc:'Choose an experience from the shelf';document.getElementById('ejectActive').disabled=!state.active;document.getElementById('cancelEject').hidden=!state.ejectReady;document.getElementById('cartridgeStatus').textContent=message||(state.ejectReady?' '+cartridges[state.ejectReady].title+' is protruding. Drag it back to the shelf or choose Remove.':state.loaded.size+' of 12 prototype dock slots occupied.');document.getElementById('statusText').textContent=(state.active?cartridges[state.active].title+' active':'No cartridge active')+' · Display: '+(state.display?cartridges[state.display].title:'none')+' · '+state.displayPosition+' showcase rail';}
 function prepareEject(id){if(!state.loaded.has(id))return;state.ejectReady=id;renderCartridgeState(cartridges[id].title+' is protruding from its dock. Drag it to the shelf or choose Remove.');}
-function ejectCart(id){if(!state.loaded.has(id))return;state.loaded.delete(id);if(state.active===id)state.active=[...state.loaded][0]||null;if(state.display===id)state.display=[...state.loaded][0]||null;state.ejectReady=null;saveCartridgeState();renderCartridgeState(cartridges[id].title+' returned to the cartridge shelf. Your experience progress is preserved.');updateScreens();}
-function loadCart(id){if(!Object.prototype.hasOwnProperty.call(cartridges,id))return;if(!state.loaded.has(id)){if(state.loaded.size>=12){renderCartridgeState('The current software prototype supports 12 docked experiences. The expandable rail design can be extended further.');return;}state.loaded.add(id);}state.active=id;state.ejectReady=null;saveCartridgeState();renderCartridgeState(cartridges[id].title+' inserted and selected. Other cartridges remain docked.');updateScreens();}
+function ejectCart(id){if(!state.loaded.has(id))return;state.loaded.delete(id);if(state.active===id){closeActiveApp();state.active=[...state.loaded][0]||null;}if(state.display===id)state.display=[...state.loaded][0]||null;state.ejectReady=null;saveCartridgeState();renderCartridgeState(cartridges[id].title+' returned to the cartridge shelf. Your experience progress is preserved.');updateScreens();}
+function loadCart(id){if(!Object.prototype.hasOwnProperty.call(cartridges,id))return;if(!state.loaded.has(id)){if(state.loaded.size>=12){renderCartridgeState('The current software prototype supports 12 docked experiences. The expandable rail design can be extended further.');return;}state.loaded.add(id);}closeActiveApp();state.active=id;state.ejectReady=null;saveCartridgeState();renderCartridgeState(cartridges[id].title+' inserted and selected. Other cartridges remain docked.');updateScreens();}
 document.getElementById('hinge').addEventListener('input',e=>setAngle(e.target.value));
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
 document.querySelectorAll('[data-orient]').forEach(b=>b.addEventListener('click',()=>setOrientation(b.dataset.orient)));
 document.querySelectorAll('.swatch').forEach(b=>b.addEventListener('click',()=>setFinish(b.dataset.color)));
 document.querySelectorAll('.cart').forEach(b=>b.addEventListener('click',()=>loadCart(b.dataset.cart)));
 document.getElementById('showcasePosition').addEventListener('change',e=>{state.displayPosition=e.target.value;saveCartridgeState();renderCartridgeState('Showcase rail moved to '+e.target.value+'.');});
-document.getElementById('launch').addEventListener('click',()=>{if(!state.active){renderCartridgeState('Insert a cartridge before opening an experience.');return;}if(state.active==='cluster'){window.location.href='../play.html';return;}if(cartridges[state.active].url){window.location.href=cartridges[state.active].url;return;}document.getElementById('statusText').textContent=cartridges[state.active].title+' opened in '+(state.mode==='unified'?'unified display':state.mode==='focus'?'focus display':'dual display');updateScreens();});
+function closeActiveApp(){const runtime=document.getElementById('appRuntime');if(!runtime)return;runtime.classList.remove('open');const frame=document.getElementById('appFrame');frame.hidden=true;frame.src='about:blank';document.getElementById('appPlaceholder').hidden=true;document.getElementById('launch').textContent='Open';state.appOpen=false;updateScreens();}
+function openActiveApp(){if(!state.active){renderCartridgeState('Insert a cartridge before opening an experience.');return;}const id=state.active,app=cartridges[id],runtime=document.getElementById('appRuntime'),frame=document.getElementById('appFrame'),placeholder=document.getElementById('appPlaceholder');document.getElementById('appRuntimeTitle').textContent=app.title;document.getElementById('appRuntimeHint').textContent='Running in Pie OS · '+(state.mode==='unified'?'unified workspace':state.mode==='focus'?'focus workspace':'dual workspace');const routes={cluster:'../play.html',series:'../shalom-town-alef-bet.html',alefbet:'../shalom-town-alef-bet.html',grammar:'../shalom-town-hebrew-grammar.html'};const route=routes[id]||app.url;if(route){placeholder.hidden=true;frame.hidden=false;const target=new URL(route,window.location.href).href;if(frame.src!==target)frame.src=target;}else{frame.hidden=true;placeholder.hidden=false;document.getElementById('appPlaceholderTitle').textContent=app.title;document.getElementById('appPlaceholderDesc').textContent=app.desc;}runtime.classList.add('open');document.getElementById('launch').textContent='Reopen';state.appOpen=true;renderCartridgeState(app.title+' is open in the Pie OS application workspace.');updateScreens();}
+document.getElementById('launch').addEventListener('click',openActiveApp);
+document.getElementById('closeApp').addEventListener('click',()=>{closeActiveApp();renderCartridgeState('Returned to Pie OS Home. Your cartridge remains docked.');});
 document.getElementById('ejectActive').addEventListener('click',()=>{if(state.active)prepareEject(state.active);});
 document.getElementById('cancelEject').addEventListener('click',()=>{state.ejectReady=null;renderCartridgeState('Ejection cancelled. The cartridge remains docked.');});
 document.getElementById('carts').insertAdjacentHTML('beforeend','<button class="cart" data-cart="alefbet"><span class="glyph">א</span><span><b>Shalom Town: Alef–Bet Journey</b><small>22 letters · learn & earn companions</small></span></button><button class="cart" data-cart="grammar"><span class="glyph">דקדוק</span><span><b>Shalom Town: Hebrew Grammar Journey</b><small>Roots · words · verbs · reading</small></span></button>');document.querySelectorAll('.cart[data-cart="alefbet"],.cart[data-cart="grammar"]').forEach(b=>b.addEventListener('click',()=>loadCart(b.dataset.cart)));

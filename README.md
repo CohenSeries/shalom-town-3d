@@ -11,9 +11,9 @@ The Device Lab is a separate, safe-to-test interactive 3D prototype. It includes
 - Dual display mode (two independent workspaces).
 - Unified display mode (one continuous workspace spanning both panels).
 - Focus mode, hinge-angle control, orbit/zoom, and landscape/portrait/tabletop presentation.
-- Local cartridge loading for Cohen Laban Universe, Cohen Series, Bible Library, Ren Hebrew Academy, Theater, and Storehouse.
+- Local cartridge loading for Cohen Laban Universe, Cohen Series, Cluster Dual, Bible Library, Ren Hebrew Academy, Theater, Storehouse, Alef–Bet, and Hebrew Grammar.
 
-Cartridge actions in the Device Lab are a local prototype only. They do not imply accounts, cloud sync, purchases, physical cartridges, or a finished production service.
+The embedded cartridge workspace and cartridge actions in the Device Lab are a local prototype only. They do not imply accounts, cloud sync, purchases, physical cartridges, or a finished production service.
 
 ## Two separate Shalom Town cartridges
 
@@ -39,8 +39,12 @@ Motto: **Be a light. Be saved.**
 
 ## Integrated cartridge behavior
 
-The Device Lab is the canonical interactive Pie Duo entry point. Its Pie OS cartridge shelf supports up to four simultaneously docked experiences in this browser prototype. Each inserted experience remains visible as a tab, can be selected independently, and has its own eject action. Ejecting first protrudes the selected tab; users can drag it back to the shelf or confirm removal. The removed experience remains available on the shelf for reinsertion, and its local progress is stored separately from the dock state.
+The Device Lab is the canonical interactive Pie Duo entry point. Its Pie OS cartridge shelf supports up to 12 simultaneously docked experiences in this browser prototype. Each inserted experience remains visible as a tab, can be selected independently, and has its own eject action. Ejecting first protrudes the selected tab; users can drag it back to the shelf or confirm removal. The removed experience remains available on the shelf for reinsertion, and its local progress is stored separately from the dock state.
+
+Learning content belongs to its cartridge; Pie OS supplies the launcher, display modes, navigation, and shared device shell. Alef–Bet, Hebrew Grammar, and Cluster Dual open inside the Pie OS application workspace rather than navigating away from Device Lab. Use **Pie OS Home** to close the running cartridge without ejecting it. Learning progress remains in each cartridge's own local storage; the dock inventory and active/display selections are stored separately. Other catalog entries without a dedicated playable app currently open a clearly labelled prototype placeholder rather than claiming a finished experience.
 
 Cluster Dual is available as a Pie OS cartridge. Its in-experience **Eject cartridge** control returns to the Device Lab and identifies the Cluster Dual tab for removal. The cartridge magazine and game progress are local to this browser; this does not imply account sync or production multiplayer.
 
-The four-slot capacity is a current software prototype limit, not a physical hardware specification. Touch, keyboard, gamepad, reduced-motion, and real-device behavior still require manual acceptance testing.
+Bible Library now opens the existing reader inside Pie OS through the `#/pie/bible` route. This integrates the current reader; it does not complete the scroll-first visual redesign. The current facing-page presentation still needs to be replaced by the translucent, readable scroll experience, and Hebrew/Greek token alignment must not be described as fully verified until its coverage and alignment checks are complete.
+
+The twelve-slot capacity is a current software prototype limit, not a physical hardware specification. Touch, keyboard, gamepad, reduced-motion, and real-device behavior still require manual acceptance testing.
