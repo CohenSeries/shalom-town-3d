@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "registryId": "pie-duo-cartridges",
+  "platform": "Pie Duo",
+  "operatingSystem": "Pie OS",
+  "capacity": {
+    "prototypeMaxDocked": 12,
+    "physicalHardwareLimit": null,
+    "note": "Twelve is the current Device Lab software limit only. It is not a physical hardware specification. The dock must support multiple independently selectable and ejectable experiences."
+  },
+  "lifecycle": [
+    "available",
+    "inserted",
+    "active",
+    "eject-pending",
+    "ejected"
+  ],
+  "invariants": [
+    "Ejecting a cartridge never deletes its app-drawer entry or saved progress.",
+    "Docked state, active experience, showcase selection, and app-drawer installation are separate concepts.",
+    "Only explicitly registered first-party experiences may launch; unknown cartridge identifiers are rejected.",
+    "A cartridge may be docked without being the active experience.",
+    "The showcase selection never changes which experience is active."
+  ],
+  "available": [
+    {
+      "id": "universe",
+      "name": "Cohen Laban Universe",
+      "category": "world",
+      "launchStatus": "shell-placeholder",
+      "route": null,
+      "progressKey": null
+    },
+    {
+      "id": "series",
+      "name": "Cohen Series",
+      "category": "learning",
+      "launchStatus": "shell-placeholder",
+      "route": null,
+      "progressKey": null
+    },
+    {
+      "id": "cluster",
+      "name": "Cluster Dual",
+      "category": "game",
+      "launchStatus": "integrated-route",
+      "route": "../play.html",
+      "progressKey": "cluster-dual-existing-local-save"
+    },
+    {
+      "id": "bible",
+      "name": "Bible Library / Bible Scrolls",
+      "category": "scripture-study",
+      "launchStatus": "reader-integration-required",
+      "route": null,
+      "progressKey": "existing-bible-reader-storage"
+    },
+    {
+      "id": "academy",
+      "name": "Ren Hebrew Academy",
+      "category": "learning",
+      "launchStatus": "shell-placeholder",
+      "route": null,
+      "progressKey": null
+    },
+    {
+      "id": "theater",
+      "name": "Theater & Shalom Sound",
+      "category": "media",
+      "launchStatus": "shell-placeholder",
+      "route": null,
+      "progressKey": null
+    },
+    {
+      "id": "store",
+      "name": "Storehouse & Community",
+      "category": "commerce-community",
+      "launchStatus": "shell-placeholder",
+      "route": null,
+      "progressKey": null
+    },
+    {
+      "id": "alefbet",
+      "name": "Shalom Town: Alef–Bet Journey",
+      "category": "learning-game",
+      "launchStatus": "integrated-route",
+      "route": "../shalom-town-alef-bet.html",
+      "progressKey": "existing-alefbet-independent-save"
+    },
+    {
+      "id": "grammar",
+      "name": "Shalom Town: Hebrew Grammar Journey",
+      "category": "learning-game",
+      "launchStatus": "integrated-route",
+      "route": "../shalom-town-hebrew-grammar.html",
+      "progressKey": "existing-grammar-independent-save"
+    }
+  ],
+  "planned": [
+    {
+      "id": "feasts",
+      "name": "Feast Calendar",
+      "category": "calendar",
+      "launchStatus": "planned"
+    },
+    {
+      "id": "ai-command",
+      "name": "AI Command",
+      "category": "assistant-tools",
+      "launchStatus": "planned"
+    },
+    {
+      "id": "identity",
+      "name": "Identity & Profile",
+      "category": "account",
+      "launchStatus": "planned"
+    },
+    {
+      "id": "creator-studio",
+      "name": "Creator Studio",
+      "category": "creation",
+      "launchStatus": "planned"
+    },
+    {
+      "id": "spatial",
+      "name": "Spatial / VR",
+      "category": "spatial-computing",
+      "launchStatus": "planned"
+    },
+    {
+      "id": "game-movies-music",
+      "name": "Game, Movies & Music Hub",
+      "category": "media",
+      "launchStatus": "planned"
+    }
+  ]
+}
