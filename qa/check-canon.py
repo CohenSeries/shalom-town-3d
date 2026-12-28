@@ -3,6 +3,9 @@ import re
 import sys
 
 checks = {
+    "duo-lab/index.html": [
+        "url:'../#/pie/bible'",
+    ],
     "about.html": [
         "the 22 Hebrew letters",
         "Alef Gate C0",
