@@ -19,8 +19,8 @@ test("cartridge registry has unique IDs across available and planned entries", (
 test("prototype dock capacity is explicit and agrees with Device Lab", () => {
   assert.equal(registry.capacity.prototypeMaxDocked, 12);
   assert.match(deviceLab, /state\.loaded\.size>=12/);
-  assert.match(deviceLab, /of 12 prototype dock positions occupied/);
-  assert.match(readme, /twelve simultaneously docked experiences/i);
+  assert.match(deviceLab, /of 12 prototype dock slots occupied/);
+  assert.match(readme, /(?:twelve|12) simultaneously docked experiences/i);
   assert.equal(registry.capacity.physicalHardwareLimit, null);
 });
 
