@@ -15,6 +15,15 @@ The Device Lab is a separate, safe-to-test interactive 3D prototype. It includes
 
 Cartridge actions in the Device Lab are a local prototype only. They do not imply accounts, cloud sync, purchases, physical cartridges, or a finished production service.
 
+## Two separate Shalom Town cartridges
+
+Shalom Town is split into two independently playable learning cartridges, each with its own local progress storage:
+
+1. **[Shalom Town: Alef–Bet Journey](https://cohenseries.github.io/shalom-town-3d/shalom-town-alef-bet.html)** — a 22-letter recognition journey covering letter names, forms, sounds, traditional significance, and earned letter companions.
+2. **[Shalom Town: Hebrew Grammar Journey](https://cohenseries.github.io/shalom-town-3d/shalom-town-hebrew-grammar.html)** — a separate six-mission introduction to vocabulary, roots, prefixes, suffixes, verb forms, and sentence comprehension.
+
+These are separate digital experiences/cartridges, not two chapters sharing one save. Each has a distinct progress key and reset control. These are playable learning prototypes; they are not yet the full 3D action-adventure production.
+
 ## Existing experience
 
 [Open the existing Shalom Town 3D / Pie Duo application](https://cohenseries.github.io/shalom-town-3d/)
