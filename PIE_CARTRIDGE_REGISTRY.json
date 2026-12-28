@@ -94,6 +94,14 @@
       "launchStatus": "integrated-route",
       "route": "../shalom-town-hebrew-grammar.html",
       "progressKey": "existing-grammar-independent-save"
+    },
+    {
+      "id": "gold-alone",
+      "name": "Gold Alone",
+      "category": "cinematic-action-adventure",
+      "launchStatus": "integrated-route",
+      "route": "../gold-alone.html",
+      "progressKey": "gold-alone-local-progress-v1"
     }
   ],
   "planned": [
