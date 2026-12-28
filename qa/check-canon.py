@@ -16,7 +16,7 @@ checks = {
         "Tav Final Gate",
     ],
     "privacy.html": [
-        "four-slot digital cartridge magazine",
+        "four-slot cartridge magazine",
         "pie-duo-cartridge-state-v1",
         "cohen-cluster-dual-save-v2",
     ],
