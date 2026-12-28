@@ -95,3 +95,27 @@ All source-derived records retain provenance. Dataset updates must not silently 
 
 ## Current known limitations
 This document defines the target contract. It does not certify that all 66 books, all verse data, complete interlinear alignment, audio, cloud sync, or the production cartridge are implemented. Verify the repository and source datasets before making those claims.
+
+## Repository audit snapshot — 2026-12-28
+
+The current default-branch source was inspected after this contract was added.
+
+### Verified in source
+- `assets/app.js` contains a Bible reader component with book/chapter/verse selectors, page navigation, single-page and facing-page layouts, keyboard arrows, touch swipe, KJV-only toggle, large-text toggle, and a 1611 availability notice.
+- The reader declares a 31,102-page sequence ending at Revelation 22:21 and maps the 66 canonical book records into 12 lazy-loaded data volumes.
+- All 12 referenced files were confirmed to exist in the repository: `assets/bible/vol-1.json.gz` through `vol-12.json.gz`.
+- The reader code includes KJV phrase search, reference lookup, Strong's-number search, original-word/gloss search, tappable word details, and on-device current-page/bookmark storage.
+- Bookmarks are capped at 50 and stored in localStorage; current page is also stored locally.
+- The app source describes the STEP Bible original-word data as CC BY 4.0 and the KJV 1769 text as the standardised reading layer. `NOTICE.md` records attribution and says the 1611 layer remains empty pending a verified source.
+
+### Not yet verified by this audit
+- The compressed volume payloads were confirmed present, but were not all decompressed and schema-validated in this audit.
+- No automated test run or browser/device acceptance run was performed as part of this repository inspection.
+- The reader code inspected here does not establish notes/highlights, cloud sync, audio, cross-device backup, or complete WCAG conformance.
+- A code-level statement that a feature exists is not proof that it works on every target browser, screen size, orientation, or offline state.
+
+### Updated next steps
+1. Add a repeatable data-validation script that decompresses all 12 volumes and checks book coverage, chapter/verse structure, duplicate references, source IDs, Unicode integrity, and token alignment.
+2. Run the reader in the browser against every volume and verify navigation/search/bookmark persistence, including eject/reinsert through Pie OS.
+3. Close gaps between current reader behavior and the target contract (especially notes/highlights, text-size controls, and explicit dataset coverage reporting).
+4. Only then proceed to visual polish for translucent pages and animated turns, preserving reduced-motion and contrast behavior.
