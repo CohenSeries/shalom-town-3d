@@ -1,4 +1,5 @@
 from pathlib import Path
+import re
 import sys
 
 checks = {
@@ -20,11 +21,19 @@ checks = {
         "pie-duo-cartridge-state-v1",
         "cohen-cluster-dual-save-v2",
     ],
+    "play.html": [
+        "const facets=['Glyph','Meaning','Pictograph','Number'];",
+        "const deck=L.flatMap",
+        "Alef Trump defeats the rival card with power 1000.",
+        "Tav, the Final Gate · 400, closes the round. You win.",
+        "same number value wins the final tie-break",
+    ],
 }
 forbidden = {
     "about.html": ["23 letter levels", "23 letters"],
     "index.html": ["one Pie Duo cartridge slot", "23 levels Alef to Tav"],
     "privacy.html": ["one Pie Duo slot", "one cartridge slot"],
+    "play.html": ["Number value decides ordinary rounds.", "Number value decides the round."],
 }
 failed = False
 for filename, required in checks.items():
@@ -39,4 +48,13 @@ for filename, required in checks.items():
             failed = True
     if not any(phrase not in content for phrase in required) and not any(phrase in content for phrase in forbidden.get(filename, [])):
         print(f"PASS: {filename} canon and architecture copy")
+
+game = Path("play.html").read_text(encoding="utf-8")
+letter_block = game.split("const L=[", 1)[1].split("\n];", 1)[0] if "const L=[" in game else ""
+letter_count = len(re.findall(r"\['[^']*','[^']*','[^']*',\d+,", letter_block))
+if letter_count != 22:
+    print(f"FAIL: Cluster Dual must define 22 Hebrew letters; found {letter_count}")
+    failed = True
+else:
+    print("PASS: Cluster Dual contains exactly 22 Hebrew letter records")
 sys.exit(1 if failed else 0)
