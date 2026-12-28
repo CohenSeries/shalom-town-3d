@@ -16,6 +16,127 @@
 .inserted-wrap{margin-top:12px;padding:12px;border:1px solid #31505b;border-radius:14px;background:linear-gradient(145deg,#ffffff08,#ffffff02)}.inserted-heading{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:9px}.inserted-heading strong{font-size:11px;color:#e5d08a}.inserted-heading small{font-size:9px;color:#9eb6bf}.inserted-carts{display:flex;gap:8px;overflow-x:auto;padding:8px 4px 12px;min-height:68px;align-items:flex-end}.inserted-tab{flex:0 0 auto;min-width:105px;max-width:150px;position:relative;border:1px solid #6c9ca6;border-radius:10px 10px 4px 4px;padding:8px 8px 7px;background:linear-gradient(145deg,#b8f2f333,#ffffff0a 55%,#d4af3730);box-shadow:inset 0 0 12px #ffffff1b,0 5px 12px #0004;transition:transform .22s,border-color .22s;cursor:grab}.inserted-tab.showcase{transform:translateY(-9px) scale(1.025);border-color:#b9f1f4;box-shadow:0 0 0 1px #b9f1f466,0 0 22px #79d8d066}.inserted-tab .tab-showcase{margin-top:5px;padding:5px 6px;border:1px solid #58747b;border-radius:7px;text-align:center;color:#b9f1f4}.inserted-tab.active{border-color:#e6c77d;box-shadow:0 0 0 1px #e6c77d66,0 0 18px #d4af3730}.inserted-tab.eject-ready{transform:translateY(-13px);border-color:#f4d58a;box-shadow:0 0 22px #f4d58a66}.inserted-tab button{display:block;width:100%;border:0;background:transparent;color:#edf5f6;text-align:left;font-size:10px;padding:2px;overflow-wrap:anywhere}.inserted-tab .tab-eject{margin-top:5px;padding:5px 6px;border:1px solid #58747b;border-radius:7px;text-align:center;color:#f1d995}.cartridge-status{font-size:10px;color:#a9c4c9;margin:5px 0 0;min-height:15px}.launch{flex-wrap:wrap}.launch>div{min-width:100px;flex:1}.launch button[hidden]{display:none!important}
 
 .app-runtime{display:none;margin-top:12px;border:1px solid #3d6570;border-radius:15px;overflow:hidden;background:#071820;box-shadow:0 12px 32px #0005}.app-runtime.open{display:block}.app-runtime-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:linear-gradient(120deg,#173744,#10232d);border-bottom:1px solid #31505b}.app-runtime-head strong{font-size:11px;color:#f0d98d}.app-runtime-head span{display:block;font-size:9px;color:#a9c0c6;margin-top:2px}.app-runtime-body{min-height:300px}.app-runtime iframe{display:block;width:100%;height:460px;border:0;background:#091522}.app-placeholder{padding:24px 18px;min-height:300px;background:radial-gradient(ellipse at 50% 0,#1b3d49,#091820 75%)}.app-placeholder h3{margin:0 0 8px;color:#f0d98d;font-size:18px}.app-placeholder p{color:#b3c8ce;font-size:12px;line-height:1.6}.app-placeholder .app-chip{display:inline-block;margin:5px 5px 0 0;padding:6px 9px;border:1px solid #42616a;border-radius:99px;color:#bfe6e2;font-size:10px}@media(max-width:560px){.app-runtime iframe{height:390px}}
+
+/* Pie Duo visual cleanup — quiet glass, consistent spacing, clear interaction states. */
+:root {
+  --bg: #07131b;
+  --panel: rgba(16, 34, 44, .76);
+  --panel2: rgba(23, 48, 60, .78);
+  --gold: #d4af37;
+  --ink: #f4f7f8;
+  --muted: #a9bac1;
+  --line: rgba(177, 210, 218, .18);
+  --accent: #91ddd5;
+  --glass-shadow: 0 18px 48px rgba(0, 0, 0, .28);
+}
+body {
+  background:
+    radial-gradient(ellipse at 50% -12%, rgba(55, 112, 127, .28), transparent 48%),
+    linear-gradient(160deg, #0b1b25 0%, #07131b 56%, #050b10 100%);
+}
+.stage, .sidecard {
+  border-color: var(--line);
+  background: linear-gradient(145deg, rgba(22, 46, 57, .82), rgba(8, 22, 30, .88));
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.stage { border-radius: 24px; }
+.side { gap: 14px; }
+.sidecard {
+  border-radius: 18px;
+  padding: 18px;
+}
+.sidecard h2 {
+  color: #ead59a;
+  letter-spacing: .12em;
+  margin-bottom: 14px;
+}
+.sidecard p, .footnote { color: #b1c1c7; }
+.status, .anglepill {
+  background: rgba(12, 29, 38, .72);
+  border-color: var(--line);
+  backdrop-filter: blur(12px);
+}
+.btn, .iconbtn, .modebtn, .cart, .inserted-tab {
+  transition: border-color .18s ease, background .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.btn, .iconbtn, .modebtn {
+  background: rgba(255, 255, 255, .045);
+  border-color: rgba(185, 213, 219, .2);
+}
+.btn.primary {
+  background: linear-gradient(135deg, #e4c66d, #b28a2d);
+  border-color: #f0d98d;
+  box-shadow: 0 5px 18px rgba(212, 175, 55, .16);
+}
+.btn:focus-visible, .iconbtn:focus-visible, .modebtn:focus-visible,
+.cart:focus-visible, .swatch:focus-visible, .inserted-tab button:focus-visible,
+input:focus-visible, select:focus-visible {
+  outline: 2px solid #f0d98d;
+  outline-offset: 3px;
+}
+.modebtn.active {
+  background: rgba(116, 183, 171, .16);
+  border-color: rgba(212, 175, 55, .68);
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 55, .18);
+}
+.cart {
+  background: rgba(255, 255, 255, .035);
+  border-color: rgba(185, 213, 219, .16);
+  border-radius: 13px;
+  min-height: 60px;
+}
+.cart.loaded {
+  background: rgba(93, 159, 133, .14);
+  border-color: rgba(133, 210, 178, .56);
+}
+.inserted-wrap {
+  border-color: var(--line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .035);
+}
+.inserted-tab {
+  background: linear-gradient(145deg, rgba(166, 226, 224, .17), rgba(255, 255, 255, .045) 58%, rgba(212, 175, 55, .12));
+  border-color: rgba(176, 220, 224, .34);
+  border-radius: 12px 12px 7px 7px;
+}
+.inserted-tab.active {
+  border-color: #e4c66d;
+  box-shadow: 0 0 0 1px rgba(228, 198, 109, .22), 0 8px 24px rgba(0, 0, 0, .2);
+}
+.inserted-tab.showcase {
+  box-shadow: 0 0 0 1px rgba(145, 221, 213, .35), 0 8px 22px rgba(80, 170, 167, .13);
+}
+.launch, .app-runtime {
+  border-color: var(--line);
+  background: rgba(5, 19, 27, .62);
+  border-radius: 15px;
+}
+.app-runtime-head {
+  background: rgba(30, 59, 69, .82);
+}
+.app-runtime iframe { background: #09151d; }
+.cartridge-status, .screenread { color: #b7c8cd; }
+@media (max-width: 900px) {
+  .layout { gap: 12px; }
+  .side { gap: 12px; }
+}
+@media (max-width: 560px) {
+  .stage { border-radius: 18px; }
+  .sidecard { padding: 15px; }
+  .cart { min-height: 58px; }
+  .inserted-tab { min-width: 118px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
 </style>
 </head>
 <body>
