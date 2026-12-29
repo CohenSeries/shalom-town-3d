@@ -12,12 +12,14 @@ This document is the current cross-project product and claims baseline. It super
 
 The present product is a digital/browser prototype and design concept. Do not describe it as a manufactured, certified, shipping, or production-ready physical PC.
 
-## 2. Display and interaction model
-- The device concept has two internal display panels and an outer glance/status display concept.
-- Supported software presentation modes are **Dual** (two independent workspaces), **Unified** (one continuous workspace spanning both panels), and **Focus** (one selected panel/workspace).
-- Orientation is a separate setting from display mode. Portrait and landscape may reflow panel geometry; orientation must not silently change Dual into Unified or Focus.
+## 2. Display and interaction model — exactly two displays
+- Pie Duo has **exactly two internal display panels**. There is no third display, no bottom display, and no separate outer glance/status display in the product architecture.
+- **Dual** mode renders two independent workspaces, one on each panel.
+- **Unified** mode treats both panels as one continuous full-screen workspace. The application surface spans the combined display area; it must not behave like two disconnected applications. The center hinge is a physical/design seam, not a third panel.
+- **Focus** mode may emphasize one of the same two panels; it does not add or imply another display.
+- Orientation is separate from display mode. Portrait and landscape may reflow the two panel geometries; orientation must not silently change Dual into Unified or Focus.
 - Hinge pose, screen orientation, display mode, device orbit/rotation, and viewport responsiveness are distinct state dimensions. UI labels and saved state must identify them separately.
-- The outer glance display remains a design requirement/concept until its actual UI and hardware implementation are demonstrated. Do not claim it is a verified physical display.
+- The 3D model, UI, screenshots, marketing, and engineering notes must consistently show only these two displays. Do not add a screen below the device or elsewhere on the exterior.
 
 ## 3. Cartridge capacity and persistence
 - The canonical Pie Duo Device Lab in this repository documents a **12-slot simultaneous dock limit for this browser prototype**.
@@ -44,7 +46,7 @@ The present product is a digital/browser prototype and design concept. Do not de
 - Earlier Revision K component-mesh checks do not validate Revision L, the hinge mechanism, dynamic flex-cable routing, collision clearance, physical tolerances, or manufacturing readiness.
 - A 25 mm FPC clearance study is a study, not proof of a working dynamic cable route.
 - The hinge's 0–180-degree motion envelope is a design target; do not call it mechanically verified until stops, bearings/gears, cable motion, collisions, closed-state offsets, and all poses are checked in the same assembly.
-- Transparent/translucent shell, sapphire tint, gold trim, holy-water visual motif, outer glance display, and removable cartridges are industrial-design concepts. Holy-water containment/material compatibility and any physical implementation require separate engineering validation.
+- Transparent/translucent shell, sapphire tint, gold trim, holy-water visual motif, and removable cartridges are industrial-design concepts. Holy-water containment/material compatibility and any physical implementation require separate engineering validation.
 
 ## 7. Claim language and release gates
 Use these labels consistently:
@@ -54,9 +56,9 @@ Use these labels consistently:
 - **Concept / target:** proposed design or requirement, not an implemented/validated feature.
 - **Manufacturing validated:** use only after independent engineering inspection and documented physical test evidence.
 
-Never infer a passing build, merged PR, deployed site, complete content pack, physical hardware, or agent review from a plan, README claim, open pull request, or test file alone.
+Never infer a passing build, merged PR, deployed site, complete content pack, physical hardware, or agent review from a plan, README claim, open pull request, test file, or workflow definition alone.
 
 ## 8. Source-of-truth boundaries
-- This repository, `CohenSeries/shalom-town-3d`, is the canonical source for the interactive 3D Device Lab, Pie Duo device behavior, display modes, and its integrated cartridges.
+- This repository, `CohenSeries/shalom-town-3d`, is the canonical source for the interactive 3D Device Lab, Pie Duo device behavior, its two-display architecture and modes, and its integrated cartridges.
 - `CohenSeries/pie-duo-office-media-space` is a supporting Office/Cinema workbench. Its local implementation limits do not redefine the canonical Device Lab or physical product specification.
 - Hardware CAD exports and engineering revisions are separate artifacts; record exact file names, revision identifiers, and validation evidence before treating them as authoritative.
