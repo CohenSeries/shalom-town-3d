@@ -59,3 +59,12 @@ test("Cohen Series never launches the separate Alef-Bet cartridge by alias", () 
   assert.match(deviceLab, /series:\{title:'Cohen Series'/);
   assert.match(deviceLab, /alefbet:\{title:'Shalom Town: Alef–Bet Journey'/);
 });
+
+test("Cohen Series opens its own canonical 22-letter learning cartridge", () => {
+  const series = registry.available.find((item) => item.id === "series");
+  assert.equal(series?.launchStatus, "integrated-route");
+  assert.equal(series?.route, "../cohen-series.html");
+  assert.equal(series?.progressKey, "cohen-series-letter-progress-v1");
+  assert.match(deviceLab, /series:\{title:'Cohen Series'.*url:'\.\.\/cohen-series\.html'/);
+  assert.match(await readFile(new URL("../cohen-series.html", import.meta.url), "utf8"), /Alef Gate · Seven capsules · Tav Final Gate/);
+});
