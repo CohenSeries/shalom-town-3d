@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120">
+<defs><style>
+.bg{fill:#08111e}.panel{fill:#0e1b2d;stroke:#334861;stroke-width:2}.line{stroke:#e5c46d;stroke-width:2;fill:none}.thin{stroke:#90a7bb;stroke-width:1.5;fill:none}.dim{font:20px Arial;fill:#f1d88f}.txt{font:18px Arial;fill:#dce7f1}.small{font:14px Arial;fill:#9fb3c5}.head{font:bold 28px Arial;fill:#f6e4b4}.glass{fill:#66cbd4;fill-opacity:.24;stroke:#8ce6ed;stroke-width:3}.screen{fill:#172c46;stroke:#e5c46d;stroke-width:2}.gold{fill:#c9a15a;stroke:#f4d58a;stroke-width:2}
+</style></defs>
+<rect class="bg" width="1600" height="1120"/>
+<text x="60" y="60" class="head">PIE DUO · DIGITAL 3D MODEL REFERENCE</text>
+<text x="60" y="92" class="small">REV A0 · VISUALIZATION SCALE · ALL DIMENSIONS IN mm · NOT FOR MANUFACTURE</text>
+<!-- front view -->
+<rect x="50" y="125" width="930" height="560" rx="18" class="panel"/>
+<text x="85" y="170" class="head">01 / FRONT ORTHOGRAPHIC — OPEN / DUAL DISPLAY</text>
+<rect x="230" y="230" width="264" height="380" rx="18" class="glass"/>
+<rect x="534" y="230" width="264" height="380" rx="18" class="glass"/>
+<rect x="242" y="260" width="240" height="320" rx="10" class="screen"/>
+<rect x="546" y="260" width="240" height="320" rx="10" class="screen"/>
+<rect x="494" y="220" width="40" height="400" rx="8" class="gold"/>
+<text x="362" y="415" class="txt" text-anchor="middle">LEFT DISPLAY</text>
+<text x="666" y="415" class="txt" text-anchor="middle">RIGHT DISPLAY</text>
+<text x="362" y="445" class="small" text-anchor="middle">Independent content</text>
+<text x="666" y="445" class="small" text-anchor="middle">Independent content</text>
+<!-- width dimension -->
+<path class="line" d="M230 205V190 M798 205V190 M230 195H798 M230 187l-8 8 8 8 M798 187l8 8-8 8"/>
+<text x="514" y="185" class="dim" text-anchor="middle">284 overall width</text>
+<!-- height dimension -->
+<path class="line" d="M205 230H185 M205 610H185 M192 230V610 M184 230l8 -8 8 8 M184 610l8 8 8 -8"/>
+<text x="170" y="420" class="dim" text-anchor="middle" transform="rotate(-90 112 420)">190 overall height</text>
+<text x="515" y="650" class="dim" text-anchor="middle">132 leaf · 20 hinge zone · 132 leaf</text>
+<!-- side view -->
+<rect x="1010" y="125" width="540" height="300" rx="18" class="panel"/>
+<text x="1045" y="170" class="head">02 / SIDE PROFILE</text>
+<rect x="1120" y="250" width="320" height="18" rx="6" class="glass"/>
+<rect x="1120" y="270" width="320" height="3" rx="2" class="gold"/>
+<path class="line" d="M1120 320V340 M1440 320V340 M1120 332H1440 M1120 324l-8 8 8 8 M1440 324l8 8-8 8"/>
+<text x="1280" y="365" class="dim" text-anchor="middle">9 leaf thickness (visual ref.)</text>
+<text x="1280" y="400" class="small" text-anchor="middle">Hinge projection shown schematically</text>
+<!-- unified -->
+<rect x="1010" y="455" width="540" height="230" rx="18" class="panel"/>
+<text x="1045" y="495" class="head">03 / UNIFIED DISPLAY STATE</text>
+<rect x="1090" y="530" width="380" height="110" rx="12" class="glass"/>
+<rect x="1105" y="542" width="350" height="86" rx="7" class="screen"/>
+<path class="thin" d="M1280 542V628"/>
+<text x="1280" y="590" class="txt" text-anchor="middle">ONE CONTINUOUS CANVAS</text>
+<text x="1280" y="665" class="small" text-anchor="middle">Two physical panels · no third display</text>
+<!-- accessories -->
+<rect x="50" y="715" width="1500" height="340" rx="18" class="panel"/>
+<text x="85" y="760" class="head">04 / ACCESSORIES — SEPARATE OBJECTS</text>
+<!-- controller -->
+<rect x="130" y="830" width="290" height="116" rx="42" fill="#17263a" stroke="#c9a15a" stroke-width="3"/>
+<circle cx="205" cy="888" r="22" fill="#253b53" stroke="#c9a15a" stroke-width="2"/>
+<circle cx="340" cy="888" r="22" fill="#253b53" stroke="#c9a15a" stroke-width="2"/>
+<text x="275" y="990" class="dim" text-anchor="middle">145 × 58 × 18</text>
+<text x="275" y="1018" class="small" text-anchor="middle">Controller reference</text>
+<!-- cartridge -->
+<rect x="580" y="825" width="64" height="88" rx="8" class="glass"/>
+<rect x="590" y="835" width="44" height="68" rx="4" class="gold"/>
+<text x="612" y="950" class="dim" text-anchor="middle">32 × 44 × 7</text>
+<text x="612" y="978" class="small" text-anchor="middle">Cartridge</text>
+<!-- vault -->
+<rect x="800" y="815" width="80" height="108" rx="12" fill="#a4e8ed" fill-opacity=".16" stroke="#8ce6ed" stroke-width="3"/>
+<rect x="808" y="823" width="64" height="92" rx="8" fill="none" stroke="#c9a15a" stroke-width="2"/>
+<text x="840" y="950" class="dim" text-anchor="middle">40 × 54 × 12</text>
+<text x="840" y="978" class="small" text-anchor="middle">Crystal vault</text>
+<!-- material swatches -->
+<text x="1050" y="830" class="txt">DIGITAL MATERIAL PALETTE</text>
+<rect x="1050" y="850" width="55" height="35" rx="7" fill="#70d3dc" fill-opacity=".35" stroke="#8ce6ed"/>
+<text x="1120" y="875" class="small">Crystal glass-look shell</text>
+<rect x="1050" y="895" width="55" height="35" rx="7" fill="#c9a15a"/>
+<text x="1120" y="920" class="small">Champagne gold trim</text>
+<rect x="1050" y="940" width="55" height="35" rx="7" fill="#172c46"/>
+<text x="1120" y="965" class="small">Midnight ceramic-look chassis</text>
+<text x="1050" y="1018" class="small">Rendering shaders only — not a bill of materials.</text>
+</svg>
