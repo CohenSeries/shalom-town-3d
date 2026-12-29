@@ -29,9 +29,12 @@ checks = {
         "pie-duo-cartridge-state-v1",
         "cohen-cluster-dual-save-v2",
     ],
-    "gold-alone.html": [
+    "gold-alone-campaign.html": [
         "new THREE.WebGLRenderer",
-        "tactical.getContext('2d')",
+        "function cameraFollow(dt)",
+        "THE GOLDEN HOUR",
+        "DUAL DISPLAY",
+        "UNIFIED WIDE",
         "DUAL DISPLAY",
         "UNIFIED WIDE",
     ],
@@ -48,7 +51,7 @@ checks = {
 forbidden = {
     "about.html": ["23 letter levels", "23 letters", "complete translucent KJV interlinear Bible"],
     "duo-lab/index.html": ["showcasePosition", "displayPosition", "value=\"bottom\">Bottom rail"],
-    "gold-alone.html": ["CINEMATIC COMEDY ADVENTURE · PROTOTYPE 0.2"],
+    "gold-alone-campaign.html": ["top-down 3D gameplay prototype"],
     "index.html": ["one Pie Duo cartridge slot", "23 levels Alef to Tav", "four simultaneous digital cartridges"],
     "privacy.html": ["one Pie Duo slot", "one cartridge slot"],
     "play.html": ["Number value decides ordinary rounds.", "Number value decides the round."],
