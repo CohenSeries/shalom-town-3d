@@ -10,6 +10,17 @@
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#070b14;color:#f7f2e8;font:15px/1.45 Inter,ui-sans-serif,system-ui,sans-serif}
 body{min-height:100dvh}.shell{max-width:1440px;margin:auto;padding:clamp(8px,2vw,20px)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.brand{font-size:11px;letter-spacing:.24em;color:var(--gold);text-transform:uppercase}.brand b{display:block;font-size:clamp(24px,4vw,42px);letter-spacing:.08em;color:#fff;text-shadow:0 0 25px #e8ad4c88}.chip{border:1px solid var(--line);border-radius:99px;padding:7px 12px;color:#d8e6f4;font-size:11px}
+.display-switch{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.display-switch button{font-size:10px;letter-spacing:.08em;padding:7px 10px}.display-switch button[aria-pressed="true"]{background:linear-gradient(120deg,#8e6224,#e7bd66);color:#17121a;border-color:#f5d58d;font-weight:800}
+.game{display:grid;grid-template-columns:minmax(0,1fr);transition:grid-template-columns .25s ease}
+#world{grid-column:1;grid-row:1}
+#tactical{display:none;grid-column:2;grid-row:1;width:100%;height:min(66vh,760px);min-height:340px;background:radial-gradient(ellipse at 50% 15%,#20334a,#09111d);border-left:1px solid var(--line)}
+.game.dual{grid-template-columns:minmax(0,2.1fr) minmax(220px,1fr)}
+.game.dual #tactical{display:block}
+.game.dual #world{width:100%;height:min(66vh,760px)}
+.tactical-label{display:none}
+.game.dual .tactical-label{display:block;position:absolute;right:12px;top:12px;z-index:2;color:#f4c76b;font-size:10px;letter-spacing:.2em;pointer-events:none}
+@media(max-width:700px){.top{flex-wrap:wrap}.display-switch{justify-content:flex-start}.game.dual{grid-template-columns:minmax(0,1.45fr) minmax(110px,.8fr)}#tactical{min-height:320px;height:56vh}.game.dual #world{height:56vh;min-height:320px}}
+
 .game{position:relative;overflow:hidden;border:1px solid #eac36b88;border-radius:20px;background:radial-gradient(ellipse at 50% 10%,#243c59,#090e19 75%);box-shadow:0 22px 90px #000b,0 0 42px #e5ad4b20;min-height:300px}
 #world{display:block;width:100%;height:min(66vh,760px);min-height:340px;touch-action:none;outline:0}
 .hud{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:10px 12px;background:linear-gradient(90deg,#0d1425,#17243a);border-top:1px solid var(--line)}
@@ -27,9 +38,9 @@ button:focus-visible{outline:3px solid var(--ice);outline-offset:3px}button:hove
 </head>
 <body>
 <main class="shell">
-<header class="top"><div class="brand">Pie Duo · 3D Original Game Cartridge<b>GOLD ALONE</b></div><span class="chip">THE WINTERLIGHT HEIST · 3D ADVENTURE</span></header>
+<header class="top"><div class="brand">Pie Duo · 3D Original Game Cartridge<b>GOLD ALONE</b></div><div class="display-switch" aria-label="Pie Duo display mode"><button id="modeDual" aria-pressed="true">DUAL DISPLAY</button><button id="modeWide" aria-pressed="false">UNIFIED WIDE</button></div></header>
 <section class="game" aria-label="Gold Alone three-dimensional game">
-<canvas id="world" tabindex="0" aria-label="3D mansion defense game. Move with arrow keys or WASD."></canvas>
+<canvas id="world" tabindex="0" aria-label="3D mansion defense game. Move with arrow keys or WASD."></canvas><canvas id="tactical" aria-label="Second display: tactical map showing the player, raiders, vault and traps."></canvas><div class="tactical-label">DISPLAY 02 · TACTICAL MAP</div>
 <div id="intro" class="overlay"><div class="intro"><div class="eyebrow">A Pie Duo Original · Meridian City</div><h1>GOLD <span class="gold">ALONE</span></h1><p>Snow is falling over Meridian City. Two bumbling salvage raiders are after the Winterlight Core. You have one sprawling penthouse, three ridiculous inventions, and one night to protect the golden heart of the city.</p><p><b>Explore the mansion. Set the traps. Outsmart the raiders.</b></p><button id="start">START THE NIGHT</button><div class="hint">Original 3D gameplay prototype · Built for the Pie Duo two-display platform.</div></div></div>
 <div id="end" class="overlay hidden"><div class="intro"><div class="eyebrow">Winterlight report</div><h1 id="endTitle">NIGHT SAVED</h1><p id="endText"></p><button id="again">PLAY AGAIN</button></div></div>
 </section>
@@ -43,7 +54,7 @@ button:focus-visible{outline:3px solid var(--ice);outline-offset:3px}button:hove
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 (()=>{
 'use strict';
-const $=id=>document.getElementById(id),canvas=$('world');
+const $=id=>document.getElementById(id),canvas=$('world'),tactical=$('tactical'),gameFrame=document.querySelector('.game');let displayMode='dual';
 let renderer,scene,camera,clock=new THREE.Clock(),state='intro',elapsed=0,remaining=120,score=0,best=0,integrity=100,armed=0,soundOn=true,audio=null,combo=0,comboTimer=0,raf=0;
 const keys=new Set(),actors=[],traps=[],particles=[],decor=[];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -98,13 +109,16 @@ for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.life-=dt;p.mesh.po
 for(const f of decor){f.mesh.position.y-=f.speed*dt;if(f.mesh.position.y<.1)f.mesh.position.y=14}
 world.core.rotation.y+=dt*.5;world.coreRing.rotation.z+=dt*.35;
 if(integrity<=0)finish(false);else if(remaining<=0)finish(true);hud()}
-function draw(dt){const p=world.player;const target=new THREE.Vector3(p.position.x*.28,0,p.position.z*.22);camera.position.x+=(target.x-camera.position.x)*Math.min(1,dt*2);camera.position.z+=(20+target.z-camera.position.z)*Math.min(1,dt*2);camera.lookAt(target.x,0,target.z);renderer.render(scene,camera)}
+function draw(dt){const p=world.player;const target=new THREE.Vector3(p.position.x*.28,0,p.position.z*.22);camera.position.x+=(target.x-camera.position.x)*Math.min(1,dt*2);camera.position.z+=(20+target.z-camera.position.z)*Math.min(1,dt*2);camera.lookAt(target.x,0,target.z);renderer.render(scene,camera);drawTactical()}
+function drawTactical(){if(displayMode!=='dual')return;const w=tactical.clientWidth,h=tactical.clientHeight;if(!w||!h)return;const ctx=tactical.getContext('2d'),sx=w/arena.w,sz=h/arena.d;ctx.clearRect(0,0,w,h);ctx.fillStyle='#0a1523';ctx.fillRect(0,0,w,h);ctx.strokeStyle='rgba(213,168,79,.28)';ctx.lineWidth=1;for(let x=0;x<=arena.w;x+=2){ctx.beginPath();ctx.moveTo(x*sx,0);ctx.lineTo(x*sx,h);ctx.stroke()}for(let z=0;z<=arena.d;z+=2){ctx.beginPath();ctx.moveTo(0,z*sz);ctx.lineTo(w,z*sz);ctx.stroke()}const px=x=>(x+arena.w/2)*sx,pz=z=>(z+arena.d/2)*sz;ctx.fillStyle='#f4c76b';ctx.beginPath();ctx.arc(px(0),pz(0),Math.max(5,w*.018),0,Math.PI*2);ctx.fill();ctx.fillStyle='#f5e8c9';ctx.font='10px system-ui';ctx.fillText('WINTERLIGHT VAULT',6,14);for(const t of traps){ctx.strokeStyle=t.armed?'#8ef0c7':t.color;ctx.lineWidth=2;ctx.beginPath();ctx.arc(px(t.x),pz(t.z),Math.max(5,w*.018),0,Math.PI*2);ctx.stroke()}ctx.fillStyle='#6fe0ff';ctx.beginPath();ctx.arc(px(world.player.position.x),pz(world.player.position.z),Math.max(5,w*.022),0,Math.PI*2);ctx.fill();for(const r of world.raiders){ctx.fillStyle=r.userData.stun>0?'#b99aff':'#ff8875';ctx.beginPath();ctx.arc(px(r.position.x),pz(r.position.z),Math.max(5,w*.022),0,Math.PI*2);ctx.fill()}ctx.fillStyle='#c6d6e5';ctx.font='10px system-ui';ctx.fillText('YOU',px(world.player.position.x)+7,pz(world.player.position.z)-7);ctx.fillText('RAIDERS',6,h-9)}
+function setDisplayMode(mode){displayMode=mode;gameFrame.classList.toggle('dual',mode==='dual');$('modeDual').setAttribute('aria-pressed',String(mode==='dual'));$('modeWide').setAttribute('aria-pressed',String(mode==='wide'));resize();message(mode==='dual'?'Dual display: explore on Display 01 while Display 02 tracks the vault, traps and raiders.':'Unified wide: the 3D world spans the full Pie Duo display area.')}
+
 function loop(){raf=requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.04);if(!document.hidden){update(dt);draw(dt)}}
 function pause(){if(state==='play'){state='pause';message('Paused. The raiders and trap effects are frozen.')}else if(state==='pause'){state='play';clock.getDelta();message('Back in the game.')} }
 document.addEventListener('keydown',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(k))e.preventDefault();keys.add(k);if(k==='e')interact();if(k==='p')pause()});document.addEventListener('keyup',e=>keys.delete(e.key.length===1?e.key.toLowerCase():e.key));window.addEventListener('blur',()=>keys.clear());
 $('start').addEventListener('click',reset);$('again').addEventListener('click',reset);$('interact').addEventListener('click',interact);$('pause').addEventListener('click',pause);$('sound').addEventListener('click',()=>{soundOn=!soundOn;$('sound').textContent='SOUND: '+(soundOn?'ON':'OFF');if(soundOn)tone(660,.1)});
 document.querySelectorAll('[data-gadget]').forEach(b=>b.addEventListener('click',()=>arm(b.dataset.gadget)));document.querySelectorAll('[data-dir]').forEach(b=>{const k={up:'ArrowUp',down:'ArrowDown',left:'ArrowLeft',right:'ArrowRight'}[b.dataset.dir];b.addEventListener('pointerdown',e=>{e.preventDefault();keys.add(k)});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys.delete(k)))});
-function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(canvas);world=setup();try{best=Math.max(0,Number(localStorage.getItem('gold-alone-best-score-v2'))||0)}catch{}resize();hud();loop();
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();const dpr=Math.min(devicePixelRatio||1,2);tactical.width=Math.max(1,Math.floor(tactical.clientWidth*dpr));tactical.height=Math.max(1,Math.floor(tactical.clientHeight*dpr));const ctx=tactical.getContext('2d');if(ctx)ctx.setTransform(dpr,0,0,dpr,0,0)}new ResizeObserver(resize).observe(gameFrame);$('modeDual').addEventListener('click',()=>setDisplayMode('dual'));$('modeWide').addEventListener('click',()=>setDisplayMode('wide'));world=setup();try{best=Math.max(0,Number(localStorage.getItem('gold-alone-best-score-v2'))||0)}catch{}resize();hud();loop();
 })();
 </script>
 </body>
