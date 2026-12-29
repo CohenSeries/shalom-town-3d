@@ -72,3 +72,13 @@ test("Focus mode keeps the companion panel on Pie OS Home while the selected pan
   assert.match(deviceLab, /state\.appOpen&&\(state\.mode!=='focus'\|\|!left\)/);
   assert.match(deviceLab, /if\(state\.mode==='focus'&&!left\)/);
 });
+
+test("Pie Duo device stage exposes keyboard-operable launch, navigation, and Home actions", () => {
+  assert.match(deviceLab, /<canvas id="device" tabindex="0" role="application"/);
+  assert.match(deviceLab, /aria-keyshortcuts="Enter ArrowLeft ArrowRight Escape Home"/);
+  assert.match(deviceLab, /canvas\.addEventListener\('keydown'/);
+  assert.match(deviceLab, /event\.key==='Enter'/);
+  assert.match(deviceLab, /event\.key==='ArrowRight'\|\|event\.key==='ArrowLeft'/);
+  assert.match(deviceLab, /event\.key==='Escape'\|\|event\.key==='Home'/);
+  assert.match(deviceLab, /stepLoadedCartridge\(event\.key==='ArrowRight'\?1:-1\)/);
+});
