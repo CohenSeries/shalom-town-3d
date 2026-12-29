@@ -28,7 +28,7 @@ These are separate digital experiences/cartridges, not two chapters sharing one 
 
 ## Adventure-game implementation status
 
-The Device Lab is the 3D interactive Pie Duo device model. A first Three.js third-person mission slice now exists as a separate Shalom Town cartridge, with a geometric player, follow camera, touch/keyboard/gamepad movement, companion follow, three Hebrew-letter pickups, a Crown Gate objective, and browser-local save. The production character rig, robust collision/navigation, richer NPC behavior, environmental puzzle, and real-device acceptance remain future work. Gold Alone remains a separate top-down 2D Canvas mechanics prototype. See [the implementation status and acceptance gates](GAME_IMPLEMENTATION_STATUS.md).
+The Device Lab is a 3D interactive model of the Pie Duo device, not the 3D adventure game. A first Three.js third-person mission slice now exists as a separate Shalom Town cartridge, with a geometric player, follow camera, touch/keyboard/gamepad movement, companion follow, three Hebrew-letter pickups, a Crown Gate objective, and browser-local save. The production character rig, robust collision/navigation, richer NPC behavior, environmental puzzle, and real-device acceptance remain future work. Gold Alone is currently a top-down 2D Canvas mechanics prototype. See [the implementation status and acceptance gates](GAME_IMPLEMENTATION_STATUS.md).
 
 [Open the existing Shalom Town 3D / Pie Duo application](https://cohenseries.github.io/shalom-town-3d/)
 
