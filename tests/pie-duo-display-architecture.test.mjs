@@ -52,9 +52,9 @@ test("Finger-first touch interaction targets the two physical displays", () => {
 });
 
 test("Cartridge showcase cannot be positioned as a bottom display", () => {
-  assert.match(deviceLab, /<option value="side">Side rail<\\/option><option value="top">Top rail<\\/option>/);
-  assert.doesNotMatch(deviceLab, /<option value="bottom">Bottom rail<\\/option>/);
-  assert.match(deviceLab, /\\['side','top'\\]\\.includes\\(saved\\.displayPosition\\)/);
+  assert.ok(deviceLab.includes('<option value="side">Side rail</option><option value="top">Top rail</option>'));
+  assert.ok(!deviceLab.includes('<option value="bottom">Bottom rail</option>'));
+  assert.ok(deviceLab.includes("['side','top'].includes(saved.displayPosition)"));
 });
 
 test("Display mode and physical orientation are separate controls", () => {
