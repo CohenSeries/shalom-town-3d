@@ -249,7 +249,7 @@ function playHingeSound(direction){
  try{
   hingeAudioContext??=new AudioContextClass();
   if(hingeAudioContext.state==='suspended')hingeAudioContext.resume().catch(()=>{});
-  const ctx=hingeAudioContext,now=ctx.currentTime,quiet=soundPrefs.profile==='quiet',master=soundPrefs.volume*(quiet?.42:.78);
+  const ctx=hingeAudioContext,now=ctx.currentTime,quiet=soundPrefs.profile==='quiet',master=soundPrefs.volume*(quiet ? .42 : .78);
   const notes=direction==='open'?[{f:392,t:0,d:.22,g:.12},{f:587.33,t:.085,d:.28,g:.10},{f:783.99,t:.17,d:.38,g:.065},{f:1174.66,t:.24,d:.32,g:.025}]:[{f:659.25,t:0,d:.18,g:.09},{f:440,t:.09,d:.22,g:.085},{f:293.66,t:.18,d:.3,g:.06},{f:146.83,t:.12,d:.19,g:.035}];
   for(const n of notes){
    const osc=ctx.createOscillator(),gain=ctx.createGain(),filter=ctx.createBiquadFilter();
