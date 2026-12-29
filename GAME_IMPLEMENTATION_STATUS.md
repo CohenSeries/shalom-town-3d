@@ -17,14 +17,14 @@ Do not conflate the 3D device viewer with a 3D game world.
 | Pie Duo Device Lab | Three.js/WebGL interactive foldable-device visualization with exactly two display panels | Physical device, manufactured hardware, game engine |
 | Shalom Town: Alef–Bet Journey | Separate playable browser learning experience | Full third-person 3D adventure |
 | Shalom Town: Hebrew Grammar Journey | Separate six-mission browser learning experience | Full third-person 3D adventure |
-| Gold Alone | Top-down 3D Three.js/WebGL gameplay prototype with a 2D Canvas tactical map, touch/keyboard controls, gadgets, raider AI and local best score | Third-person player rig/camera, authored 3D exploration, cinematic character animation, production-ready collision, console production |
+| Gold Alone | Third-person Three.js/WebGL campaign prototype with three authored missions, player locomotion/follow camera, enemy pursuit, objectives, gadgets, local unlocks, and a second-display tactical map | Production character rig/animation, robust collision/navmesh, authored cinematic sequences, controller QA, real-device performance, console production |
 | Scholar RPG | Historical design specification in the architecture changelog | Current source implementation of the referenced RPG modules |
 
 ## Repository audit findings
 
 - `duo-lab/index.html` creates a Three.js renderer, camera, lights, model and interactive device controls. Its scene is the Pie Duo device model.
 - The current repository did not return the historical `src/game/rpg/state.ts`, `input.ts`, `camera.ts`, `world.ts`, or `hud.ts` paths when fetched on 2026-12-29. Code search did not locate an active third-person player runtime.
-- `gold-alone.html` creates a Three.js/WebGL renderer for the 3D arena and gameplay. Its companion tactical map obtains a 2D context with `tactical.getContext('2d')`. The current game is top-down 3D, not a completed third-person adventure.
+- `gold-alone-campaign.html` creates a Three.js/WebGL third-person campaign prototype with three mission spaces, a player follow-camera, enemy pursuit, gadget abilities, objective progression, local unlock persistence, and a tactical map rendered on Pie Duo's second display. `gold-alone.html` remains a compatibility redirect to the campaign route.
 - The third-person adventure target is therefore a future milestone, not a completed or verified feature.
 
 ## Canonical product boundaries
@@ -54,7 +54,7 @@ A 66-book catalogue is not proof of a complete, source-verified verse corpus or 
 
 ## Next 3D adventure acceptance gate
 
-Build one compact third-person 3D mission before expanding the world:
+The first three-mission campaign prototype is now present. The next acceptance gate is to harden it into a polished, device-tested game:
 
 1. A real Three.js scene with terrain/architecture, camera and collision geometry.
 2. One controllable player character with a validated rig and locomotion clips.
