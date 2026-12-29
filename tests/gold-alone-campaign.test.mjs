@@ -20,3 +20,11 @@ test("Gold Alone includes upgraded authored 3D art and lighting", async () => {
  const game = await read("gold-alone-campaign.html");
  for (const phrase of ["new THREE.CapsuleGeometry", "function buildPlayer()", "function buildEnemy(", "const beacon=new THREE.PointLight", "mapSize.set(2048,2048)", "player.userData.cape.rotation.z"]) assert.ok(game.includes(phrase), "missing visual upgrade: " + phrase);
 });
+
+test("Gold Alone includes accessible dialogue, browser voice playback and audio mix controls", async () => {
+ const game = await read("gold-alone-campaign.html");
+ for (const phrase of ["id=\"dialogueCaption\"", "id=\"speaker\"", "id=\"dialogueText\"", "id=\"voice\"", "id=\"subtitles\"", "id=\"volume\"", "function ensureAudio()", "function sayLine(", "SpeechSynthesisUtterance", "function stopDialogue()", "speechSynthesis.pause()", "speechSynthesis.resume()"]) assert.ok(game.includes(phrase), "missing dialogue/audio feature: " + phrase);
+ assert.match(game, /aria-live="polite"/);
+ assert.match(game, /sayLine\("MISSION-/);
+ assert.ok(game.includes('"CAMPAIGN-COMPLETE"'), "missing campaign completion dialogue cue");
+});
