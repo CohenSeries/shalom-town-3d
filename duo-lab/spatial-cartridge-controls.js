@@ -1,11 +1,49 @@
 // First spatial Pie OS control layer for the two physical Pie Duo displays.
 // These are real Three.js meshes, not canvas artwork or DOM overlays.
 const ITEMS = [
-  { id: 'universe', color: 0x62cfc3, shape: 'sphere' },
-  { id: 'series', color: 0xd4af62, shape: 'box' },
-  { id: 'bible', color: 0x8bb9e8, shape: 'book' },
-  { id: 'cluster', color: 0xb99ae0, shape: 'diamond' }
+  { id: 'universe', label: 'UNIV', color: 0x62cfc3, shape: 'sphere' },
+  { id: 'series', label: 'SERIES', color: 0xd4af62, shape: 'box' },
+  { id: 'bible', label: 'BIBLE', color: 0x8bb9e8, shape: 'book' },
+  { id: 'cluster', label: 'DUAL', color: 0xb99ae0, shape: 'diamond' }
 ];
+
+
+// A compact voxel typeface keeps labels as actual raised 3D geometry.
+// It is intentionally simple and high-contrast for small device-scale controls.
+const GLYPHS = {
+  A:['01110','10001','10001','11111','10001','10001','10001'],
+  B:['11110','10001','10001','11110','10001','10001','11110'],
+  C:['01111','10000','10000','10000','10000','10000','01111'],
+  D:['11110','10001','10001','10001','10001','10001','11110'],
+  E:['11111','10000','10000','11110','10000','10000','11111'],
+  I:['11111','00100','00100','00100','00100','00100','11111'],
+  L:['10000','10000','10000','10000','10000','10000','11111'],
+  N:['10001','11001','10101','10101','10011','10001','10001'],
+  R:['11110','10001','10001','11110','10100','10010','10001'],
+  S:['01111','10000','10000','01110','00001','00001','11110'],
+  U:['10001','10001','10001','10001','10001','10001','01110']
+};
+
+function makeRaisedLabel(THREE, text, material) {
+  const group = new THREE.Group();
+  group.name = `Raised3DLabel-${text}`;
+  const cell = 0.012;
+  const pitch = 0.015;
+  const totalWidth = text.length * 4 * pitch - pitch;
+  for (let charIndex = 0; charIndex < text.length; charIndex++) {
+    const rows = GLYPHS[text[charIndex]];
+    if (!rows) continue;
+    for (let row = 0; row < rows.length; row++) {
+      for (let col = 0; col < 5; col++) {
+        if (rows[row][col] !== '1') continue;
+        const voxel = new THREE.Mesh(new THREE.BoxGeometry(cell, cell, 0.012), material);
+        voxel.position.set(-totalWidth / 2 + charIndex * 4 * pitch + col * pitch, (3 - row) * pitch, 0);
+        group.add(voxel);
+      }
+    }
+  }
+  return group;
+}
 
 export function createSpatialCartridgeControls(THREE, panelGroup, side) {
   const root = new THREE.Group();
@@ -30,6 +68,7 @@ export function createSpatialCartridgeControls(THREE, panelGroup, side) {
     button.name = `SpatialCartridge-${item.id}`;
     button.position.set(xPositions[index], -0.86, 0.035);
     button.userData.cartridgeId = item.id;
+    button.userData.accessibleLabel = `${item.label} cartridge`;
 
     const material = new THREE.MeshPhysicalMaterial({
       color: item.color, metalness: 0.24, roughness: 0.2,
@@ -56,6 +95,10 @@ export function createSpatialCartridgeControls(THREE, panelGroup, side) {
     icon.position.set(-0.23, 0, 0.045);
     button.add(icon);
 
+    const label = makeRaisedLabel(THREE, item.label, iconMaterial);
+    label.position.set(0.115, -0.035, 0.045);
+    button.add(label);
+
     const glow = new THREE.Mesh(
       new THREE.BoxGeometry(0.66, 0.018, 0.012),
       new THREE.MeshBasicMaterial({ color: item.color, transparent: true, opacity: 0.72 })
@@ -64,7 +107,7 @@ export function createSpatialCartridgeControls(THREE, panelGroup, side) {
     button.add(glow);
 
     root.add(button);
-    buttons.push({ id: item.id, group: button, face, material });
+    buttons.push({ id: item.id, label: item.label, group: button, face, material });
   });
 
   function setActive(activeId, loadedIds = []) {
