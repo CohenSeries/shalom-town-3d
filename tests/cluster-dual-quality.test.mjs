@@ -56,6 +56,8 @@ test("Local two-player mode uses concealed pass-and-play turns and independent s
   assert.match(play, /Player 1 selection is hidden/);
   assert.match(play, /PASS DEVICE · PLAYER 2/);
   assert.match(play, /Player 2 wins this round/);
+  assert.match(play, /b\[1\]==='Alef'\?\(alefMode==='trump'\?1000:0\)/);
+  assert.match(play, /r\[1\]==='Alef'&&alefMode==='reset'/);
 });
 
 test("Game presentation includes dimensional cards, strategic rival levels, and reduced-motion support", () => {
