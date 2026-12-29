@@ -345,12 +345,13 @@ document.querySelectorAll('.swatch').forEach(b=>b.addEventListener('click',()=>s
 document.querySelectorAll('.cart').forEach(b=>b.addEventListener('click',()=>loadCart(b.dataset.cart)));
 const cartridgeSearch=document.getElementById('cartridgeSearch');
 const cartridgeSearchStatus=document.getElementById('cartridgeSearchStatus');
+const cartridgeSearchAliases={universe:'world explore 3d adventure',series:'hebrew alef bet letters learning',cluster:'game games strategy duel',bible:'scripture kjv torah interlinear scroll',academy:'hebrew learning school',theater:'movie movies film cinema',store:'storehouse shop marketplace',office:'documents notes tasks work',alefbet:'hebrew alphabet letters',grammar:'hebrew grammar language roots verbs'};
 function filterCartridges(){
   const query=cartridgeSearch.value.trim().toLocaleLowerCase();
   const cards=[...document.querySelectorAll('#carts .cart')];
   let visible=0;
   for(const card of cards){
-    const searchable=(card.dataset.cart+' '+card.textContent).toLocaleLowerCase();
+    const searchable=(card.dataset.cart+' '+card.textContent+' '+(cartridgeSearchAliases[card.dataset.cart]||'')).toLocaleLowerCase();
     const match=!query||searchable.includes(query);
     card.hidden=!match;
     if(match)visible++;
