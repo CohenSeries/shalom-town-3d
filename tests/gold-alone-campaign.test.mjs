@@ -31,3 +31,8 @@ test("Gold Alone exposes a separate Winterlight District free-roam slice", async
  for (const phrase of ["WINTERLIGHT AFTER HOURS", "WINTERLIGHT DISTRICT", "id=\"exploreDistrict\"", "function drawMap()", "theme==='district'", "switches:[[-8,0,0],[8,0,0],[0,0,-12]]", "loadLevel(3)"]) assert.ok(game.includes(phrase), "missing district feature: " + phrase);
  assert.match(game, /if\(L\.exit\)addExitGate/);
 });
+
+test("Winterlight District includes named NPC dialogue and tactical-map markers", async () => {
+ const game = await read("gold-alone-campaign.html");
+ for (const phrase of ["function buildDistrictNpc(", "buildDistrictNpc('MIRA'", "buildDistrictNpc('JUN'", "n.lines[n.index%n.lines.length]", "for(const n of npcs)", "neighborhood character"]) assert.ok(game.includes(phrase), "missing district NPC feature: " + phrase);
+});
