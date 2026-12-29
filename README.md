@@ -11,7 +11,7 @@ The Device Lab is a separate, safe-to-test interactive 3D prototype. It includes
 - Dual display mode (two independent workspaces).
 - Unified display mode (one continuous workspace spanning both panels).
 - Focus mode, hinge-angle control, orbit/zoom, and landscape/portrait/tabletop presentation.
-- Local cartridge loading for Cohen Laban Universe, Cohen Series, Cluster Dual, Bible Library, Ren Hebrew Academy, Theater, Storehouse, Alef–Bet, and Hebrew Grammar.
+- Local cartridge loading for all 11 registered experiences, including dedicated Cohen Laban Universe and Cohen Series hubs, Alef–Bet Journey, and Hebrew Grammar Journey.
 
 The embedded cartridge workspace and cartridge actions in the Device Lab are a local prototype only. They do not imply accounts, cloud sync, purchases, physical cartridges, or a finished production service.
 
@@ -45,7 +45,7 @@ Motto: **Be a light. Be saved.**
 
 The Device Lab is the canonical interactive Pie Duo entry point. Its Pie OS cartridge shelf supports up to 12 simultaneously docked experiences in this browser prototype. Each inserted experience remains visible as a tab, can be selected independently, and has its own eject action. Ejecting first protrudes the selected tab; users can drag it back to the shelf or confirm removal. The removed experience remains available on the shelf for reinsertion, and its local progress is stored separately from the dock state.
 
-Learning content belongs to its cartridge; Pie OS supplies the launcher, display modes, navigation, and shared device shell. Alef–Bet, Hebrew Grammar, and Cluster Dual open inside the Pie OS application workspace rather than navigating away from Device Lab. Use **Pie OS Home** to close the running cartridge without ejecting it. Learning progress remains in each cartridge's own local storage; the dock inventory and active/display selections are stored separately. Other catalog entries without a dedicated playable app currently open a clearly labelled prototype placeholder rather than claiming a finished experience.
+Learning content belongs to its cartridge; Pie OS supplies the launcher, display modes, navigation, and shared device shell. Alef–Bet, Hebrew Grammar, and Cluster Dual open inside the Pie OS application workspace rather than navigating away from Device Lab. Use **Pie OS Home** to close the running cartridge without ejecting it. Learning progress remains in each cartridge's own local storage; the dock inventory and active/display selections are stored separately. Each of the 11 registered cartridges has a concrete Pie OS launch route. The Universe and Cohen Series hubs organize their child experiences; individual game and learning cartridges retain their own routes and independent local progress.
 
 Cluster Dual now includes a holographic dimensional card arena, live player/rival card display, three rival challenge levels (Story, Strategist, Master), and a local two-player pass-and-play mode. In local mode each player receives a fresh four-card hand from the shared 88-card pool without same-round duplicate cards; Player 1's choice stays concealed until Player 2 chooses, Alef Trump/Reset rules apply symmetrically, and scores are tracked separately. Its round resolver has explicit tests for Alef/Tav cancellation, Alef Trump/Reset, Tav Final Gate, facet precedence, and number tie-breaks. The 3D treatment is a browser UI effect; it is not a claim of a finished console-grade game engine or online multiplayer.
 
