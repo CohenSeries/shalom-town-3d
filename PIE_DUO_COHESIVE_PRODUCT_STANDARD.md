@@ -120,3 +120,13 @@ The Pie Duo is ready for a user-facing release candidate only when:
 - Real-device testing supports every phone/touch/performance claim.
 
 This standard is a quality target and audit checklist, not a statement that all gates have passed.
+
+## 11. Pie OS system settings and device sound
+
+- System sounds are controlled in Pie OS Settings, not hidden in an experience-specific game menu.
+- The Pie Duo has an original opening and closing sound identity: a restrained glass-harmonic rise with a soft precision-latch texture on opening, and a warm descending glass tone with a muted closure texture on closing. Do not imitate or sample LG Prada, Apple, Samsung, or another manufacturer's signature.
+- Hinge sounds play only when the model crosses the closed/open threshold; continuous slider movement must not chatter or repeatedly trigger sounds.
+- Provide system-sound enable/disable, Signature / Quiet / Silent profile, master sound level, and separate open/close previews.
+- Preferences persist locally and restore when the Device Lab reloads. Browser audio must begin only after a user gesture; unavailable audio APIs fail quietly and controls remain usable.
+- Respect the user's sound choice and reduced-motion settings. Sound is feedback, never a requirement to understand the device state.
+- The current browser prototype uses synthesized Web Audio tones/noise. It is not a recorded mechanical hinge sample, final industrial-design sound, or calibrated speaker mix. Final acceptance requires listening tests on real target devices and headphones.
