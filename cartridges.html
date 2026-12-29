@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07131b">
+<title>Pie OS · Master Cartridge Library</title>
+<style>
+:root{color-scheme:dark;--bg:#07131b;--panel:rgba(18,39,49,.78);--line:rgba(177,210,218,.2);--gold:#d4af37;--ink:#f4f7f8;--muted:#a9bac1;--teal:#91ddd5}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -12%,#28515d66,transparent 48%),linear-gradient(160deg,#0b1b25,#07131b 58%,#050b10);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}.shell{max-width:1220px;margin:auto;padding:clamp(14px,3vw,32px)}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:12px}.mark{width:44px;height:44px;border:1px solid #b9953e;border-radius:14px;display:grid;place-items:center;color:#f2d477;font-size:22px;background:linear-gradient(145deg,#29414a,#0b1820);box-shadow:0 0 28px #d4af3722}.brand h1{font-size:17px;letter-spacing:.17em;margin:0}.brand p{font-size:10px;letter-spacing:.12em;color:var(--muted);margin:3px 0 0}.toplink,.filter,.launch{border:1px solid var(--line);background:#102630;border-radius:12px;padding:9px 12px;font-size:11px}.hero{border:1px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,38px);background:linear-gradient(135deg,#183743bb,#0b1b25dd 58%,#1d302e99);box-shadow:0 20px 60px #0005;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:280px;height:280px;border:1px solid #d4af3733;border-radius:50%;right:-90px;top:-120px;box-shadow:0 0 0 22px #d4af3710,0 0 0 48px #d4af3709;pointer-events:none}.eyebrow{font-size:10px;letter-spacing:.2em;color:#d9c27a;text-transform:uppercase}.hero h2{font-size:clamp(28px,5vw,48px);line-height:1.05;max-width:650px;margin:10px 0}.hero p{max-width:650px;color:#b8cbd0;margin:0}.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.chip{border:1px solid var(--line);border-radius:99px;padding:6px 10px;background:#07182088;color:#c5d8dc;font-size:10px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 2px 12px}.sectionhead h3{font-size:12px;letter-spacing:.15em;color:#ead59a;text-transform:uppercase;margin:0}.sectionhead p{font-size:10px;color:var(--muted);margin:4px 0 0}.filters{display:flex;gap:6px;flex-wrap:wrap}.filter.active{border-color:#d4af37;background:#27372f;color:#f3dfa0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:11px}.tile{min-height:190px;display:flex;flex-direction:column;padding:15px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(22,46,57,.83),rgba(8,22,30,.9));box-shadow:0 12px 32px #0003;transition:transform .18s,border-color .18s,box-shadow .18s}.tile:hover{transform:translateY(-3px);border-color:#c6b06d88;box-shadow:0 16px 38px #0005}.tile.gold{background:linear-gradient(145deg,#5b4825aa,#172b32 65%,#0b1b25);border-color:#d4af3766}.tiletop{display:flex;justify-content:space-between;align-items:center;gap:8px}.glyph{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;border:1px solid #ffffff22;background:linear-gradient(145deg,#ffffff25,#ffffff05);font-size:19px;color:#f0d98d}.status{font-size:9px;color:#9ed9c5;border:1px solid #76bda155;border-radius:99px;padding:4px 7px}.status.planned{color:#b7c1c4;border-color:#8c9ba044}.tile h4{font-size:15px;margin:13px 0 4px}.tile p{font-size:11px;color:var(--muted);margin:0 0 14px}.tilefoot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px}.category{font-size:9px;letter-spacing:.1em;color:#9db7bd;text-transform:uppercase}.launch{padding:7px 10px;border-color:#b9984d88;background:#1c302f;color:#f1d995}.launch:disabled{opacity:.45;cursor:not-allowed}.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px}.foot{margin:22px 2px 0;color:#8299a1;font-size:10px;line-height:1.6}.error{color:#ffccaa}
+@media(max-width:560px){header{align-items:flex-start}.brand h1{font-size:14px}.toplink{font-size:10px}.sectionhead{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr 1fr}.tile{min-height:205px;padding:12px}.tile h4{font-size:13px}.hero{border-radius:18px}}
+@media(max-width:380px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header><div class="brand"><div class="mark">✦</div><div><h1>PIE OS</h1><p>MASTER CARTRIDGE LIBRARY</p></div></div><a class="toplink" href="./duo-lab/">OPEN 3D PIE DUO ↗</a></header>
+<section class="hero"><div class="eyebrow">One library · many experiences</div><h2>Every cartridge. One home.</h2><p>Browse the Pie Duo collection, open an experience, and return to the library whenever you are ready to switch. Each cartridge keeps its own route and save system.</p><div class="stats"><span class="chip" id="availableCount">Loading library…</span><span class="chip">Two-display Pie Duo compatible</span><span class="chip">Shalom Town visual language</span></div></section>
+<section><div class="sectionhead"><div><h3>Available cartridges</h3><p>Registered experiences and launch destinations.</p></div><div class="filters" id="filters"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="game">Games</button><button class="filter" data-filter="learning">Learning</button><button class="filter" data-filter="other">Other</button></div></div><div class="grid" id="available"><div class="empty">Loading registered cartridges…</div></div></section>
+<section><div class="sectionhead"><div><h3>In development</h3><p>Planned entries are visible, but do not launch until implemented.</p></div></div><div class="grid" id="planned"></div></section>
+<p class="foot">Cartridge availability is read from PIE_CARTRIDGE_REGISTRY.json. This master library does not claim that planned placeholders are finished apps. Docking, active experience, showcase selection, and saved progress remain separate Pie Duo states. The current Device Lab's twelve-cartridge limit is a software prototype limit, not a physical hardware specification.</p>
+</main>
+<script>
+(() => {
+'use strict';
+const $=id=>document.getElementById(id);
+const glyphs={ 'gold-alone':'✧',universe:'◉',series:'✦',cluster:'⚔',bible:'▤',academy:'א',theater:'▷',store:'◇',alefbet:'א',grammar:'ב',office:'▦',feasts:'☼','ai-command':'✳',identity:'◎','creator-studio':'✎',spatial:'⌘','game-movies-music':'♫'};
+const descriptions={
+'gold-alone':'A cinematic third-person winter adventure across three connected missions.',
+universe:'Explore the Cohen Laban Universe and its connected experiences.',
+series:'The color-coded Hebrew-letter learning and achievement system.',
+cluster:'A two-player spatial Hebrew-letter strategy duel.',
+bible:'An interactive Bible library and scripture-study experience.',
+academy:'Hebrew learning and guided lessons.',
+theater:'Theater, films, and Shalom Sound experiences.',
+store:'Storehouse, community, and charitable marketplace.',
+alefbet:'Explore the Hebrew letters through the Shalom Town journey.',
+grammar:'Learn Hebrew grammar through an interactive journey.',
+office:'A productivity workspace inside Pie OS.',
+feasts:'A calendar for appointed feasts and observances.',
+'ai-command':'A planned assistant and command center.',
+identity:'Profile and identity settings.',
+'creator-studio':'A space for creating and publishing experiences.',
+spatial:'Spatial and VR experiences.',
+'game-movies-music':'A unified games, movies, and music hub.'
+};
+let entries=[],filter='all';
+function categoryGroup(c){if(/game|adventure/.test(c))return 'game';if(/learning|scripture/.test(c))return 'learning';return 'other'}
+function tile(item,planned=false){
+ const article=document.createElement('article');article.className='tile'+(item.id==='gold-alone'?' gold':'');
+ const top=document.createElement('div');top.className='tiletop';
+ const glyph=document.createElement('div');glyph.className='glyph';glyph.textContent=glyphs[item.id]||'◇';
+ const status=document.createElement('span');status.className='status'+(planned?' planned':'');status.textContent=planned?'IN DEVELOPMENT':(item.launchStatus==='integrated-route'?'READY TO OPEN':'SHELL PLACEHOLDER');
+ top.append(glyph,status);
+ const title=document.createElement('h4');title.textContent=item.name;
+ const desc=document.createElement('p');desc.textContent=descriptions[item.id]||'A Pie OS cartridge experience.';
+ const foot=document.createElement('div');foot.className='tilefoot';
+ const cat=document.createElement('span');cat.className='category';cat.textContent=(item.category||'experience').replaceAll('-',' ');
+ const btn=document.createElement('button');btn.className='launch';btn.textContent=planned?'COMING SOON':'OPEN ↗';
+ const route=item.route;
+ btn.disabled=planned||!route;
+ btn.addEventListener('click',()=>{if(route)location.href=new URL(route,location.href).href});
+ foot.append(cat,btn);article.append(top,title,desc,foot);return article;
+}
+function render(){
+ const shown=entries.filter(x=>filter==='all'||categoryGroup(x.category)===filter);
+ $('available').replaceChildren(...(shown.length?shown.map(x=>tile(x)): [Object.assign(document.createElement('div'),{className:'empty',textContent:'No cartridges in this category yet.'})]));
+}
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render()}));
+fetch('./PIE_CARTRIDGE_REGISTRY.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Registry request failed: '+r.status);return r.json()}).then(reg=>{
+ entries=reg.available||[];$('availableCount').textContent=entries.length+' registered cartridges';
+ render();const planned=reg.planned||[];$('planned').replaceChildren(...planned.map(x=>tile(x,true)));
+}).catch(err=>{$('availableCount').textContent='Library could not load';$('available').innerHTML='<div class="empty error">Could not read the cartridge registry. Check that PIE_CARTRIDGE_REGISTRY.json is available beside this page.</div>';console.error(err)});
+})();
+</script>
+</body>
+</html>
