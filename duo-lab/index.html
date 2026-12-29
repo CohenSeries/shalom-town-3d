@@ -182,8 +182,8 @@ if(!registryResponse.ok)throw new Error('Pie Duo cartridge registry unavailable;
 const cartridgeRegistry=await registryResponse.json();
 if(cartridgeRegistry?.schemaVersion!==1||!Array.isArray(cartridgeRegistry.available))throw new Error('Pie Duo cartridge registry has an unsupported schema.');
 const registryEntries=cartridgeRegistry.available.filter(entry=>entry&&typeof entry.id==='string'&&/^[a-z0-9-]+$/.test(entry.id)&&typeof entry.name==='string'&&['integrated-route','shell-placeholder'].includes(entry.launchStatus)&&
- (entry.route===null||(typeof entry.route==='string'&&entry.route.startsWith('../')&&!entry.route.startsWith('//')&&!/^[a-z][a-z0-9+.-]*:/i.test(entry.route))));
-const cartridges=Object.fromEntries(registryEntries.map(entry=>[entry.id,{title:entry.name,desc:entry.category.replace(/-/g,' '),url:entry.route,launchStatus:entry.launchStatus,progressKey:entry.progressKey||null}]));
+ (entry.route===null||(typeof entry.route==='string'&&entry.route.startsWith('../')&&!entry.route.startsWith('../../')&&!entry.route.includes('\\')&&!/^[a-z][a-z0-9+.-]*:/i.test(entry.route))));
+const cartridges=Object.fromEntries(registryEntries.map(entry=>[entry.id,{title:entry.name,desc:(entry.description||entry.category.replace(/-/g,' ')),url:entry.route,launchStatus:entry.launchStatus,progressKey:entry.progressKey||null}]));
 const canvas=document.getElementById('device');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
