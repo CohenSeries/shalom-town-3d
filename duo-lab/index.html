@@ -181,6 +181,7 @@ input:focus-visible, select:focus-visible {
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+import {createSpatialCartridgeControls} from './spatial-cartridge-controls.js';
 const canvas=document.getElementById('device');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
@@ -204,7 +205,7 @@ const darkMat=new THREE.MeshPhysicalMaterial({color:0x101b22,metalness:.65,rough
 let shellMat=new THREE.MeshPhysicalMaterial({color:0xbde8e9,metalness:.12,roughness:.16,transmission:.72,thickness:.28,ior:1.48,transparent:true,opacity:.48,clearcoat:1,clearcoatRoughness:.08});
 const screenMats=[];
 const panels=[];
-const screenCanvases=[];const interactiveScreens=[];
+const screenCanvases=[];const interactiveScreens=[];const spatialControls=[];const spatialButtonMeshes=[];
 function makeScreenTexture(side){const c=document.createElement('canvas');c.width=900;c.height=600;const ctx=c.getContext('2d');screenCanvases.push({canvas:c,ctx,side});const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;screenMats.push(t);return new THREE.MeshBasicMaterial({map:t,roughness:.35});}
 function rounded(ctx,x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke();}}
 function paintRunningApp(ctx,side,active){const left=side==='left';ctx.fillStyle='#0b1c27';ctx.fillRect(0,0,900,600);ctx.fillStyle='#d4af62';ctx.font='600 22px system-ui';ctx.fillText('PIE OS  /  '+active.title.toUpperCase(),34,46);rounded(ctx,690,18,174,42,12,'#263b3e','#a98c3f');ctx.fillStyle='#f1dfaa';ctx.font='bold 15px system-ui';ctx.fillText('⌂ PIE OS HOME',710,45);ctx.fillStyle='#78949f';ctx.font='15px system-ui';ctx.fillText('CARTRIDGE WORKSPACE · '+(left?'NAVIGATION':'EXPERIENCE VIEW'),36,78);if(left){rounded(ctx,28,108,844,420,20,'#102a35','#36545f');ctx.fillStyle='#e7d48b';ctx.font='bold 29px system-ui';ctx.fillText('NOW RUNNING',58,160);ctx.fillStyle='#eaf2ef';ctx.font='bold 31px system-ui';ctx.fillText(active.title,58,218);ctx.fillStyle='#b8cbd0';ctx.font='20px system-ui';ctx.fillText(active.desc,58,260);rounded(ctx,58,316,360,150,16,'#1b3b46','#45616a');ctx.fillStyle='#f0d98f';ctx.font='bold 20px system-ui';ctx.fillText('APP CONTROLS',82,358);ctx.fillStyle='#c1d3d7';ctx.font='16px system-ui';ctx.fillText('Use the experience workspace',82,394);ctx.fillText('on the companion display.',82,422);rounded(ctx,444,316,390,150,16,'#172f39','#45616a');ctx.fillStyle='#e7d48b';ctx.font='bold 19px system-ui';ctx.fillText('DEVICE STATUS',468,358);ctx.fillStyle='#c1d3d7';ctx.font='16px system-ui';ctx.fillText('Two-panel mode · cartridge docked',468,394);ctx.fillText('Progress remains in its cartridge.',468,422);}else{rounded(ctx,28,108,844,420,20,'#102a35','#36545f');ctx.fillStyle='#e7d48b';ctx.font='bold 31px system-ui';ctx.fillText(active.title,58,164);ctx.fillStyle='#b8cbd0';ctx.font='19px system-ui';ctx.fillText(active.desc,58,202);rounded(ctx,58,238,784,250,18,'#153543','#45616a');ctx.fillStyle='#f0d98f';ctx.font='bold 22px system-ui';ctx.fillText('EXPERIENCE DISPLAY',88,286);ctx.fillStyle='#d7e5e8';ctx.font='20px system-ui';ctx.fillText('This cartridge is running inside Pie OS.',88,340);ctx.fillStyle='#9eb7bf';ctx.font='16px system-ui';ctx.fillText('The live application remains available in the Pie OS workspace.',88,380);ctx.fillText('This 3D screen is the device display preview.',88,412);}}
@@ -230,7 +231,8 @@ const inner=new THREE.Mesh(new THREE.BoxGeometry(3.72,2.34,.012),darkMat);inner.
 const visibleScreen=new THREE.Mesh(screenGeo,screenMat);visibleScreen.position.z=.19;g.add(visibleScreen);visibleScreen.userData.pieSide=side;interactiveScreens.push(visibleScreen);
 const button=new THREE.Mesh(new THREE.CapsuleGeometry(.055,.22,4,8),goldMat);button.rotation.z=Math.PI/2;button.position.set(side==='left'?-1.99:1.99,-.15,0);g.add(button);
 const cameraDot=new THREE.Mesh(new THREE.CircleGeometry(.035,20),new THREE.MeshBasicMaterial({color:0x10151a}));cameraDot.position.set(side==='left'?1.78:-1.78,1.08,.2);g.add(cameraDot);
-panels.push({side,group:g,screen,visibleScreen});return g;}
+const spatialUI=createSpatialCartridgeControls(THREE,g,side);spatialControls.push(spatialUI);spatialButtonMeshes.push(...spatialUI.buttons.map(item=>item.face));
+panels.push({side,group:g,screen,visibleScreen,spatialUI});return g;}
 makePanel(leftPivot,'left');makePanel(rightPivot,'right');
 const hinge=new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,2.48,32),goldMat);hinge.position.set(0,0,.02);device.add(hinge);
 for(let i=0;i<3;i++){const cap=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.055,24),darkMat);cap.position.set(0,-1.1+i*1.1,.02);device.add(cap);}
@@ -292,7 +294,7 @@ const cartridgeStorageKey='pie-duo-cartridge-state-v1';
 try{const saved=JSON.parse(localStorage.getItem(cartridgeStorageKey)||'null');if(saved&&Array.isArray(saved.loaded)){const valid=saved.loaded.filter(id=>Object.prototype.hasOwnProperty.call(cartridges,id));state.loaded=new Set(valid.slice(0,12));state.active=state.loaded.has(saved.active)?saved.active:([...state.loaded][0]||null);state.featured=state.loaded.has(saved.featured??saved.display)?(saved.featured??saved.display):([...state.loaded][0]||null);}}catch{}
 const finishes={clear:0xbde8e9,gold:0xe2c58b,earth:0x9b7355,stone:0xbac7ca,teal:0x70c8c2,blue:0x86b6ed,ember:0xd98a70,violet:0xb99ae0};
 function saveDeviceState(){try{localStorage.setItem(deviceStateKey,JSON.stringify({version:1,mode:state.mode,orientation:state.orientation,angle:state.angle,color:state.color}));}catch{}}
-function updateScreens(){if(state.mode==='unified'){paintUnified();screenCanvases.forEach(p=>{p.ctx.clearRect(0,0,900,600);p.ctx.drawImage(unifiedCanvas,p.side==='left'?0:900,0,900,600,0,0,900,600);});}else{screenCanvases.forEach(paintScreen);}screenMats.forEach(t=>t.needsUpdate=true);}
+function updateScreens(){if(state.mode==='unified'){paintUnified();screenCanvases.forEach(p=>{p.ctx.clearRect(0,0,900,600);p.ctx.drawImage(unifiedCanvas,p.side==='left'?0:900,0,900,600,0,0,900,600);});}else{screenCanvases.forEach(paintScreen);}screenMats.forEach(t=>t.needsUpdate=true);spatialControls.forEach(ui=>ui.setActive(state.active,[...state.loaded]));}
 function setAngle(a){const previousAngle=state.angle;state.angle=Math.max(0,Math.min(180,Number(a)));if(hingeSoundArmed&&previousAngle>12&&state.angle<=12)playHingeSound('close');else if(hingeSoundArmed&&previousAngle<=12&&state.angle>12)playHingeSound('open');document.getElementById('hinge').value=state.angle;document.getElementById('hingeValue').textContent=Math.round(state.angle)+'°';document.getElementById('angleLabel').textContent=(state.angle<8?'CLOSED':state.angle>172?'FLAT / OPEN':'OPEN')+' · '+Math.round(state.angle)+'°';leftPivot.rotation.y=(180-state.angle)*Math.PI/180;saveDeviceState();}
 function setMode(m){if(!['dual','unified','focus'].includes(m))return;state.mode=m;document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));updateScreens();saveDeviceState();}
 function setOrientation(o){if(!['landscape','portrait','tabletop'].includes(o))return;state.orientation=o;document.querySelectorAll('[data-orient]').forEach(b=>b.classList.toggle('active',b.dataset.orient===o));device.rotation.z=o==='portrait'?Math.PI/2:o==='tabletop'?0:0;device.rotation.x=o==='tabletop'?.18:0;device.rotation.y=o==='tabletop'?-.08:0;controls.target.set(0,0,0);updateScreens();saveDeviceState();}
@@ -312,8 +314,10 @@ function loadCart(id){if(!Object.prototype.hasOwnProperty.call(cartridges,id))re
    const rect=canvas.getBoundingClientRect();
    touchPointer.set(((clientX-rect.left)/rect.width)*2-1,-((clientY-rect.top)/rect.height)*2+1);
    touchRaycaster.setFromCamera(touchPointer,camera);
-   const hit=touchRaycaster.intersectObjects(interactiveScreens,false)[0];
-   if(!hit||!hit.uv)return null;
+   const hit=touchRaycaster.intersectObjects([...spatialButtonMeshes,...interactiveScreens],false)[0];
+   if(!hit)return null;
+   if(hit.object.userData.cartridgeId)return {cartridgeId:hit.object.userData.cartridgeId};
+   if(!hit.uv)return null;
    const side=hit.object.userData.pieSide;
    const x=hit.uv.x*900,y=(1-hit.uv.y)*600;
    return {side,x,y,unifiedX:side==='left'?x:900+x};
@@ -324,6 +328,7 @@ function loadCart(id){if(!Object.prototype.hasOwnProperty.call(cartridges,id))re
  }
  function activateScreenPoint(point){
    if(!point)return false;
+   if(point.cartridgeId){openCartridgeFromScreen(point.cartridgeId);return true;}
    const {side,x,y,unifiedX}=point;
    if(state.appOpen&&((state.mode==='unified'&&unifiedX>=1500&&y<85)||(state.mode!=='unified'&&x>=680&&y<85))){closeActiveApp();renderCartridgeState('Returned to Pie OS Home from the device display.');return true;}
    if(state.mode==='unified'){
