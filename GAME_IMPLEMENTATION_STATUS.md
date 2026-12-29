@@ -24,7 +24,7 @@ Do not conflate the 3D device viewer with a 3D game world.
 
 - `duo-lab/index.html` creates a Three.js renderer, camera, lights, model and interactive device controls. Its scene is the Pie Duo device model.
 - The current repository did not return the historical `src/game/rpg/state.ts`, `input.ts`, `camera.ts`, `world.ts`, or `hud.ts` paths when fetched on 2026-12-29. Code search did not locate an active third-person player runtime.
-- `gold-alone-campaign.html` creates a Three.js/WebGL third-person campaign prototype with three mission spaces, a player follow-camera, enemy pursuit, gadget abilities, objective progression, local unlock persistence, and a tactical map rendered on Pie Duo's second display. `gold-alone.html` remains a compatibility redirect to the campaign route.
+- `gold-alone-campaign.html` creates a Three.js/WebGL third-person campaign prototype with three mission spaces, a layered procedural adventurer character (hood, face, scarf, cloak, backpack, armor, gloves and boots), more detailed salvage scouts/foreman, architectural floor inlays, corner structures, beacon lighting, higher-resolution shadows, a player follow-camera, enemy pursuit, gadget abilities, objective progression, local unlock persistence, and a tactical map rendered on Pie Duo's second display. `gold-alone.html` remains a compatibility redirect to the campaign route. These procedural meshes are a visual-quality step, not imported Blender-grade production assets or final skeletal animation.
 - The third-person adventure target is therefore a future milestone, not a completed or verified feature.
 
 ## Canonical product boundaries
