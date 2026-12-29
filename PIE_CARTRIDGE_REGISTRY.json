@@ -26,7 +26,7 @@
     {
       "id": "universe",
       "name": "Cohen Laban Universe",
-      "category": "world",
+      "category": "universe",
       "launchStatus": "shell-placeholder",
       "route": null,
       "progressKey": null,
