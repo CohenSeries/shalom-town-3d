@@ -1,6 +1,6 @@
 # GOLD ALONE — Pie Duo Game Cartridge
 
-**Status:** Original concept + playable browser vertical slice (prototype 0.1).  
+**Status:** Original concept + playable browser 2D Canvas mechanics prototype (prototype 0.2).  
 **Not yet:** Unreal Engine production, final 3D assets, cinematic voice acting, console release, or production QA.
 
 ## High concept
@@ -21,13 +21,14 @@ The inspiration is the broad genre feeling of clever home-defense slapstick, war
 
 ## Playable vertical slice 0.1
 
-The current browser cartridge at `gold-alone.html` is a compact mechanics proof:
+The current browser cartridge at `gold-alone.html` is a top-down 2D Canvas mechanics proof, not a 3D game:
 - Start screen and mission briefing.
 - Keyboard and touch movement.
 - Three gadget stations: Foam Burst, Holo-Decoy, and Glitter Slide.
 - Two AI raiders with pursuit and vault-seeking behavior.
 - Core integrity, countdown, gadget count, style score, combo chain, pause, replay, and sound toggle.
 - Responsive layout for phone and desktop.
+- The current renderer is the browser 2D Canvas API. Third-person 3D environments, rigged characters, 3D collision, 3D camera, and cinematic 3D animation are future production work.
 - Local simulation only; no account, cloud save, multiplayer, or Unreal assets are claimed.
 
 ## Full game structure
