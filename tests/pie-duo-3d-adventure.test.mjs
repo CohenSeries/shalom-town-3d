@@ -46,3 +46,12 @@ test("The first slice labels its current geometric-avatar and production limitat
   assert.match(html, /physical-device testing remain/);
   assert.match(html, /PIE DUO CARTRIDGE/);
 });
+
+test("The mission is registered, loadable, and launchable as a Pie OS cartridge", async () => {
+  const deviceLab = await readFile(new URL("../duo-lab/index.html", import.meta.url), "utf8");
+  assert.match(deviceLab, /adventure:\{title:'Shalom Town 3D Adventure'/);
+  assert.match(deviceLab, /url:'\.\.\/adventure-lab\/'/);
+  assert.match(deviceLab, /data-cart="adventure"/);
+  assert.match(deviceLab, /adventure:'\.\.\/adventure-lab\/'/);
+  assert.match(deviceLab, /Shalom Town 3D Adventure/);
+});
