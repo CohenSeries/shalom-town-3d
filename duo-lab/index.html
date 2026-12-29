@@ -277,6 +277,11 @@ function loadCart(id){if(!Object.prototype.hasOwnProperty.call(cartridges,id))re
      }
      return false;
    }
+   // Focus mode renders a single large content surface on the right panel,
+   // not the dual-mode cartridge grid. Keep its hit target aligned to that UI.
+   if(state.mode==='focus'&&side==='right'&&x>=28&&x<=872&&y>=104&&y<=558){
+     openActiveApp();return true;
+   }
    if(side==='left'&&x>=28&&x<=428&&y>=286&&y<=538){openActiveApp();return true;}
    if(side==='right'&&x>=54&&x<=834&&y>=218&&y<=530){
      const col=Math.floor((x-54)/265),row=Math.floor((y-218)/112);
