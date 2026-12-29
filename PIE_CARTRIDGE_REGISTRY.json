@@ -98,10 +98,11 @@
     {
       "id": "gold-alone",
       "name": "Gold Alone",
-      "category": "cinematic-action-adventure",
+      "category": "2d-action-adventure-prototype",
       "launchStatus": "integrated-route",
       "route": "../gold-alone.html",
-      "progressKey": "gold-alone-local-progress-v1"
+      "progressKey": "gold-alone-local-progress-v1",
+      "implementationNotes": "Playable top-down 2D Canvas mechanics prototype; the planned third-person 3D adventure production is not implemented."
     },
     {
       "id": "office",

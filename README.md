@@ -26,7 +26,9 @@ Shalom Town is split into two independently playable learning cartridges, each w
 
 These are separate digital experiences/cartridges, not two chapters sharing one save. Each has a distinct progress key and reset control. These are playable learning prototypes; they are not yet the full 3D action-adventure production.
 
-## Existing experience
+## Adventure-game implementation status
+
+The Device Lab is a 3D interactive model of the Pie Duo device, not a 3D adventure game. Shalom Town: Alef–Bet Journey and Hebrew Grammar Journey are separate playable learning prototypes. Gold Alone is currently a top-down 2D Canvas mechanics prototype. The historical Scholar RPG design entry is not proof of a current third-person game implementation. A true 3D adventure runtime with a player character, animated rig, third-person camera, collision, interactions, mission logic, and persistent progress remains a development target. See [the implementation status and acceptance gates](GAME_IMPLEMENTATION_STATUS.md).
 
 [Open the existing Shalom Town 3D / Pie Duo application](https://cohenseries.github.io/shalom-town-3d/)
 
@@ -52,3 +54,5 @@ Cluster Dual is available as a Pie OS cartridge. Its in-experience **Eject cartr
 Bible Library now opens the existing reader inside Pie OS through the `#/pie/bible` route. This integrates the current reader; it does not complete the scroll-first visual redesign. The current facing-page presentation still needs to be replaced by the translucent, readable scroll experience, and Hebrew/Greek token alignment must not be described as fully verified until its coverage and alignment checks are complete.
 
 The twelve-slot capacity is a current software prototype limit, not a physical hardware specification. Touch, keyboard, gamepad, reduced-motion, and real-device behavior still require manual acceptance testing.
+
+The cartridge shelf's featured item is a shelf-highlight state, not a third display or a separate device screen. Pie Duo itself always has exactly two internal displays: Dual mode uses two independent workspaces; Unified mode uses one continuous workspace across both.

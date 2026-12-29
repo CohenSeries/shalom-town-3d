@@ -48,7 +48,14 @@ The present product is a digital/browser prototype and design concept. Do not de
 - The hinge's 0–180-degree motion envelope is a design target; do not call it mechanically verified until stops, bearings/gears, cable motion, collisions, closed-state offsets, and all poses are checked in the same assembly.
 - Transparent/translucent shell, sapphire tint, gold trim, holy-water visual motif, and removable cartridges are industrial-design concepts. Holy-water containment/material compatibility and any physical implementation require separate engineering validation.
 
-## 7. Claim language and release gates
+## 7. Adventure-game implementation status
+- The Device Lab's Three.js scene is a 3D visualization of the Pie Duo device and its two displays; it is not a third-person adventure game.
+- Shalom Town: Alef–Bet Journey and Shalom Town: Hebrew Grammar Journey are separate playable learning prototypes. Do not describe them as the completed 3D action-adventure.
+- Gold Alone is a playable top-down 2D Canvas mechanics prototype. Its 3D third-person production target is not implemented.
+- The historical v3.7 Scholar RPG entry describes a design target. The referenced `src/game/rpg/` files were not found on the 2026-12-29 default-branch audit; do not count that changelog as current implementation evidence.
+- The current game implementation status and next acceptance gate are recorded in `GAME_IMPLEMENTATION_STATUS.md`.
+
+## 8. Claim language and release gates
 Use these labels consistently:
 - **Implemented:** present in a named branch/build and supported by code inspection.
 - **Automated checks passed:** the named workflow/test passed on the stated commit.
@@ -58,7 +65,7 @@ Use these labels consistently:
 
 Never infer a passing build, merged PR, deployed site, complete content pack, physical hardware, or agent review from a plan, README claim, open pull request, test file, or workflow definition alone.
 
-## 8. Source-of-truth boundaries
+## 9. Source-of-truth boundaries
 - This repository, `CohenSeries/shalom-town-3d`, is the canonical source for the interactive 3D Device Lab, Pie Duo device behavior, its two-display architecture and modes, and its integrated cartridges.
 - `CohenSeries/pie-duo-office-media-space` is a supporting Office/Cinema workbench. Its local implementation limits do not redefine the canonical Device Lab or physical product specification.
 - Hardware CAD exports and engineering revisions are separate artifacts; record exact file names, revision identifiers, and validation evidence before treating them as authoritative.
