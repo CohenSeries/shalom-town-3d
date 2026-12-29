@@ -78,6 +78,18 @@ The production target is a third-person 3D game built with Unreal Engine 5-class
 - Automated checks compare cue start/end against animation and subtitle markers; manual review checks perceived sync on target devices.
 - Music and ambience duck under dialogue; accessibility includes subtitles, captioned sound cues, independent mix levels, and mute controls.
 
+## Browser prototype dialogue and audio foundation
+
+The current Gold Alone browser prototype now includes:
+- Event-triggered character/guide dialogue cues for mission starts, objective pickups, gadget use, and campaign completion.
+- Native browser speech synthesis when supported by the user's browser/device; no external voice service or downloaded voice asset is assumed.
+- Live, screen-reader-announced captions with independent caption visibility.
+- Independent voice and sound-effect toggles plus a shared master-volume control.
+- Dialogue cancellation on mission changes and pause/resume/visibility handling.
+- A managed Web Audio gain path for gameplay sound effects.
+
+This is a functional browser prototype foundation, not final recorded voice acting, a production spatial-audio mix, localized dialogue packs, lip-sync animation, or a cinematic master-timeline implementation. Browser speech synthesis quality and available voices vary by device. Those remain production gates.
+
 ## Technical performance and QA gates
 
 - Target 60 fps on agreed high-end target hardware, with scalable presets and stable frame pacing; define lower-tier targets separately before optimization.
