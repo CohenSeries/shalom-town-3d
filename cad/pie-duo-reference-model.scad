@@ -34,11 +34,11 @@ module pie_duo_open(){
   hinge();
 }
 module controller(){
-  color(dark) translate([0,-125,-3]) rounded_box(145,58,18,8);
-  color(gold) translate([0,-125,6.2]) rounded_box(138,51,1,7);
-  color([0.1,0.14,0.2]) translate([-47,-125,7]) cylinder(h=2,d=22,center=true);
-  color([0.1,0.14,0.2]) translate([47,-125,7]) cylinder(h=2,d=22,center=true);
-  color(gold) for(x=[-12,0,12]) translate([x,-125,7]) cylinder(h=2,d=5,center=true);
+  color(dark) translate([0,0,-3]) rounded_box(145,58,18,8);
+  color(gold) translate([0,0,6.2]) rounded_box(138,51,1,7);
+  color([0.1,0.14,0.2]) translate([-47,0,7]) cylinder(h=2,d=22,center=true);
+  color([0.1,0.14,0.2]) translate([47,0,7]) cylinder(h=2,d=22,center=true);
+  color(gold) for(x=[-12,0,12]) translate([x,0,7]) cylinder(h=2,d=5,center=true);
 }
 module cartridge(){
   color([0.12,0.72,0.78,0.48]) rounded_box(32,44,7,3);
