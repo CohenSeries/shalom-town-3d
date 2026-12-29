@@ -53,7 +53,7 @@ test("Finger-first touch interaction targets the two physical displays", () => {
 
 test("Running cartridges render on both device panels and unified mode", () => {
   assert.match(deviceLab, /function paintRunningApp\(ctx,side,active\)/);
-  assert.match(deviceLab, /if\(state\.appOpen\)\{paintRunningApp\(ctx,obj\.side,active\);return;\}/);
+  assert.match(deviceLab, /if\(state\.appOpen&&\(state\.mode!=='focus'\|\|!left\)\)\{paintRunningApp\(ctx,obj\.side,active\);return;\}/);
   assert.match(deviceLab, /if\(state\.appOpen\)\{const active=state\.active\?cartridges\[state\.active\]/);
   assert.match(deviceLab, /PIE OS HOME/);
   assert.match(deviceLab, /Returned to Pie OS Home from the device display/);
@@ -64,4 +64,11 @@ test("Display mode and physical orientation are separate controls", () => {
   assert.match(deviceLab, /function setOrientation\(o\)/);
   assert.match(deviceLab, /data-orient="landscape"/);
   assert.match(deviceLab, /data-orient="portrait"/);
+});
+
+
+test("Focus mode keeps the companion panel on Pie OS Home while the selected panel runs the app", () => {
+  assert.match(deviceLab, /Focus keeps the companion panel on Pie OS Home/);
+  assert.match(deviceLab, /state\.appOpen&&\(state\.mode!=='focus'\|\|!left\)/);
+  assert.match(deviceLab, /if\(state\.mode==='focus'&&!left\)/);
 });
