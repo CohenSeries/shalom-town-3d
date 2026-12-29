@@ -15,6 +15,8 @@ The Device Lab is a separate, safe-to-test interactive 3D prototype. It includes
 
 The embedded cartridge workspace and cartridge actions in the Device Lab are a local prototype only. They do not imply accounts, cloud sync, purchases, physical cartridges, or a finished production service.
 
+**Pie Office** is now a first-class Pie OS cartridge available from the Device Lab shelf. It provides a local-first document editor with autosave, separate quick notes, a task checklist, and plain-text document export. Its data stays in the current browser profile; cloud sync, shared editing, and account storage are not enabled.
+
 ## Two separate Shalom Town cartridges
 
 Shalom Town is split into two independently playable learning cartridges, each with its own local progress storage:
