@@ -13,7 +13,7 @@ The repository now contains a first playable browser-first Three.js 3D mission s
 - Pie Duo is the parent digital platform.
 - Pie OS is the operating environment inside Pie Duo.
 - Cohen Laban Universe and Cohen Series are experiences inside Pie OS.
-- Cohen Series contains 22 Hebrew letters, Alef Gate / C0, seven capsules C1–C7, and the separate Tav Final Gate.
+- Cohen Series contains 22 Hebrew letters, Alef Gate / C0, Seven capsules C1–C7, and the Separate Tav Final Gate.
 - Current motto: **Be a light. Be saved.**
 - Pie Duo has exactly two internal displays; the featured cartridge is not a third screen.
 
