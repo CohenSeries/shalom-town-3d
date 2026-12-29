@@ -25,7 +25,7 @@
 
 > **v3.7 On the Pie Duo Screens:** Cohen — graphics and everything playable on the Pie Duo. Every experience (Universe game included) plays inside the Pie Duo device frame: translucent shell, gold hinge, left screen plays, right screen Pie OS rail (places/clock/Fold on the device, no outside dock/menubar, no double click). Premium graphite-glass + champagne-gold, calmer filmic grade (less candy saturation). Crew audit: full homography/dual-pane split is next; v3.7 is the strangler stage. 74 QA suites.
 
-> **v3.7 Pie Duo Platform — Scholar RPG:** Cohen spec, clean modular architecture (`src/game/rpg/state.ts` stamina/trust/inventory/glyphs localStorage, `input.ts` WASD/sprint/jump/hoverboard boost/gamepad map, `camera.ts` ergonomic rate-limited no-spin third-person camera, `world.ts` glyph pickups + rival scholar + GLB swap slots, `hud.ts` radar/objective lines). Objective: Enter the Cohen Laban Universe — gather 3 of 8 Hebrew glyphs on the Waterfront Promenade, raced kindly by Rival Scholar Noam; radar minimap shows glyph + rival dots; stamina gates sprint/boost only, never movement; pause button/Esc + Resume; in-app Reduced Motion toggle saved on device. Portland-waterfront mood, original Shalom Town design (no copied sign/stag/place names). One-unity Pie Duo/Pie OS, premium shell, controller always visible, every save/Bible/card preserved. 74 QA suites.
+> **v3.7 Pie Duo Platform — Scholar RPG design target (historical, not a verified current implementation):** The intended experience was a third-person browser RPG with stamina, trust, inventory, glyph pickups, a rival scholar, local saves, HUD, reduced motion, and gamepad support. A repository audit on 2026-12-29 did not find the referenced `src/game/rpg/` source files on the current default branch. Treat the module list and gameplay description below as a historical design specification, not proof that these systems are currently implemented or playable. The current Device Lab's Three.js scene is a 3D device viewer; it is not the third-person game runtime.
 
 > **v3.4 Pie Duo Platform — Waterfront Promenade:** like Cohen's reference — reachable promenade deck along the north edge overlooking the river, two lit bridges, snow mountain and sunset, with gold rail, lamps, benches, planters and a parked glowing hoverboard; mission HUD (Pure Shekels counter in-game only, never dollars, no wanted stars; town clock; bottom mission strip naming the real next mission and place), circular minimap with river band, glowing wrist letter device on the avatar. Original design (no copied HUD art/sign/place names); scenery only, no colliders or blocked doors. One-unity Pie Duo/Pie OS, premium glass shell, game-inside-the-game, controller always visible, every save/Bible/card preserved. 72 QA suites.
 
@@ -237,34 +237,24 @@ save/Bible/card/setting, cross/logo only, honest labels.
 strip vs joystick/buttons at phone size, minimap readability,
 fps/heat. No screenshot proof on VM.
 
-## v3.7 Scholar RPG (2026-12-22)
+## v3.7 Scholar RPG (2026-12-22) — historical design specification
 
-Cohen spec: clean modular browser 3D third-person RPG, Shalom Town
-waterfront, ergonomic camera no spin, WASD sprint jump hoverboard
-boost gamepad, scholar rig bracer, stamina trust inventory objective
-Enter Cohen Laban Universe, NPC rival glyph pickups save localStorage,
-HUD radar objective pause Reduced Motion, architecture
-state/input/camera/world/HUD GLB swap.
+The third-person Shalom Town RPG was specified as a browser 3D adventure
+with a waterfront district, player movement, camera, glyph collection,
+a rival scholar, stamina, HUD, reduced motion, and gamepad support.
 
-- Modules `src/game/rpg/`: state (sanitized localStorage
-  `cohen-v35-rpg`, collect/trust/inventory, stamina step), input
-  (one contract table), camera (rate-limited drag, capped inertia,
-  clamped pitch — no spin), world (8 glyph pickups, rival step,
-  GLB_SLOTS swap registry wired into MODEL_SPECS), hud (lines/note).
-- Glyph race: glowing Hebrew rings on promenade + avenue; player
-  gather = trust +2 + glyph card; Rival Scholar Noam walks kindly
-  (3.1 m/s, slower than sprint) and may gather first; 3 glyphs =
-  Entered the Cohen Laban Universe. Radar dots for glyphs + rival.
-- Stamina drains sprint/boost, regens walk/rest, empty ends sprint
-  only. Pause chip/Esc + overlay Resume. Reduced Motion toggle
-  (saved `cohen-reduced-motion`) or OS preference: no glyph spin/bob,
-  existing reduced-motion paths honored.
-- Scholar rig + glowing bracer (v3.4), hoverboard boost, gamepad,
-  WASD/jump unchanged and covered by the input contract.
+**Current-repository verification (2026-12-29):** the previously named
+`src/game/rpg/state.ts`, `input.ts`, `camera.ts`, `world.ts`, and
+`hud.ts` paths are not present on the current default branch. The code
+search also did not locate an active third-person player runtime. The
+current `duo-lab/index.html` Three.js scene renders and manipulates the
+Pie Duo device model; it is not the Shalom Town adventure game.
 
-Preserved: one-unity, premium shell, controller always visible,
-every save/Bible/card, cross/logo only, honest labels, original
-design (no copied Portland sign/stag/place names).
-**Unverified:** Cohen phone look/feel — camera no-spin feel, stamina
-pace, rival race fairness, HUD pill width with stamina/trust,
-fps/heat.
+Accordingly, the module list and gameplay described in this historical
+entry are retained as design intent only. They must not be counted as
+implemented gameplay, completed QA, or a playable 3D adventure. The
+current 3D game status and next build gate are tracked in
+`GAME_IMPLEMENTATION_STATUS.md`.
+
+**Unverified:** phone feel, camera behavior, stamina pacing, rival
+fairness, animation, performance, and all real-device acceptance.
