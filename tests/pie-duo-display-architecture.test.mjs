@@ -82,3 +82,10 @@ test("Pie Duo device stage exposes keyboard-operable launch, navigation, and Hom
   assert.match(deviceLab, /event\.key==='Escape'\|\|event\.key==='Home'/);
   assert.match(deviceLab, /stepLoadedCartridge\(event\.key==='ArrowRight'\?1:-1\)/);
 });
+
+test("Cartridge showcase rails never become a third or bottom device display", () => {
+  assert.match(deviceLab, /<label for="showcasePosition"[^>]*>Showcase rail<\/label>/);
+  assert.match(deviceLab, /<select id="showcasePosition"[^>]*>[\s\S]*?<option value="side">Side rail<\/option>/);
+  assert.doesNotMatch(deviceLab, /(?:id|class)=["'][^"']*(?:screen-bottom|bottom-screen|third-screen)[^"']*["']/i);
+  assert.equal([...deviceLab.matchAll(/makePanel\((?:leftPivot,'left'|rightPivot,'right')\)/g)].length, 2);
+});
