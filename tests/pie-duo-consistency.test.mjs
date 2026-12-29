@@ -18,15 +18,15 @@ test("Gold Alone is labelled according to its actual Three.js/WebGL gameplay ren
   const game = await read("gold-alone.html");
   const design = await read("GOLD_ALONE_GAME_DESIGN.md");
   const registry = await read("PIE_CARTRIDGE_REGISTRY.json");
-  assert.match(game, /new THREE\\.WebGLRenderer/);
-  assert.match(game, /renderer\\.render\\(scene,camera\\)/);
-  assert.match(game, /tactical\\.getContext\\('2d'\\)/);
+  assert.match(game, /new THREE\.WebGLRenderer/);
+  assert.match(game, /renderer\.render\(scene,camera\)/);
+  assert.match(game, /tactical\.getContext\('2d'\)/);
   assert.match(game, /DUAL DISPLAY/);
   assert.match(game, /UNIFIED WIDE/);
-  assert.match(design, /top-down 3D Three\\.js\\/WebGL gameplay prototype/);
+  assert.match(design, /top-down 3D Three\.js\/WebGL gameplay prototype/);
   assert.match(design, /2D Canvas tactical map is an overlay/);
   assert.match(registry, /3d-top-down-action-defense-prototype/);
-  assert.match(registry, /Three\\.js\\/WebGL top-down 3D gameplay/);
+  assert.match(registry, /Three\.js\/WebGL top-down 3D gameplay/);
 });
 
 test("About page does not claim a complete verified interlinear Bible", async () => {
@@ -39,7 +39,7 @@ test("About page does not claim a complete verified interlinear Bible", async ()
 test("README distinguishes the 3D device viewer from the future 3D adventure", async () => {
   const readme = await read("README.md");
   assert.match(readme, /Device Lab is a 3D interactive model of the Pie Duo device, not a 3D adventure game/i);
-  assert.match(readme, /Gold Alone is currently a top-down 2D Canvas mechanics prototype/i);
+  assert.match(readme, /Gold Alone is currently a top-down 3D Three.js/WebGL gameplay prototype with a 2D Canvas tactical-map overlay/i);
   assert.match(readme, /exactly two internal displays/i);
 });
 
