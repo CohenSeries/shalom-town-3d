@@ -8,7 +8,7 @@ export function createPieDuoAudio({ getMasterTime = () => 0 } = {}) {
     volumes: { master: 0.82, music: 0.24, ambience: 0.20, sfx: 0.48, voice: 0.92 },
     context: null, buses: {}, active: false, paused: false,
     musicNodes: [], ambienceNodes: [], queue: [], spoken: new Set(),
-    currentVoice: null, currentPriority: -1, lastCueTime: -1,
+    currentVoice: null, currentPriority: -1, voiceDucking: false, lastCueTime: -1,
     captionTimer: 0, controls: null
   };
   const doc = document;
@@ -35,7 +35,7 @@ export function createPieDuoAudio({ getMasterTime = () => 0 } = {}) {
     if (!(name in state.volumes)) return;
     state.volumes[name] = Math.max(0, Math.min(1, Number(value)));
     if (name === 'master' && state.master) state.master.gain.setTargetAtTime(state.enabled ? state.volumes.master : 0, state.context.currentTime, .025);
-    else if (state.buses[name] && state.context) state.buses[name].gain.setTargetAtTime(state.volumes[name], state.context.currentTime, .025);
+    else if (state.buses[name] && state.context) state.buses[name].gain.setTargetAtTime(name === 'music' && state.voiceDucking ? state.volumes.music * .24 : state.volumes[name], state.context.currentTime, .025);
     const input = state.controls?.querySelector('[data-volume="'+name+'"]');
     if (input) input.value = String(state.volumes[name]);
   };
@@ -69,7 +69,7 @@ export function createPieDuoAudio({ getMasterTime = () => 0 } = {}) {
   const stopVoice = () => {
     if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch {} }
     state.currentVoice = null; state.currentPriority = -1;
-    if (state.buses.music && state.context) state.buses.music.gain.setTargetAtTime(state.volumes.music, state.context.currentTime, .18);
+    state.voiceDucking = false;\n    if (state.buses.music && state.context) state.buses.music.gain.setTargetAtTime(state.volumes.music, state.context.currentTime, .18);
   };
   const say = ({ id, character = 'NARRATOR', text = '', locale = 'en-US', priority = 1, duration = 4200 } = {}) => {
     if (!text) return;
@@ -85,7 +85,7 @@ export function createPieDuoAudio({ getMasterTime = () => 0 } = {}) {
     const voice = voices.find(v => v.lang.toLowerCase() === locale.toLowerCase()) || voices.find(v => v.lang.toLowerCase().startsWith(locale.slice(0,2).toLowerCase()));
     if (voice) utterance.voice = voice;
     state.currentVoice = utterance; state.currentPriority = priority;
-    if (state.buses.music && state.context) state.buses.music.gain.setTargetAtTime(state.volumes.music * .24, state.context.currentTime, .12);
+    state.voiceDucking = true;\n    if (state.buses.music && state.context) state.buses.music.gain.setTargetAtTime(state.volumes.music * .24, state.context.currentTime, .12);
     utterance.onend = utterance.onerror = () => {
       if (state.currentVoice === utterance) {
         state.currentVoice = null; state.currentPriority = -1;
