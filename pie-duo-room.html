@@ -32,7 +32,7 @@ button:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
 .intro h1{font-size:clamp(42px,9vw,78px);line-height:.95;margin:14px 0;color:#fff;text-shadow:0 0 35px #e7b94c66}.intro h1 em{font-style:normal;color:#f0c96b}
 #touch{position:fixed;z-index:4;right:20px;bottom:115px;display:none;gap:6px;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,42px)}
 #touch button{padding:0;background:#14233bc9}
-#touch .up{grid-column:2}#touch .left{grid-column:1;grid-row:2}#touch .down{grid-column:2;grid-row:2}#touch .right{grid-column:3;grid-row:2}
+#touch .up{grid-column:2}#touch .left{grid-column:1;grid-row:2}#touch .down{grid-column:2;grid-row:2}#touch .right{grid-column:3;grid-row:2}#touch .jump{grid-column:3;grid-row:1;background:linear-gradient(135deg,#e4c66d,#a57b2d);color:#14110a;font-weight:800}
 .hidden{display:none!important}
 @media(max-width:700px){header{left:12px;right:12px;top:10px}.brand strong{font-size:15px}.pill{font-size:8px;padding:7px 9px}#mission{left:10px;bottom:10px;width:calc(100vw - 20px);padding:12px}#stats{right:10px;bottom:auto;top:58px;padding:5px}.stat{min-width:50px}.stat b{font-size:14px}#help{display:none}#touch{display:grid;right:14px;bottom:155px}}
 </style>
@@ -44,7 +44,7 @@ button:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
 <section id="mission" class="panel"><div class="eyebrow" id="eyebrow">Your private gaming suite</div><h1 id="missionTitle">THE PIE DUO ROOM</h1><p id="missionText">A complete 3D room surrounds the two-screen Pie Duo: a real desk setup, a sculpted controller, a collectible cartridge wall and a gold-lit adventure waiting to launch.</p><div class="actions"><button class="primary" id="launch">INSERT GOLD ALONE · PLAY</button><button id="roomBtn">EXPLORE ROOM</button></div></section>
 <div id="stats" class="panel hidden"><div class="stat"><b id="shards">0 / 5</b><span>SHARDS</span></div><div class="stat"><b id="health">3</b><span>ENERGY</span></div><div class="stat"><b id="timer">00:00</b><span>TIME</span></div></div>
 <div id="toast"></div>
-<div id="touch"><button class="up" data-key="ArrowUp">▲</button><button class="left" data-key="ArrowLeft">◀</button><button class="down" data-key="ArrowDown">▼</button><button class="right" data-key="ArrowRight">▶</button></div>
+<div id="touch"><button class="up" data-key="ArrowUp">▲</button><button class="left" data-key="ArrowLeft">◀</button><button class="down" data-key="ArrowDown">▼</button><button class="right" data-key="ArrowRight">▶</button><button class="jump" data-key=" ">JUMP</button></div>
 <div id="startscreen"><div class="intro"><div class="eyebrow">A Pie Duo Original · Meridian City</div><h1>GOLD <em>ALONE</em></h1><p>One last light is keeping Meridian City alive. Explore a cinematic golden world, recover the Winterlight shards, outsmart the sentinels and unlock the gate.</p><p><b>First, step into the room. Your cartridge is waiting.</b></p><button class="primary" id="enter">ENTER THE GAME ROOM</button></div></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js';
