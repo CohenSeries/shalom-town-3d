@@ -7,7 +7,7 @@ const game = await readFile(new URL("../adventure-lab/game.js", import.meta.url)
 
 test("Shalom Town mission is a real Three.js 3D runtime embedded as a Pie Duo experience", () => {
   assert.match(html, /id="world"/);
-  assert.match(html, /type="importmap"/);
+  assert.match(game, /three@0\\.160\\.0/);
   assert.match(html, /three@0\.160\.0/);
   assert.match(html, /\.\/game\.js/);
   assert.match(game, /new THREE\.WebGLRenderer/);
