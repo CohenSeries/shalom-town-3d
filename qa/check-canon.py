@@ -5,12 +5,16 @@ import sys
 checks = {
     "duo-lab/index.html": [
         "url:'../#/pie/bible'",
+        "featured:'universe'",
+        "Featured: ",
     ],
     "about.html": [
         "the 22 Hebrew letters",
         "Alef Gate C0",
         "seven capsules C1–C7",
         "Tav Final Gate",
+        "66-book catalogue",
+        "Complete verified verse coverage and word-level Hebrew/Greek interlinear alignment remain subject to source and scholarly validation",
     ],
     "index.html": [
         "up to 12 simultaneously docked digital cartridges",
@@ -25,6 +29,10 @@ checks = {
         "pie-duo-cartridge-state-v1",
         "cohen-cluster-dual-save-v2",
     ],
+    "gold-alone.html": [
+        "2D TOP-DOWN ACTION-ADVENTURE",
+        "canvas.getContext('2d')",
+    ],
     "play.html": [
         "const facets=['Glyph','Meaning','Pictograph','Number'];",
         "const deck=L.flatMap",
@@ -36,7 +44,9 @@ checks = {
     ],
 }
 forbidden = {
-    "about.html": ["23 letter levels", "23 letters"],
+    "about.html": ["23 letter levels", "23 letters", "complete translucent KJV interlinear Bible"],
+    "duo-lab/index.html": ["showcasePosition", "displayPosition", "value=\"bottom\">Bottom rail"],
+    "gold-alone.html": ["CINEMATIC COMEDY ADVENTURE · PROTOTYPE 0.2"],
     "index.html": ["one Pie Duo cartridge slot", "23 levels Alef to Tav", "four simultaneous digital cartridges"],
     "privacy.html": ["one Pie Duo slot", "one cartridge slot"],
     "play.html": ["Number value decides ordinary rounds.", "Number value decides the round."],
