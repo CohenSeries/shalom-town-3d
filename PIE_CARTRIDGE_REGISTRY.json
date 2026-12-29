@@ -98,11 +98,11 @@
     {
       "id": "gold-alone",
       "name": "Gold Alone",
-      "category": "2d-action-adventure-prototype",
+      "category": "3d-top-down-action-defense-prototype",
       "launchStatus": "integrated-route",
       "route": "../gold-alone.html",
       "progressKey": "gold-alone-local-progress-v1",
-      "implementationNotes": "Playable top-down 2D Canvas mechanics prototype; the planned third-person 3D adventure production is not implemented."
+      "implementationNotes": "Playable Three.js/WebGL top-down 3D gameplay with a 2D Canvas tactical map, dual-display and unified-wide modes; the planned third-person adventure production is not implemented."
     },
     {
       "id": "office",
