@@ -28,6 +28,8 @@ jobs:
         run: python3 qa/audit-bible-volumes.py
       - name: Syntax-check Pie Duo audio and dialogue module
         run: node --input-type=module --check < pie-duo-audio-dialogue.js
+      - name: Syntax-check spatial Pie OS controls module
+        run: node --input-type=module --check < duo-lab/spatial-cartridge-controls.js
       - name: Syntax-check every inline script
         shell: bash
         run: |
