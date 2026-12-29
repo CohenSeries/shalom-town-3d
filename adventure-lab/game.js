@@ -1,4 +1,4 @@
-import * as THREE from "three";
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
 
 const SAVE_KEY = "shalom-town-3d-mission-v1";
 const SAVE_VERSION = 1;
