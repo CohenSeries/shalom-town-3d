@@ -7,7 +7,7 @@ export function createPieDuoAudio({ getMasterTime = () => 0 } = {}) {
     enabled: true, subtitles: true, voice: true,
     volumes: { master: 0.82, music: 0.24, ambience: 0.20, sfx: 0.48, voice: 0.92 },
     context: null, buses: {}, active: false, paused: false,
-    musicNodes: [], ambienceNodes: [], queue: [], spoken: new Set(),
+    musicNodes: [], ambienceNodes: [], sfxTimers: [], queue: [], spoken: new Set(),
     currentVoice: null, currentPriority: -1, voiceDucking: false, lastCueTime: -1,
     captionTimer: 0, captionElement: null, controls: null
   };
@@ -93,7 +93,7 @@ export function createPieDuoAudio({ getMasterTime = () => 0 } = {}) {
     }
   };
   const say = ({ id, character = 'NARRATOR', text = '', locale = 'en-US', priority = 1, duration = 4200 } = {}) => {
-    if (!text) return;
+    if (!text || state.paused) return;
     const cueId = id || character + ':' + text;
     caption(text, character, duration);
     if (state.spoken.has(cueId) || !state.enabled || !state.voice || !('speechSynthesis' in window)) return;
@@ -141,7 +141,7 @@ export function createPieDuoAudio({ getMasterTime = () => 0 } = {}) {
   const playSfx = name => {
     if (!state.enabled || state.paused) return;
     const seq = patterns[name] || patterns.click;
-    seq.forEach(([f,d],i)=>setTimeout(()=>playTone(f,d),i*95));
+    seq.forEach(([f,d],i)=>{ const timer=setTimeout(()=>{state.sfxTimers=state.sfxTimers.filter(item=>item!==timer);playTone(f,d);},i*95);state.sfxTimers.push(timer); });
     const captions = {collect:'Sound cue: bright crystal chime',relay:'Sound cue: relay activation',gadget:'Sound cue: gadget deployment',warning:'Sound cue: pursuit warning',complete:'Sound cue: mission complete'};
     if (captions[name]) caption(captions[name],'SOUND DESCRIPTION',1500);
   };
@@ -165,12 +165,12 @@ export function createPieDuoAudio({ getMasterTime = () => 0 } = {}) {
     if (state.paused || !Number.isFinite(masterTime)) return;
     while (state.queue.length && state.queue[0].start <= masterTime) {
       const cue = state.queue.shift();
-      if (cue.end && masterTime > cue.end) continue;
+      if (Number.isFinite(cue.end) && masterTime > cue.end) continue;
       say(cue);
     }
     state.lastCueTime = masterTime;
   };
-  const pause = () => { state.paused=true; stopVoice(); if(state.context?.state==='running')state.context.suspend().catch(()=>{}); };
+  const pause = () => { state.paused=true; for(const timer of state.sfxTimers)clearTimeout(timer); state.sfxTimers=[]; stopVoice(); if(state.context?.state==='running')state.context.suspend().catch(()=>{}); };
   const resume = async () => { state.paused=false; await unlock(); };
   const updateControlLabels = () => {
     if (!state.controls) return;
