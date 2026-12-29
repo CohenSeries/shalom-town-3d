@@ -128,6 +128,7 @@ input:focus-visible, select:focus-visible {
   .cart { min-height: 58px; }
   .inserted-tab { min-width: 118px; }
 }
+.settings-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.sidecard select{max-width:100%;white-space:normal;text-align:left}.sidecard input[type=checkbox]{width:19px;height:19px;accent-color:var(--gold)}#systemSoundVolume{margin-top:0}.sidecard .orientation .btn{min-height:38px}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     scroll-behavior: auto !important;
@@ -153,6 +154,14 @@ input:focus-visible, select:focus-visible {
 </section>
 <aside class="side">
 <section class="sidecard"><h2>Display configuration</h2><div class="modes" id="modes"><button class="modebtn active" data-mode="dual"><b>Dual</b><span>Two workspaces</span></button><button class="modebtn" data-mode="unified"><b>Unified</b><span>One wide screen</span></button><button class="modebtn" data-mode="focus"><b>Focus</b><span>One active pane</span></button></div><div class="rangehead"><label for="hinge">Hinge position</label><strong id="hingeValue">165°</strong></div><input id="hinge" type="range" min="0" max="180" value="165"><div class="rangehead"><span>Closed</span><span>Flat / fully open</span></div><div class="orientation" style="margin-top:12px"><button class="btn active" data-orient="landscape">Landscape</button><button class="btn" data-orient="portrait">Portrait</button><button class="btn" data-orient="tabletop">Tabletop</button></div><p class="footnote">The display mode changes what Pie OS renders across the two physical panels. The hinge remains a separate mechanical control.</p></section>
+
+<section class="sidecard" id="pieOsSettings"><h2>Pie OS Settings</h2><p>System behavior and the Pie Duo's signature hinge sound. Preferences are saved on this browser.</p>
+<div class="rangehead"><label for="systemSoundsEnabled">System sounds</label><input id="systemSoundsEnabled" type="checkbox" checked aria-label="Enable Pie OS system sounds"></div>
+<div class="rangehead"><label for="hingeSoundProfile">Hinge sound profile</label><select id="hingeSoundProfile" class="btn" aria-label="Hinge sound profile"><option value="signature">Signature glass & precision latch</option><option value="quiet">Quiet · softened</option><option value="silent">Silent</option></select></div>
+<div class="rangehead"><label for="systemSoundVolume">System sound level</label><strong id="systemSoundVolumeValue">62%</strong></div><input id="systemSoundVolume" type="range" min="0" max="100" value="62">
+<div class="orientation" style="margin-top:12px"><button class="btn" id="previewOpenSound" type="button">Preview open</button><button class="btn" id="previewCloseSound" type="button">Preview close</button></div>
+<p class="footnote" id="soundStatus" role="status" aria-live="polite">Original Pie Duo signature sound · no copied phone audio.</p>
+</section>
 <section class="sidecard"><h2>Exterior finish</h2><p>Translucent, color-coded shell with visible inner structure and champagne-gold trim.</p><div class="swatches" id="swatches"><button class="swatch active" data-color="clear" aria-label="Crystal clear"></button><button class="swatch" data-color="gold" aria-label="Dawn desert gold"></button><button class="swatch" data-color="earth" aria-label="Earth brown"></button><button class="swatch" data-color="stone" aria-label="Stone gray"></button><button class="swatch" data-color="teal" aria-label="River teal"></button><button class="swatch" data-color="blue" aria-label="Sky blue"></button><button class="swatch" data-color="ember" aria-label="Ember red"></button><button class="swatch" data-color="violet" aria-label="Crown amethyst violet"></button></div></section>
 <section class="sidecard"><h2>Pie cartridges</h2><p>Load an experience into Pie OS. Loading adds it to the app drawer; ejecting never deletes its progress.</p><div class="carts" id="carts">
 <button class="cart loaded" data-cart="universe"><span class="glyph">✧</span><span><b>Cohen Laban Universe</b><small>Immersive experience</small></span></button>
@@ -228,6 +237,39 @@ for(let i=0;i<3;i++){const cap=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13
 const seam=new THREE.Mesh(new THREE.BoxGeometry(.08,2.44,.09),goldMat);seam.position.set(0,0,.12);device.add(seam);
 const shadow=new THREE.Mesh(new THREE.CircleGeometry(4.8,64),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.35}));shadow.rotation.x=-Math.PI/2;shadow.position.y=-.96;device.add(shadow);
 const state={mode:'dual',orientation:'landscape',angle:165,color:'clear',active:'universe',featured:'universe',loaded:new Set(['universe']),spin:false,ejectReady:null,appOpen:false};
+const soundPrefsKey='pie-duo-os-sound-settings-v1';
+const soundPrefs={enabled:true,profile:'signature',volume:.62};
+let hingeAudioContext=null,hingeSoundArmed=false;
+try{const savedSound=JSON.parse(localStorage.getItem(soundPrefsKey)||'null');if(savedSound&&typeof savedSound==='object'){if(typeof savedSound.enabled==='boolean')soundPrefs.enabled=savedSound.enabled;if(['signature','quiet','silent'].includes(savedSound.profile))soundPrefs.profile=savedSound.profile;if(Number.isFinite(savedSound.volume))soundPrefs.volume=Math.max(0,Math.min(1,savedSound.volume));}}catch{}
+function saveSoundPrefs(){try{localStorage.setItem(soundPrefsKey,JSON.stringify({version:1,...soundPrefs}));}catch{}}
+function syncSoundSettings(){const enabled=document.getElementById('systemSoundsEnabled'),profile=document.getElementById('hingeSoundProfile'),volume=document.getElementById('systemSoundVolume'),value=document.getElementById('systemSoundVolumeValue');if(enabled)enabled.checked=soundPrefs.enabled;if(profile)profile.value=soundPrefs.profile;if(volume)volume.value=Math.round(soundPrefs.volume*100);if(value)value.textContent=Math.round(soundPrefs.volume*100)+'%';}
+function playHingeSound(direction){
+ if(!soundPrefs.enabled||soundPrefs.profile==='silent'||soundPrefs.volume<=0)return;
+ const AudioContextClass=window.AudioContext||window.webkitAudioContext;if(!AudioContextClass)return;
+ try{
+  hingeAudioContext??=new AudioContextClass();
+  if(hingeAudioContext.state==='suspended')hingeAudioContext.resume().catch(()=>{});
+  const ctx=hingeAudioContext,now=ctx.currentTime,quiet=soundPrefs.profile==='quiet',master=soundPrefs.volume*(quiet?.42:.78);
+  const notes=direction==='open'?[{f:392,t:0,d:.22,g:.12},{f:587.33,t:.085,d:.28,g:.10},{f:783.99,t:.17,d:.38,g:.065},{f:1174.66,t:.24,d:.32,g:.025}]:[{f:659.25,t:0,d:.18,g:.09},{f:440,t:.09,d:.22,g:.085},{f:293.66,t:.18,d:.3,g:.06},{f:146.83,t:.12,d:.19,g:.035}];
+  for(const n of notes){
+   const osc=ctx.createOscillator(),gain=ctx.createGain(),filter=ctx.createBiquadFilter();
+   osc.type='sine';osc.frequency.setValueAtTime(n.f,now+n.t);osc.frequency.exponentialRampToValueAtTime(n.f*(direction==='open'?1.012:.988),now+n.t+n.d);
+   filter.type='lowpass';filter.frequency.value=quiet?1800:3200;filter.Q.value=.55;
+   gain.gain.setValueAtTime(.0001,now+n.t);gain.gain.exponentialRampToValueAtTime(Math.max(.0002,n.g*master),now+n.t+.018);gain.gain.exponentialRampToValueAtTime(.0001,now+n.t+n.d);
+   osc.connect(filter);filter.connect(gain);gain.connect(ctx.destination);osc.start(now+n.t);osc.stop(now+n.t+n.d+.025);
+  }
+  if(!quiet){
+   const length=Math.floor(ctx.sampleRate*.32),buffer=ctx.createBuffer(1,length,ctx.sampleRate),data=buffer.getChannelData(0);
+   for(let i=0;i<length;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/length,2);
+   const source=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
+   source.buffer=buffer;filter.type='bandpass';filter.frequency.value=direction==='open'?1150:720;filter.Q.value=.7;
+   gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.018*master,now+.035);gain.gain.exponentialRampToValueAtTime(.0001,now+.29);
+   source.connect(filter);filter.connect(gain);gain.connect(ctx.destination);source.start(now);source.stop(now+.31);
+  }
+  const status=document.getElementById('soundStatus');if(status)status.textContent=direction==='open'?'Previewing / playing the Pie Duo opening signature.':'Previewing / playing the Pie Duo closing signature.';
+ }catch(error){const status=document.getElementById('soundStatus');if(status)status.textContent='Audio is unavailable in this browser session. Try the control again.';}
+}
+
 const deviceStateKey='pie-duo-device-state-v1';
 const validModes=['dual','unified','focus'],validOrientations=['landscape','portrait','tabletop'],validFinishes=['clear','gold','earth','stone','teal','blue','ember','violet'];
 try{const saved=JSON.parse(localStorage.getItem(deviceStateKey)||'null');if(saved&&typeof saved==='object'){if(validModes.includes(saved.mode))state.mode=saved.mode;if(validOrientations.includes(saved.orientation))state.orientation=saved.orientation;if(Number.isFinite(saved.angle))state.angle=Math.max(0,Math.min(180,saved.angle));if(validFinishes.includes(saved.color))state.color=saved.color;}}catch{}
@@ -251,7 +293,7 @@ try{const saved=JSON.parse(localStorage.getItem(cartridgeStorageKey)||'null');if
 const finishes={clear:0xbde8e9,gold:0xe2c58b,earth:0x9b7355,stone:0xbac7ca,teal:0x70c8c2,blue:0x86b6ed,ember:0xd98a70,violet:0xb99ae0};
 function saveDeviceState(){try{localStorage.setItem(deviceStateKey,JSON.stringify({version:1,mode:state.mode,orientation:state.orientation,angle:state.angle,color:state.color}));}catch{}}
 function updateScreens(){if(state.mode==='unified'){paintUnified();screenCanvases.forEach(p=>{p.ctx.clearRect(0,0,900,600);p.ctx.drawImage(unifiedCanvas,p.side==='left'?0:900,0,900,600,0,0,900,600);});}else{screenCanvases.forEach(paintScreen);}screenMats.forEach(t=>t.needsUpdate=true);}
-function setAngle(a){state.angle=Math.max(0,Math.min(180,Number(a)));document.getElementById('hinge').value=state.angle;document.getElementById('hingeValue').textContent=Math.round(state.angle)+'°';document.getElementById('angleLabel').textContent=(state.angle<8?'CLOSED':state.angle>172?'FLAT / OPEN':'OPEN')+' · '+Math.round(state.angle)+'°';leftPivot.rotation.y=(180-state.angle)*Math.PI/180;saveDeviceState();}
+function setAngle(a){const previousAngle=state.angle;state.angle=Math.max(0,Math.min(180,Number(a)));if(hingeSoundArmed&&previousAngle>12&&state.angle<=12)playHingeSound('close');else if(hingeSoundArmed&&previousAngle<=12&&state.angle>12)playHingeSound('open');document.getElementById('hinge').value=state.angle;document.getElementById('hingeValue').textContent=Math.round(state.angle)+'°';document.getElementById('angleLabel').textContent=(state.angle<8?'CLOSED':state.angle>172?'FLAT / OPEN':'OPEN')+' · '+Math.round(state.angle)+'°';leftPivot.rotation.y=(180-state.angle)*Math.PI/180;saveDeviceState();}
 function setMode(m){if(!['dual','unified','focus'].includes(m))return;state.mode=m;document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));updateScreens();saveDeviceState();}
 function setOrientation(o){if(!['landscape','portrait','tabletop'].includes(o))return;state.orientation=o;document.querySelectorAll('[data-orient]').forEach(b=>b.classList.toggle('active',b.dataset.orient===o));device.rotation.z=o==='portrait'?Math.PI/2:o==='tabletop'?0:0;device.rotation.x=o==='tabletop'?.18:0;device.rotation.y=o==='tabletop'?-.08:0;controls.target.set(0,0,0);updateScreens();saveDeviceState();}
 function setFinish(c){if(!Object.prototype.hasOwnProperty.call(finishes,c))return;state.color=c;shellMat.color.setHex(finishes[c]);document.querySelectorAll('.swatch').forEach(b=>b.classList.toggle('active',b.dataset.color===c));saveDeviceState();}
@@ -352,7 +394,15 @@ canvas.addEventListener('keydown',event=>{
   }
 });
 
-document.getElementById('hinge').addEventListener('input',e=>setAngle(e.target.value));
+
+document.getElementById('hinge').addEventListener('input',e=>{hingeSoundArmed=true;setAngle(e.target.value);});
+document.getElementById('systemSoundsEnabled').addEventListener('change',e=>{soundPrefs.enabled=e.target.checked;saveSoundPrefs();document.getElementById('soundStatus').textContent=soundPrefs.enabled?'Pie OS system sounds are enabled.':'Pie OS system sounds are muted.';});
+document.getElementById('hingeSoundProfile').addEventListener('change',e=>{soundPrefs.profile=e.target.value;saveSoundPrefs();document.getElementById('soundStatus').textContent='Hinge profile set to '+e.target.selectedOptions[0].text+'.';});
+document.getElementById('systemSoundVolume').addEventListener('input',e=>{soundPrefs.volume=Number(e.target.value)/100;document.getElementById('systemSoundVolumeValue').textContent=e.target.value+'%';saveSoundPrefs();});
+document.getElementById('previewOpenSound').addEventListener('click',()=>playHingeSound('open'));
+document.getElementById('previewCloseSound').addEventListener('click',()=>playHingeSound('close'));
+syncSoundSettings();
+
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
 document.querySelectorAll('[data-orient]').forEach(b=>b.addEventListener('click',()=>setOrientation(b.dataset.orient)));
 document.querySelectorAll('.swatch').forEach(b=>b.addEventListener('click',()=>setFinish(b.dataset.color)));
