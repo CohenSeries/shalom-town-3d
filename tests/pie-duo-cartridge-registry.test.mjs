@@ -48,3 +48,14 @@ test("progress preservation and state separation are explicit", () => {
   assert.ok(registry.invariants.some((line) => /never deletes.*saved progress/i.test(line)));
   assert.ok(registry.invariants.some((line) => /active experience/i.test(line) && /showcase/i.test(line)));
 });
+
+test("Cohen Series never launches the separate Alef-Bet cartridge by alias", () => {
+  const routesMatch = deviceLab.match(/const routes=\{([^}]+)\};/);
+  assert.ok(routesMatch, "Pie OS launch route table must exist");
+  assert.doesNotMatch(routesMatch[1], /series:/, "Cohen Series is not the Alef-Bet Journey");
+  const series = registry.available.find((item) => item.id === "series");
+  assert.equal(series?.launchStatus, "shell-placeholder");
+  assert.equal(series?.route ?? null, null);
+  assert.match(deviceLab, /series:\{title:'Cohen Series'/);
+  assert.match(deviceLab, /alefbet:\{title:'Shalom Town: Alef–Bet Journey'/);
+});
