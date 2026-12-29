@@ -28,7 +28,7 @@ These are separate digital experiences/cartridges, not two chapters sharing one 
 
 ## Adventure-game implementation status
 
-The Device Lab is a 3D interactive model of the Pie Duo device, not a 3D adventure game. Shalom Town: Alef–Bet Journey and Hebrew Grammar Journey are separate playable learning prototypes. Gold Alone now has a playable third-person 3D Three.js/WebGL campaign prototype with three authored missions and a second-display tactical map. The older Scholar RPG design entry remains historical reference only. Production character rigging, robust collision/navigation, authored cinematics, and real-device performance validation remain development targets. See [the implementation status and acceptance gates](GAME_IMPLEMENTATION_STATUS.md).
+The Device Lab is a 3D interactive model of the Pie Duo device, not a 3D adventure game. Shalom Town: Alef–Bet Journey and Hebrew Grammar Journey are separate playable learning prototypes. Gold Alone now has a playable third-person 3D Three.js/WebGL campaign prototype with three authored missions, an optional hoverboard ride mode, a separate Winterlight District free-roam slice with two named neighborhood NPCs and proximity dialogue, and a second-display tactical map. The older Scholar RPG design entry remains historical reference only. Production character rigging, robust collision/navigation, authored cinematics, and real-device performance validation remain development targets. See [the implementation status and acceptance gates](GAME_IMPLEMENTATION_STATUS.md).
 
 [Open the existing Shalom Town 3D / Pie Duo application](https://cohenseries.github.io/shalom-town-3d/)
 
