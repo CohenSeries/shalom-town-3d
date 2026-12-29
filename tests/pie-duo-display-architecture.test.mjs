@@ -76,6 +76,8 @@ test("Focus mode keeps the companion panel on Pie OS Home while the selected pan
 
 test("Cartridge applications render as live CSS3D surfaces on the two physical displays", () => {
   assert.match(deviceLab, /CSS3DObject,CSS3DRenderer/);
+  assert.match(deviceLab, /type="importmap"/);
+  assert.match(deviceLab, /"three":"https:\/\/cdn\.jsdelivr\.net\/npm\/three@0\.160\.0\/build\/three\.module\.js"/);
   assert.match(deviceLab, /const cssRenderer=new CSS3DRenderer\(\)/);
   assert.match(deviceLab, /const liveScreens=\{\}/);
   assert.match(deviceLab, /const live=makeLiveSurface\(side\)/);
