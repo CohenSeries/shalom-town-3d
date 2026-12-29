@@ -34,7 +34,9 @@ test("Bible Library opens the existing reader inside Pie OS", () => {
   const bible = registry.available.find((item) => item.id === "bible");
   assert.equal(bible?.launchStatus, "integrated-route");
   assert.equal(bible?.route, "../#/pie/bible");
-  assert.match(deviceLab, /bible:\{title:\x27Bible Library\x27,desc:\x27Read · Study · Compare\x27,url:\x27\.\.\/#\/pie\/bible\x27\}/);
+  assert.equal(bible?.name, 'Bible Library / Bible Scrolls');
+  assert.equal(bible?.description, 'Read · Study · Compare');
+  assert.ok(deviceLab.includes("const route=app.launchStatus==='integrated-route'?app.url:null"));
 });
 
 test("only experiences with declared routes claim integrated launch", () => {
