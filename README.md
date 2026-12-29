@@ -12,6 +12,7 @@ The Device Lab is a separate, safe-to-test interactive 3D prototype. It includes
 - Unified display mode (one continuous workspace spanning both panels).
 - Focus mode, hinge-angle control, orbit/zoom, and landscape/portrait/tabletop presentation.
 - Local cartridge loading for Cohen Laban Universe, Cohen Series, Cluster Dual, Bible Library, Ren Hebrew Academy, Theater, Storehouse, Alef–Bet, and Hebrew Grammar.
+- Cohen Series now opens its own interactive 22-letter learning deck, organized as Alef Gate, seven canon capsules, and Tav Final Gate, with modern and Paleo-Hebrew forms and browser-local learning progress.
 
 The embedded cartridge workspace and cartridge actions in the Device Lab are a local prototype only. They do not imply accounts, cloud sync, purchases, physical cartridges, or a finished production service.
 
