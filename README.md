@@ -56,3 +56,9 @@ Bible Library now opens the existing reader inside Pie OS through the `#/pie/bib
 The twelve-slot capacity is a current software prototype limit, not a physical hardware specification. Touch, keyboard, gamepad, reduced-motion, and real-device behavior still require manual acceptance testing.
 
 The cartridge shelf's featured item is a shelf-highlight state, not a third display or a separate device screen. Pie Duo itself always has exactly two internal displays: Dual mode uses two independent workspaces; Unified mode uses one continuous workspace across both.
+
+## Pie Duo dialogue and audio engine
+
+Gold Alone now imports the shared `pie-duo-audio-dialogue.js` engine. It provides a single master mix graph with independent master, music, ambience, sound-effects and voice buses; master-time dialogue cue scheduling; subtitle-first captions with screen-reader announcements; browser speech synthesis as an explicitly device-generated voice fallback; voice-priority interruption; music ducking under speech; pause/resume and tab-visibility handling; and independent bus-volume controls. Original procedural tone cues and a restrained synthesized ambient pad are used instead of copied music or unlicensed recordings.
+
+The campaign starts audio only after a user gesture, exposes master sound and subtitle controls, and adds independent mix sliders. Browser speech voices and audio-device behavior vary by platform. This is an integrated browser audio implementation, not studio-recorded character performances, a localized dialogue library, or a production cinematic sound mix. Recorded voice acting, authored Foley/music stems, lip-sync assets, and target-device listening tests remain production gates.
