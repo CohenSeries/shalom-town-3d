@@ -15,3 +15,8 @@ test("Pie Duo uses two gameplay displays and supports dual and unified modes", a
  const game = await read("gold-alone-campaign.html");
  assert.match(game, /id="world"/); assert.match(game, /id="map"/); assert.match(game, /DUAL DISPLAY/); assert.match(game, /UNIFIED WIDE/); assert.doesNotMatch(game, /third screen|bottom display/i);
 });
+
+test("Gold Alone includes upgraded authored 3D art and lighting", async () => {
+ const game = await read("gold-alone-campaign.html");
+ for (const phrase of ["new THREE.CapsuleGeometry", "function buildPlayer()", "function buildEnemy(", "const beacon=new THREE.PointLight", "mapSize.set(2048,2048)", "player.userData.cape.rotation.z"]) assert.ok(game.includes(phrase), "missing visual upgrade: " + phrase);
+});
