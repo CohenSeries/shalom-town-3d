@@ -82,6 +82,7 @@ test("Cartridge applications render as live CSS3D surfaces on the two physical d
   assert.match(deviceLab, /const liveScreens=\{\}/);
   assert.match(deviceLab, /const live=makeLiveSurface\(side\)/);
   assert.match(deviceLab, /new CSS3DObject\(live\.root\)/);
+  assert.equal([...deviceLab.matchAll(/new CSS3DObject\(live\.root\)/g)].length, 2, "only the two physical display panels get independent live surfaces");
   assert.match(deviceLab, /const unifiedLive=makeLiveSurface\('unified',1867\)/);
   assert.match(deviceLab, /function syncLiveDisplayMode\(\)/);
   assert.match(deviceLab, /cssRenderer\.render\(scene,camera\)/);
