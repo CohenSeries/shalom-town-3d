@@ -12,7 +12,7 @@ test('audio engine owns distinct master, music, ambience, SFX and voice buses', 
 
 test('dialogue supports master-clock cues, priority and subtitle announcements', () => {
   assert.match(audio, /queueCue/);
-  assert.match(audio, /sync\(masterTime\)/);
+  assert.match(audio, /const sync = masterTime/);
   assert.match(audio, /currentPriority/);
   assert.match(audio, /aria-live/);
   assert.match(audio, /voiceDucking/);
