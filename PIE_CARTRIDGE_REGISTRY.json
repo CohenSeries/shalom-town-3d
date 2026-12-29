@@ -98,11 +98,11 @@
     {
       "id": "gold-alone",
       "name": "Gold Alone",
-      "category": "3d-top-down-action-defense-prototype",
+      "category": "3d-third-person-adventure-campaign",
       "launchStatus": "integrated-route",
-      "route": "../gold-alone.html",
-      "progressKey": "gold-alone-local-progress-v1",
-      "implementationNotes": "Playable Three.js/WebGL top-down 3D gameplay with a 2D Canvas tactical map, dual-display and unified-wide modes; the planned third-person adventure production is not implemented."
+      "route": "../gold-alone-campaign.html",
+      "progressKey": "gold-alone-campaign-v1",
+      "implementationNotes": "Playable browser-based third-person Three.js/WebGL campaign prototype with three authored missions (penthouse, skybridge, Core chamber), player locomotion and follow camera, objective progression, enemy pursuit, gadget abilities, local campaign unlocks, and Pie Duo dual-display tactical map / unified-wide mode. Procedural character and environment assets; production rigging, authored collision/navmesh, cinematic audio, real-device performance and external playtesting remain open."
     },
     {
       "id": "office",
