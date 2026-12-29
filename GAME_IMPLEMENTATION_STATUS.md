@@ -2,7 +2,7 @@
 
 Updated: 2026-12-29  
 Repository: `CohenSeries/shalom-town-3d`  
-Consistency branch: `fix/pie-duo-consistency-audit`
+Cohesion branch: `fix/pie-duo-cohesive-cartridge-system`
 
 ## Executive status
 
