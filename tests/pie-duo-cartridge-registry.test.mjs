@@ -49,15 +49,19 @@ test("progress preservation and state separation are explicit", () => {
   assert.ok(registry.invariants.some((line) => /active experience/i.test(line) && /showcase/i.test(line)));
 });
 
-test("Cohen Series never launches the separate Alef-Bet cartridge by alias", () => {
+test("Cohen Series launches its own app and never aliases the Alef-Bet cartridge", async () => {
   const routesMatch = deviceLab.match(/const routes=\{([^}]+)\};/);
   assert.ok(routesMatch, "Pie OS launch route table must exist");
-  assert.doesNotMatch(routesMatch[1], /series:/, "Cohen Series is not the Alef-Bet Journey");
+  assert.doesNotMatch(routesMatch[1], /series:/, "Cohen Series must use its own registered route");
   const series = registry.available.find((item) => item.id === "series");
-  assert.equal(series?.launchStatus, "shell-placeholder");
-  assert.equal(series?.route ?? null, null);
-  assert.match(deviceLab, /series:\{title:'Cohen Series'/);
+  assert.equal(series?.launchStatus, "integrated-route");
+  assert.equal(series?.route, "../cohen-series.html");
+  assert.equal(series?.progressKey, "cohen-series-letter-progress-v1");
+  assert.match(deviceLab, /series:\{title:'Cohen Series'.*url:'\.\.\/cohen-series\.html'/);
   assert.match(deviceLab, /alefbet:\{title:'Shalom Town: Alef–Bet Journey'/);
+  const app = await readFile(new URL("../cohen-series.html", import.meta.url), "utf8");
+  assert.match(app, /Alef Gate · Seven capsules · Tav Final Gate/);
+  assert.match(app, /const letters=\[/);
 });
 
 test("Cohen Series opens its own canonical 22-letter learning cartridge", () => {
