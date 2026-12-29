@@ -109,10 +109,10 @@ test("Live display Home control closes the running app without ejecting its cart
 
 
 test("The cartridge registry is the single source of truth for launch identity and routes", () => {
-  assert.match(deviceLab, /fetch\\(new URL\\('\.\.\\/PIE_CARTRIDGE_REGISTRY\\.json',document\\.baseURI\\)/);
-  assert.match(deviceLab, /const cartridges=Object\\.fromEntries\\(registryEntries\\.map/);
-  assert.match(deviceLab, /const route=app\\.launchStatus==='integrated-route'\\?app\\.url:null/);
-  assert.doesNotMatch(deviceLab, /const routes=\\{/);
+  assert.ok(deviceLab.includes("fetch(new URL('../PIE_CARTRIDGE_REGISTRY.json',document.baseURI)"));
+  assert.ok(deviceLab.includes("const cartridges=Object.fromEntries(registryEntries.map"));
+  assert.ok(deviceLab.includes("const route=app.launchStatus==='integrated-route'?app.url:null"));
+  assert.ok(!deviceLab.includes("const routes={"));
   assert.ok(cartridgeRegistry.available.length >= 10);
   assert.ok(cartridgeRegistry.available.every(entry => typeof entry.id === "string" && typeof entry.name === "string"));
 });
