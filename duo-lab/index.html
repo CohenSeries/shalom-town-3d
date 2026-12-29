@@ -267,7 +267,7 @@ function loadCart(id){if(!Object.prototype.hasOwnProperty.call(cartridges,id))re
  function activateScreenPoint(point){
    if(!point)return false;
    const {side,x,y,unifiedX}=point;
-   if(state.appOpen&&((state.mode==='unified'&&unifiedX<190&&y<92)||(state.mode!=='unified'&&x<190&&y<92))){closeActiveApp();renderCartridgeState('Returned to Pie OS Home from the device display.');return true;}
+   if(state.appOpen&&((state.mode==='unified'&&unifiedX>=1500&&y<85)||(state.mode!=='unified'&&x>=680&&y<85))){closeActiveApp();renderCartridgeState('Returned to Pie OS Home from the device display.');return true;}
    if(state.mode==='unified'){
      if(unifiedX<850&&y>=310&&y<=490){openActiveApp();return true;}
      if(unifiedX>=990&&y>=200&&y<=500){
