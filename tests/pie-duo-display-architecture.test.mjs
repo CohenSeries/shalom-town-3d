@@ -51,6 +51,14 @@ test("Finger-first touch interaction targets the two physical displays", () => {
   assert.match(deviceLab, /Math\.abs\(dx\)>55/);
 });
 
+test("Running cartridges render on both device panels and unified mode", () => {
+  assert.match(deviceLab, /function paintRunningApp\(ctx,side,active\)/);
+  assert.match(deviceLab, /if\(state\.appOpen\)\{paintRunningApp\(ctx,obj\.side,active\);return;\}/);
+  assert.match(deviceLab, /if\(state\.appOpen\)\{const active=state\.active\?cartridges\[state\.active\]/);
+  assert.match(deviceLab, /PIE OS HOME/);
+  assert.match(deviceLab, /Returned to Pie OS Home from the device display/);
+});
+
 test("Display mode and physical orientation are separate controls", () => {
   assert.match(deviceLab, /function setMode\(m\)/);
   assert.match(deviceLab, /function setOrientation\(o\)/);
