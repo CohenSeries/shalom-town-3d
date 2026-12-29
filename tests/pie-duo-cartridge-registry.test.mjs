@@ -53,7 +53,11 @@ test("only experiences with declared routes claim integrated launch", () => {
   }
 });
 
-test("progress preservation and state separation are explicit", () => {
+test("Ejecting a cartridge preserves its app data and separates dock state from progress", () => {
   assert.ok(registry.invariants.some((line) => /never deletes.*saved progress/i.test(line)));
   assert.ok(registry.invariants.some((line) => /active experience/i.test(line) && /showcase/i.test(line)));
+  const eject = deviceLab.slice(deviceLab.indexOf("function ejectCart"), deviceLab.indexOf("function loadCart"));
+  assert.match(eject, /state\.loaded\.delete\(id\)/);
+  assert.match(eject, /saveCartridgeState\(\)/);
+  assert.doesNotMatch(eject, /localStorage\.removeItem/);
 });
