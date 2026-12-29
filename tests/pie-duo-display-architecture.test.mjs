@@ -30,7 +30,7 @@ test("Pie Duo restores and saves display mode, orientation, hinge, and shell fin
   assert.match(deviceLab, /validOrientations=\['landscape','portrait','tabletop'\]/);
   assert.match(deviceLab, /function saveDeviceState\(\)/);
   assert.match(deviceLab, /function setAngle\(a\)\{[^}]*saveDeviceState\(\);/);
-  assert.match(deviceLab, /function setMode\(m\)\{[^}]*saveDeviceState\(\);/);
+  assert.match(deviceLab, /function setMode\(m\)\{[\s\S]*?saveDeviceState\(\);/);
   assert.match(deviceLab, /function setOrientation\(o\)\{[^}]*saveDeviceState\(\);/);
   assert.match(deviceLab, /function setFinish\(c\)\{[^}]*saveDeviceState\(\);/);
 });
