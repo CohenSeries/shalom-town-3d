@@ -24,6 +24,17 @@ test("Unified mode paints one continuous workspace across both panels", () => {
   assert.match(deviceLab, /One wide screen/);
 });
 
+test("Pie Duo restores and saves display mode, orientation, hinge, and shell finish", () => {
+  assert.match(deviceLab, /const deviceStateKey='pie-duo-device-state-v1'/);
+  assert.match(deviceLab, /validModes=\['dual','unified','focus'\]/);
+  assert.match(deviceLab, /validOrientations=\['landscape','portrait','tabletop'\]/);
+  assert.match(deviceLab, /function saveDeviceState\(\)/);
+  assert.match(deviceLab, /function setAngle\(a\)\{[^}]*saveDeviceState\(\);/);
+  assert.match(deviceLab, /function setMode\(m\)\{[^}]*saveDeviceState\(\);/);
+  assert.match(deviceLab, /function setOrientation\(o\)\{[^}]*saveDeviceState\(\);/);
+  assert.match(deviceLab, /function setFinish\(c\)\{[^}]*saveDeviceState\(\);/);
+});
+
 test("Display mode and physical orientation are separate controls", () => {
   assert.match(deviceLab, /function setMode\(m\)/);
   assert.match(deviceLab, /function setOrientation\(o\)/);
