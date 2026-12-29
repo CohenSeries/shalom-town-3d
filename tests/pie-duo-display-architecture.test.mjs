@@ -80,9 +80,10 @@ test("Cartridge applications render as live CSS3D surfaces on the two physical d
   assert.match(deviceLab, /"three":"https:\/\/cdn\.jsdelivr\.net\/npm\/three@0\.160\.0\/build\/three\.module\.js"/);
   assert.match(deviceLab, /const cssRenderer=new CSS3DRenderer\(\)/);
   assert.match(deviceLab, /const liveScreens=\{\}/);
-  assert.match(deviceLab, /const live=makeLiveSurface\(side\)/);
-  assert.match(deviceLab, /new CSS3DObject\(live\.root\)/);
-  assert.equal([...deviceLab.matchAll(/new CSS3DObject\(live\.root\)/g)].length, 2, "only the two physical display panels get independent live surfaces");
+  assert.match(deviceLab, /const live=makeLiveSurface\(side\);const liveObject=new CSS3DObject\(live\.root\)/);
+  assert.match(deviceLab, /makePanel\(leftPivot,'left'\);makePanel\(rightPivot,'right'\)/);
+  assert.match(deviceLab, /liveScreens\[side\]=\{\.\.\.live,object:liveObject\}/);
+  assert.match(deviceLab, /const unifiedLive=makeLiveSurface\('unified',1867\);const unifiedObject=new CSS3DObject\(unifiedLive\.root\)/);
   assert.match(deviceLab, /const unifiedLive=makeLiveSurface\('unified',1867\)/);
   assert.match(deviceLab, /function syncLiveDisplayMode\(\)/);
   assert.match(deviceLab, /cssRenderer\.render\(scene,camera\)/);
