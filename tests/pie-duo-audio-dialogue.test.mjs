@@ -15,6 +15,8 @@ test('dialogue supports master-clock cues, priority and subtitle announcements',
   assert.match(audio, /sync\(masterTime\)/);
   assert.match(audio, /currentPriority/);
   assert.match(audio, /aria-live/);
+  assert.match(audio, /voiceDucking/);
+  assert.match(audio, /volumes\.music \* \.24/);
   assert.match(audio, /SpeechSynthesisUtterance/);
 });
 
