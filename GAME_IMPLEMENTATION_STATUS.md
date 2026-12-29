@@ -1,79 +1,69 @@
 # Pie Duo / Shalom Town — Game Implementation Status
 
 Updated: 2026-12-29  
-Repository: `CohenSeries/shalom-town-3d`  
-Consistency branch: `fix/pie-duo-consistency-audit`
+Branch: `feat/shalom-town-3d-vertical-slice`  
+Base: `efc0f2852c25d1eba7f0ad563f2a9b66e024b389`
 
 ## Executive status
 
-The repository contains a working 3D visualization of the Pie Duo device and several interactive browser experiences. It does **not** currently provide verified evidence of a complete third-person 3D adventure game.
+The repository now contains a first playable browser-first Three.js 3D mission slice at `adventure-lab/`, registered as a Pie OS cartridge in the Device Lab. This is an early gameplay proof, not a complete third-person adventure production.
 
-Do not conflate the 3D device viewer with a 3D game world.
+## Verified implementation in this branch
 
-## Verified distinctions
-
-| Project component | Current implementation | Not yet established |
+| Component | Current implementation | Remaining work |
 |---|---|---|
-| Pie Duo Device Lab | Three.js/WebGL interactive foldable-device visualization with exactly two display panels | Physical device, manufactured hardware, game engine |
-| Shalom Town: Alef–Bet Journey | Separate playable browser learning experience | Full third-person 3D adventure |
-| Shalom Town: Hebrew Grammar Journey | Separate six-mission browser learning experience | Full third-person 3D adventure |
-| Gold Alone | Top-down 2D Canvas mechanics prototype with touch/keyboard controls, gadgets, raider AI and local best score | 3D world, rigged characters, third-person camera, 3D collision, cinematic animation, console production |
-| Scholar RPG | Historical design specification in the architecture changelog | Current source implementation of the referenced RPG modules |
+| Pie Duo Device Lab | Three.js foldable device viewer with exactly two display panels, Dual/Unified/Focus modes, orientations, cartridge shelf | Real-phone interaction/performance acceptance |
+| Shalom Town 3D Adventure | Real-time Three.js scene, third-person follow camera, geometric player avatar, keyboard/touch/gamepad input, companion follow behavior, three Hebrew-letter collectibles, Crown Gate mission objective, versioned local save | Rigged/animated production character, robust collision/navigation, authored assets/audio, richer NPC behavior, browser/device QA |
+| Alef–Bet Journey | Separate playable browser learning cartridge | Broader content and accessibility review |
+| Hebrew Grammar Journey | Separate six-mission learning cartridge | Broader content and accessibility review |
+| Gold Alone | Top-down 2D Canvas mechanics prototype | Separate 3D production target |
 
-## Repository audit findings
+## Mission 01 — The Three Letters
 
-- `duo-lab/index.html` creates a Three.js renderer, camera, lights, model and interactive device controls. Its scene is the Pie Duo device model.
-- The current repository did not return the historical `src/game/rpg/state.ts`, `input.ts`, `camera.ts`, `world.ts`, or `hud.ts` paths when fetched on 2026-12-29. Code search did not locate an active third-person player runtime.
-- `gold-alone.html` explicitly obtains a 2D context with `canvas.getContext('2d')`. Its current mechanics are 2D even though the design document describes a future high-fidelity 3D production target.
-- The 3D game target is therefore a future milestone, not a completed or verified feature.
+The first mission loop is:
+1. Explore the plaza and surrounding town buildings.
+2. Move with WASD/arrow keys, touchscreen joystick, or gamepad left stick.
+3. Approach and collect Alef (א), Bet (ב), and Gimel (ג).
+4. Unlock the Crown Gate after all three letters are collected.
+5. Reach and interact with the gate to complete the mission.
+6. Preserve mission progress in versioned browser-local storage.
 
-## Canonical product boundaries
+The player and companion currently use geometric placeholder meshes. The camera follows the player with smoothing. Movement is bounded to the prototype play area; this is not yet a production collision/navigation system.
 
-1. Pie Duo is the parent digital platform.
-2. Pie OS is the operating environment shown on Pie Duo.
-3. Cohen Laban Universe and Cohen Series are experiences inside Pie OS.
-4. Shalom Town is an experience/cartridge within that ecosystem.
-5. Digital cartridges are software experience containers, not a physical hardware specification.
-6. Pie Duo has exactly two internal displays. Dual mode uses two independent workspaces; Unified mode spans both panels as one continuous workspace; Focus emphasizes one of the same two panels.
-7. The Device Lab's 12-slot dock limit is a local browser-prototype limit only.
-8. A featured cartridge is a shelf selection, not a third display or a separate screen.
+## Pie Duo integration
 
-## Cohen Series canon
+- The mission is registered as the `adventure` cartridge.
+- It can be loaded from the Device Lab cartridge shelf and launched in the Pie OS application iframe.
+- The game page is responsive and scales to the iframe viewport, so it can be presented within either Pie Duo dual-display or unified workspace mode.
+- The cartridge is software; this does not imply manufactured hardware or physical cartridge compatibility.
+- Pie Duo retains exactly two internal displays. The featured cartridge and game workspace are not additional screens.
 
-- 22 Hebrew letters.
-- Alef Gate / C0.
-- Seven capsules C1–C7.
-- Separate Tav Final Gate.
-- Obsolete eight-capsule drafts are not current canon.
-- Current motto: **Be a light. Be saved.**
-- The holy-water visual motif supersedes the former sand concept. Any physical containment/material implementation remains unvalidated.
+## Known limitations and acceptance gates
 
-## Bible content claims
+- No skeletal character rig or validated locomotion animation clips yet.
+- No full collision mesh, navmesh, or authored environmental puzzle yet.
+- Companion currently follows the player; it does not yet have a full autonomous companion behavior tree.
+- Gamepad input is basic and needs controller/browser testing.
+- Save data is local to the browser profile; no account or cloud synchronization is claimed.
+- External Three.js module loading requires an internet connection.
+- Touch behavior, orientation changes, performance, accessibility, and real-phone thermal behavior remain unverified.
+- The mission has automated source-contract tests; it still requires browser runtime smoke testing and visual review.
 
-A 66-book catalogue is not proof of a complete, source-verified verse corpus or word-for-word Hebrew/Greek interlinear alignment. Report English, Hebrew, Greek, morphology, Strong's, and alignment coverage independently. The reader's content and textual integrity remain subject to source coverage and scholarly review.
+## Next build gate
 
-## Next 3D adventure acceptance gate
+1. Add robust collision and a proper interaction system.
+2. Replace the geometric avatar with a rigged, animated character.
+3. Add a real environmental puzzle and companion dialogue/state behavior.
+4. Add mission checkpoints and save migration tests.
+5. Run browser automation and test the actual published build on phones/tablets.
+6. Review the 3D experience independently before describing it as production-ready.
 
-Build one compact third-person 3D mission before expanding the world:
+## Claim language
 
-1. A real Three.js scene with terrain/architecture, camera and collision geometry.
-2. One controllable player character with a validated rig and locomotion clips.
-3. A third-person camera that remains stable through movement, turns and viewport changes.
-4. Touch, keyboard and gamepad inputs mapped to the same actions.
-5. One NPC/companion with a small, explicit behavior state machine.
-6. One interaction, one environmental puzzle, one collectible and one mission-completion state.
-7. Versioned local save/load that survives refresh, orientation changes and cartridge ejection.
-8. Automated tests for movement/state logic and browser smoke tests.
-9. Real-phone performance, touch and accessibility acceptance before any device-performance claims.
+- **Implemented:** present in source on a named branch.
+- **Automated checks passed:** the exact CI run and test list succeeded.
+- **Manual verification pending:** real browser, phone, controller, performance, and accessibility checks remain.
+- **Concept / target:** intended but not yet present in code.
+- **Production-ready:** reserved for a release candidate that passes the documented acceptance gates.
 
-Use the existing browser-first Three.js direction for the near-term Pie Duo cartridge. Evaluate Unreal Engine as a separate production option only after comparing deployment, asset pipeline, team capacity, build size and target-device performance.
-
-## Validation language
-
-- **Implemented:** present in code on a named branch/commit.
-- **Automated checks passed:** test command and commit are recorded.
-- **Manual verification pending:** phone, touch, controller, performance and accessibility checks remain.
-- **Concept / target:** design intent only.
-- **Manufacturing validated:** reserved for independently inspected physical test evidence.
-
-This status document records a repository inspection. It is not a claim that the next 3D adventure milestone has been built.
+This status is intentionally conservative: a playable vertical slice is progress, but it is not the finished game.
