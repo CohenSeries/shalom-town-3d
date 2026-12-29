@@ -110,6 +110,8 @@ test("Live display Home control closes the running app without ejecting its cart
 
 test("The cartridge registry is the single source of truth for launch identity and routes", () => {
   assert.ok(deviceLab.includes("fetch(new URL('../PIE_CARTRIDGE_REGISTRY.json',document.baseURI)"));
+  assert.ok(deviceLab.includes("const registryEntries=cartridgeRegistry.available"));
+  assert.ok(deviceLab.includes("const registryIds=new Set()"));
   assert.ok(deviceLab.includes("const cartridges=Object.fromEntries(registryEntries.map"));
   assert.ok(deviceLab.includes("const route=app.launchStatus==='integrated-route'?app.url:null"));
   assert.ok(!deviceLab.includes("const routes={"));
@@ -117,6 +119,25 @@ test("The cartridge registry is the single source of truth for launch identity a
   assert.ok(cartridgeRegistry.available.every(entry => typeof entry.id === "string" && typeof entry.name === "string"));
 });
 
+test("Registry routes stay on the Pie Duo origin and placeholders remain route-free", () => {
+  const base = new URL("https://example.test/duo-lab/index.html");
+  const root = new URL("../", base);
+  const ids = new Set();
+  for (const entry of cartridgeRegistry.available) {
+    assert.ok(!ids.has(entry.id), "duplicate cartridge ID: " + entry.id);
+    ids.add(entry.id);
+    if (entry.launchStatus === "shell-placeholder") assert.equal(entry.route, null);
+    if (entry.launchStatus === "integrated-route") {
+      assert.equal(typeof entry.route, "string");
+      assert.ok(entry.route.startsWith("../"));
+      assert.ok(!entry.route.startsWith("../../"));
+      assert.ok(!entry.route.includes(String.fromCharCode(92)));
+      const target = new URL(entry.route, base);
+      assert.equal(target.origin, base.origin);
+      assert.ok(target.pathname.startsWith(root.pathname));
+    }
+  }
+});
 test("Cohen Series remains a placeholder and never aliases the Alef-Bet Journey", () => {
   const series = cartridgeRegistry.available.find(entry => entry.id === "series");
   const alefbet = cartridgeRegistry.available.find(entry => entry.id === "alefbet");
@@ -130,6 +151,7 @@ test("Cohen Series remains a placeholder and never aliases the Alef-Bet Journey"
 test("Unknown cartridge identifiers and unsupported registry routes fail closed", () => {
   assert.match(deviceLab, /if\(!Object\.prototype\.hasOwnProperty\.call\(cartridges,id\)\)/);
   assert.match(deviceLab, /Launch blocked: this cartridge is not registered in Pie OS/);
-  assert.match(deviceLab, /entry\.route===null\|\|\(typeof entry\.route==='string'&&entry\.route\.startsWith\('\.\.\/'\)/);
+  assert.match(deviceLab, /target\.origin!==location\.origin/);
+  assert.match(deviceLab, /entry\.route\.startsWith\('\.\.\/'\)/);
   assert.match(deviceLab, /if\(!registryResponse\.ok\)throw new Error/);
 });
