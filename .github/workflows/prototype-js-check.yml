@@ -39,7 +39,7 @@ jobs:
           files = sorted(Path(".").rglob("*.html"))
           checked = 0
           failed = False
-          pattern = re.compile(r"<script\\b(?![^>]*\\bsrc=)[^>]*>(.*?)</script\\s*>", re.I | re.S)
+          pattern = re.compile(r"<script\b(?![^>]*\bsrc=)[^>]*>(.*?)</script\s*>", re.I | re.S)
           with tempfile.TemporaryDirectory() as tmp:
               for html_path in files:
                   source = html_path.read_text(encoding="utf-8")
