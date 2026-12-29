@@ -25,3 +25,9 @@ test("Gold Alone includes an optional 3D hoverboard ride mode", async () => {
  const game = await read("gold-alone-campaign.html");
  for (const phrase of ["id=\"hoverboard\"", "new THREE.BoxGeometry(.72,.12,1.18)", "function toggleHoverboard()", "keys.has('Shift')?11.2:8.2", "if(k==='h')toggleHoverboard()"]) assert.ok(game.includes(phrase), "missing hoverboard feature: " + phrase);
 });
+
+test("Gold Alone exposes a separate Winterlight District free-roam slice", async () => {
+ const game = await read("gold-alone-campaign.html");
+ for (const phrase of ["WINTERLIGHT AFTER HOURS", "WINTERLIGHT DISTRICT", "id=\"exploreDistrict\"", "function drawMap()", "theme==='district'", "switches:[[-8,0,0],[8,0,0],[0,0,-12]]", "loadLevel(3)"]) assert.ok(game.includes(phrase), "missing district feature: " + phrase);
+ assert.match(game, /if\(L\.exit\)addExitGate/);
+});
