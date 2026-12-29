@@ -12,7 +12,7 @@ The Pie Duo device, Pie OS, and every cartridge experience must be native parts 
 
 ### First spatial Pie OS control slice — committed
 
-The Device Lab now imports `duo-lab/spatial-cartridge-controls.js` and attaches four native Three.js cartridge-control meshes to each of the two existing panel groups. The controls use translucent physical materials, raised geometry, per-cartridge identity, active/loaded visual states, and raycast hit targets that open the corresponding cartridge. They are attached to the existing left and right panels; no third or bottom display is introduced.
+The Device Lab now imports `duo-lab/spatial-cartridge-controls.js` and attaches four native Three.js cartridge-control meshes to each of the two existing panel groups. The controls use translucent physical materials, raised geometry, per-cartridge identity, active/loaded visual states, and raycast hit targets that open the corresponding cartridge. They are attached to the existing left and right panels; no third or bottom display is introduced. Each control now includes a raised voxel-style 3D label (UNIV, SERIES, BIBLE, DUAL) plus accessible semantic identity metadata.
 
 This is deliberately a first vertical slice, not completion of Phase 1 or Phase 2. The canvas-rendered screen content, HTML/CSS control surface, and iframe-based legacy app runtime remain transitional and still need replacement. The 3D controls are currently a small subset of the full Pie OS navigation and do not yet provide native 3D app experiences. Browser-rendered visual QA and target-device touch QA remain outstanding.
 
