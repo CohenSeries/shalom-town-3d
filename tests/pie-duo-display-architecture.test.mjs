@@ -82,3 +82,18 @@ test("Pie Duo device stage exposes keyboard-operable launch, navigation, and Hom
   assert.match(deviceLab, /event\.key==='Escape'\|\|event\.key==='Home'/);
   assert.match(deviceLab, /stepLoadedCartridge\(event\.key==='ArrowRight'\?1:-1\)/);
 });
+
+
+test("The first Pie OS cartridge controls are real 3D meshes attached to both panel groups", async () => {
+  const spatial = await readFile(new URL("../duo-lab/spatial-cartridge-controls.js", import.meta.url), "utf8");
+  assert.match(deviceLab, /import \{createSpatialCartridgeControls\} from '\.\/spatial-cartridge-controls\.js'/);
+  assert.match(deviceLab, /const spatialUI=createSpatialCartridgeControls\(THREE,g,side\)/);
+  assert.match(deviceLab, /spatialButtonMeshes\.push\(\.\.\.spatialUI\.buttons\.map\(item=>item\.face\)\)/);
+  assert.match(deviceLab, /intersectObjects\(\[\.\.\.spatialButtonMeshes,\.\.\.interactiveScreens\],false\)/);
+  assert.match(deviceLab, /if\(point\.cartridgeId\)\{openCartridgeFromScreen\(point\.cartridgeId\);return true;\}/);
+  assert.match(spatial, /new THREE\.BoxGeometry\(0\.72, 0\.27, 0\.055\)/);
+  assert.match(spatial, /new THREE\.MeshPhysicalMaterial/);
+  assert.match(spatial, /userData\.cartridgeId = item\.id/);
+  assert.match(spatial, /function setActive\(activeId, loadedIds = \[\]\)/);
+  assert.equal((spatial.match(/id: '(?:universe|series|bible|cluster)'/g) || []).length, 4);
+});
