@@ -118,10 +118,12 @@ const pickups = glyphPositions.map(([x,y,z],i) => {
 });
 
 const gate = new THREE.Group(); gate.position.set(0,0,-20);
-const gateFrame = new THREE.Mesh(new THREE.BoxGeometry(5.8,4.8,.55), mat("#526c6e",.4,.25));
-gateFrame.position.y=2.4; gateFrame.castShadow=true; gate.add(gateFrame);
-const gateOpening = new THREE.Mesh(new THREE.BoxGeometry(4.6,3.8,.62), mat("#203c43"));
-gateOpening.position.set(0,2.3,.04); gate.add(gateOpening);
+const gateFrameMat = mat("#526c6e",.4,.25);
+const gateLeft = new THREE.Mesh(new THREE.BoxGeometry(.6,4.8,.55),gateFrameMat); gateLeft.position.set(-2.6,2.4,0); gateLeft.castShadow=true; gate.add(gateLeft);
+const gateRight = gateLeft.clone(); gateRight.position.x=2.6; gate.add(gateRight);
+const gateTop = new THREE.Mesh(new THREE.BoxGeometry(5.8,.65,.55),gateFrameMat); gateTop.position.set(0,4.48,0); gateTop.castShadow=true; gate.add(gateTop);
+const gatePortal = new THREE.Mesh(new THREE.PlaneGeometry(4.5,3.8),new THREE.MeshBasicMaterial({color:"#24464a",transparent:true,opacity:.72,side:THREE.DoubleSide}));
+gatePortal.position.set(0,2.2,-.03); gate.add(gatePortal);
 const gateSigil = new THREE.Mesh(new THREE.TorusGeometry(.8,.09,12,48), goldMat);
 gateSigil.position.set(0,2.4,.42); gate.add(gateSigil);
 scene.add(gate);
@@ -147,7 +149,7 @@ function updateHud() {
 }
 loadSave();
 for (const p of pickups) if (state.collected.has(p.id)) p.group.visible=false;
-if(state.gateOpen) gate.visible=false;
+if(state.gateOpen) gatePortal.material.opacity=.18;
 updateHud();
 
 function nearestTarget() {
@@ -166,14 +168,14 @@ function interact() {
   if(target.type==="glyph"){
     const p=target.item; p.collected=true; p.group.visible=false; state.collected.add(p.id);
     say("Letter "+p.id+" collected. "+state.collected.size+" of 3.");
-    if(state.collected.size===3){state.gateOpen=true;gate.visible=false;say("All three letters gathered. The Crown Gate is open!",4200);}
+    if(state.collected.size===3){state.gateOpen=true;gatePortal.material.opacity=.18;gateSigil.material=goldMat;say("All three letters gathered. The Crown Gate is open!",4200);}
     save();updateHud();
   } else {
     state.missionComplete=true; say("Shalom! Mission one is complete. Your progress is saved.",5000); save();updateHud();
   }
 }
 interactButton.addEventListener("click",interact);
-resetButton.addEventListener("click",()=>{if(!confirm("Reset this mission's local progress?"))return;state.collected.clear();state.gateOpen=false;state.missionComplete=false;for(const p of pickups){p.collected=false;p.group.visible=true;}gate.visible=true;save();updateHud();say("Mission progress reset.");});
+resetButton.addEventListener("click",()=>{if(!confirm("Reset this mission's local progress?"))return;state.collected.clear();state.gateOpen=false;state.missionComplete=false;gatePortal.material.opacity=.72;for(const p of pickups){p.collected=false;p.group.visible=true;}save();updateHud();say("Mission progress reset.");});
 
 window.addEventListener("keydown",e=>{const key=e.key.toLowerCase();if(["w","a","s","d","arrowup","arrowdown","arrowleft","arrowright"," "].includes(key))e.preventDefault();state.keys.add(key);if(key==="e"||key===" ")interact();});
 window.addEventListener("keyup",e=>state.keys.delete(e.key.toLowerCase()));
