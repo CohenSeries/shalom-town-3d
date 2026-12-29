@@ -7,6 +7,9 @@ const office = await readFile(new URL("../pie-office.html", import.meta.url), "u
 
 test("Pie Office is registered as a first-class Pie OS cartridge", () => {
   assert.match(lab, /office:\{title:'Pie Office'/);
+  assert.match(lab, /const tiles=\['Cohen Series','Cluster Dual','Bible Library','Ren Hebrew Academy','Theater','Storehouse','Pie Office'\]/);
+  assert.match(lab, /const ids=\['series','cluster','bible','academy','theater','store','office'\]/);
+  assert.match(lab, /row\*3\+col/);
   assert.match(lab, /data-cart="office"/);
   assert.match(lab, /'Pie Office'/);
   assert.match(lab, /office:'\.\.\/pie-office\.html'/);
