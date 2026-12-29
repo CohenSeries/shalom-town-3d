@@ -4,6 +4,11 @@ Pie Duo is the parent digital platform. Pie OS lives inside it. Cohen Laban Univ
 
 ## Play the interactive 3D Pie Duo
 
+**[Enter the 3D Pie Duo Game Room + Gold Alone adventure](https://cohenseries.github.io/shalom-town-3d/pie-duo-room.html)**
+
+This playable Three.js scene includes a futuristic 3D gaming room, a foldable Pie Duo with exactly two displays, a sculpted controller, collectible crystal cartridges and vault cases, plus a third-person Gold Alone adventure slice. Recover five Winterlight shards, avoid roaming sentinels, and reach the golden gate. Keyboard, touch movement, and connected gamepad input are supported. This is an early browser 3D vertical slice, not a finished console-grade release or physical hardware validation.
+
+
 **[Open the Pie Duo 3D Device Lab](https://cohenseries.github.io/shalom-town-3d/duo-lab/)**
 
 The Device Lab is a separate, safe-to-test interactive 3D prototype. It includes:
