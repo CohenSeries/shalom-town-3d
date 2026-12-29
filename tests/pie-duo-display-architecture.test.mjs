@@ -35,6 +35,22 @@ test("Pie Duo restores and saves display mode, orientation, hinge, and shell fin
   assert.match(deviceLab, /function setFinish\(c\)\{[^}]*saveDeviceState\(\);/);
 });
 
+test("Finger-first touch interaction targets the two physical displays", () => {
+  assert.match(deviceLab, /canvas#device\{touch-action:none/);
+  assert.match(deviceLab, /const interactiveScreens=\[\]/);
+  assert.match(deviceLab, /interactiveScreens\.push\(visibleScreen\)/);
+  assert.match(deviceLab, /new THREE\.Raycaster\(\)/);
+  assert.match(deviceLab, /function hitPieScreen\(clientX,clientY\)/);
+  assert.match(deviceLab, /function activateScreenPoint\(point\)/);
+  assert.match(deviceLab, /function openCartridgeFromScreen\(id\)/);
+  assert.match(deviceLab, /function stepLoadedCartridge\(direction\)/);
+  assert.match(deviceLab, /canvas\.addEventListener\('pointerdown'/);
+  assert.match(deviceLab, /canvas\.addEventListener\('pointerup'/);
+  assert.match(deviceLab, /canvas\.addEventListener\('pointercancel'/);
+  assert.match(deviceLab, /controls\.enabled=true/);
+  assert.match(deviceLab, /Math\.abs\(dx\)>55/);
+});
+
 test("Display mode and physical orientation are separate controls", () => {
   assert.match(deviceLab, /function setMode\(m\)/);
   assert.match(deviceLab, /function setOrientation\(o\)/);
