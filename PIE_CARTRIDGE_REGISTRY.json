@@ -27,16 +27,16 @@
       "id": "universe",
       "name": "Cohen Laban Universe",
       "category": "world",
-      "launchStatus": "shell-placeholder",
-      "route": null,
+      "launchStatus": "integrated-route",
+      "route": "../cohen-laban-universe.html",
       "progressKey": null
     },
     {
       "id": "series",
       "name": "Cohen Series",
       "category": "learning",
-      "launchStatus": "shell-placeholder",
-      "route": null,
+      "launchStatus": "integrated-route",
+      "route": "../cohen-series.html",
       "progressKey": null
     },
     {
