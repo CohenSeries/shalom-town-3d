@@ -7,7 +7,7 @@
 <title>Pie Duo | Interactive 3D Device Lab</title>
 <style>
 :root{color-scheme:dark;--bg:#07141d;--panel:#10232d;--panel2:#142d38;--gold:#d4af37;--ink:#edf5f6;--muted:#9bb0b8;--line:#29434e;--accent:#79d8d0}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#173847 0,#091a24 45%,#050d13 100%);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}button,input{font:inherit}button{color:inherit;cursor:pointer}.shell{max-width:1440px;margin:auto;padding:18px clamp(12px,3vw,36px) 36px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 2px 18px}.brand{display:flex;align-items:center;gap:12px}.mark{width:38px;height:38px;border:1px solid #b9953e;border-radius:12px;display:grid;place-items:center;color:#f2d477;font-size:20px;background:linear-gradient(145deg,#29414a,#0b1820);box-shadow:0 0 28px #d4af3722}.brand h1{font-size:17px;letter-spacing:.16em;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:11px;letter-spacing:.08em}.status{border:1px solid #31515c;background:#0b2029;padding:7px 11px;border-radius:99px;color:#b6d2d6;font-size:11px}.status i{display:inline-block;width:7px;height:7px;background:#66d7a2;border-radius:50%;margin-right:7px;box-shadow:0 0 10px #66d7a2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#173847 0,#091a24 45%,#050d13 100%);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}button,input{font:inherit}button{color:inherit;cursor:pointer}canvas#device{touch-action:none;user-select:none;-webkit-user-select:none}.shell{max-width:1440px;margin:auto;padding:18px clamp(12px,3vw,36px) 36px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 2px 18px}.brand{display:flex;align-items:center;gap:12px}.mark{width:38px;height:38px;border:1px solid #b9953e;border-radius:12px;display:grid;place-items:center;color:#f2d477;font-size:20px;background:linear-gradient(145deg,#29414a,#0b1820);box-shadow:0 0 28px #d4af3722}.brand h1{font-size:17px;letter-spacing:.16em;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:11px;letter-spacing:.08em}.status{border:1px solid #31515c;background:#0b2029;padding:7px 11px;border-radius:99px;color:#b6d2d6;font-size:11px}.status i{display:inline-block;width:7px;height:7px;background:#66d7a2;border-radius:50%;margin-right:7px;box-shadow:0 0 10px #66d7a2}
 .layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,.85fr);gap:16px;align-items:stretch}.stage,.sidecard{border:1px solid #29434e;background:linear-gradient(145deg,#112630dd,#091820ee);border-radius:22px;box-shadow:0 20px 70px #0006;overflow:hidden}.stage{min-height:610px;position:relative}.stagehead{position:absolute;z-index:3;left:18px;right:18px;top:16px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}.stagehead>*{pointer-events:auto}.eyebrow{font-size:10px;letter-spacing:.18em;color:#9bb7c0;text-transform:uppercase}.anglepill{font-size:11px;color:#e5d08a;border:1px solid #6c5b30;background:#211f17aa;border-radius:99px;padding:6px 10px}.viewport{position:absolute;inset:0;min-height:610px;touch-action:pan-y}canvas#device{display:block;width:100%;height:100%;min-height:610px;outline:0}.stagefoot{position:absolute;z-index:3;bottom:15px;left:16px;right:16px;display:flex;justify-content:space-between;gap:8px;align-items:center;pointer-events:none}.hint{font-size:10px;color:#9bb0b8;text-shadow:0 1px 8px #000}.mini-actions{display:flex;gap:6px;pointer-events:auto}.iconbtn,.btn,.modebtn,.swatch,.cart{border:1px solid var(--line);background:#102630;color:#dce9eb;border-radius:11px;padding:9px 11px;font-size:11px}.iconbtn{padding:8px 10px}.btn.primary{background:linear-gradient(135deg,#d4af37,#9b7622);border-color:#e5c85f;color:#111a1c;font-weight:700}.btn:hover,.modebtn:hover,.iconbtn:hover,.cart:hover{border-color:#b99742;transform:translateY(-1px)}.side{display:flex;flex-direction:column;gap:12px}.sidecard{padding:16px}.sidecard h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#d6c17a;margin:0 0 12px}.sidecard p{margin:0;color:var(--muted);font-size:12px}.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.modebtn{padding:10px 5px;line-height:1.25}.modebtn b{display:block;font-size:11px}.modebtn span{display:block;color:#9eb2b9;font-size:9px;margin-top:4px}.modebtn.active{background:#243b3c;border-color:#a98c3f;box-shadow:inset 0 0 0 1px #a98c3f55}.rangehead{display:flex;justify-content:space-between;color:#c8d6d9;font-size:11px;margin:14px 0 7px}input[type=range]{width:100%;accent-color:var(--gold)}.swatches{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.swatch{width:28px;height:28px;padding:0;border-radius:50%;border:2px solid #b9c8ca55;position:relative}.swatch.active{outline:2px solid var(--gold);outline-offset:3px}.swatch[data-color=clear]{background:linear-gradient(135deg,#e7ffffaa,#4c778855)}.swatch[data-color=gold]{background:linear-gradient(135deg,#ffe8a2,#a77a21)}.swatch[data-color=teal]{background:linear-gradient(135deg,#a4eee3,#167b80)}.swatch[data-color=blue]{background:linear-gradient(135deg,#b5d9ff,#3159a1)}.swatch[data-color=violet]{background:linear-gradient(135deg,#e4c4ff,#67418c)}.swatch[data-color=ember]{background:linear-gradient(135deg,#ffc2a0,#a63d30)}.swatch[data-color=earth]{background:linear-gradient(135deg,#d8b58a,#67472f)}.swatch[data-color=stone]{background:linear-gradient(135deg,#e4e8e9,#69777d)}
 .carts{display:grid;grid-template-columns:1fr 1fr;gap:7px}.cart{display:flex;align-items:center;gap:8px;text-align:left;padding:10px 9px;min-height:54px}.cart .glyph{width:28px;height:28px;border-radius:8px;background:#243b45;display:grid;place-items:center;color:#e4c76c;font-size:15px}.cart b{display:block;font-size:10px}.cart small{display:block;color:#9eb2b9;font-size:9px}.cart.loaded{border-color:#7cb9a7;background:#142d2b}.cart.loaded .glyph{background:#285144;color:#a8f0d0}.launch{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border:1px solid #31505b;border-radius:12px;background:#0a1b23}.launch strong{font-size:11px}.launch span{font-size:10px;color:#a6bdc3}.footnote{font-size:10px!important;line-height:1.5;color:#8199a2!important;margin-top:10px!important}.orientation{display:flex;gap:7px}.orientation .btn{flex:1}.orientation .btn.active{border-color:#d4af37;background:#26362f}.screenread{display:flex;align-items:center;gap:8px;margin-top:10px;color:#a9c0c6;font-size:10px}.screenread i{width:6px;height:6px;border-radius:50%;background:#73d6c7;box-shadow:0 0 8px #73d6c7}
 @media(max-width:900px){.layout{grid-template-columns:1fr}.stage,.viewport,canvas#device{min-height:430px}.side{display:grid;grid-template-columns:1fr 1fr}.sidecard:last-child{grid-column:1/-1}}
@@ -186,7 +186,7 @@ const darkMat=new THREE.MeshPhysicalMaterial({color:0x101b22,metalness:.65,rough
 let shellMat=new THREE.MeshPhysicalMaterial({color:0xbde8e9,metalness:.12,roughness:.16,transmission:.72,thickness:.28,ior:1.48,transparent:true,opacity:.48,clearcoat:1,clearcoatRoughness:.08});
 const screenMats=[];
 const panels=[];
-const screenCanvases=[];
+const screenCanvases=[];const interactiveScreens=[];
 function makeScreenTexture(side){const c=document.createElement('canvas');c.width=900;c.height=600;const ctx=c.getContext('2d');screenCanvases.push({canvas:c,ctx,side});const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;screenMats.push(t);return new THREE.MeshBasicMaterial({map:t,roughness:.35});}
 function rounded(ctx,x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke();}}
 function paintScreen(obj){const c=obj.canvas,ctx=obj.ctx;ctx.clearRect(0,0,c.width,c.height);ctx.fillStyle='#0b1c27';ctx.fillRect(0,0,c.width,c.height);const active=state.active?cartridges[state.active]:{title:'No cartridge loaded',desc:'Choose an experience from the shelf'};const isUnified=state.mode==='unified';const left=obj.side==='left';ctx.fillStyle='#d4af62';ctx.font='600 22px system-ui';ctx.fillText('PIE OS',38,45);ctx.fillStyle='#78949f';ctx.font='16px system-ui';ctx.fillText(left?'HOME / EXPERIENCE':'WORKSPACE / LIBRARY',38,72);
@@ -207,7 +207,7 @@ const bezel=new THREE.Mesh(bezelGeo,darkMat);bezel.position.z=.095;g.add(bezel);
 const screenMat=makeScreenTexture(side);const screen=new THREE.Mesh(screenGeo,screenMat);screen.position.z=.166;g.add(screen);
 const rimline=new THREE.Mesh(new THREE.BoxGeometry(3.91,2.54,.018),goldMat);rimline.position.z=.174;g.add(rimline);
 const inner=new THREE.Mesh(new THREE.BoxGeometry(3.72,2.34,.012),darkMat);inner.position.z=.178;g.add(inner);
-const visibleScreen=new THREE.Mesh(screenGeo,screenMat);visibleScreen.position.z=.19;g.add(visibleScreen);
+const visibleScreen=new THREE.Mesh(screenGeo,screenMat);visibleScreen.position.z=.19;g.add(visibleScreen);visibleScreen.userData.pieSide=side;interactiveScreens.push(visibleScreen);
 const button=new THREE.Mesh(new THREE.CapsuleGeometry(.055,.22,4,8),goldMat);button.rotation.z=Math.PI/2;button.position.set(side==='left'?-1.99:1.99,-.15,0);g.add(button);
 const cameraDot=new THREE.Mesh(new THREE.CircleGeometry(.035,20),new THREE.MeshBasicMaterial({color:0x10151a}));cameraDot.position.set(side==='left'?1.78:-1.78,1.08,.2);g.add(cameraDot);
 panels.push({side,group:g,screen,visibleScreen});return g;}
@@ -236,6 +236,76 @@ function renderCartridgeState(message){document.querySelectorAll('.cart').forEac
 function prepareEject(id){if(!state.loaded.has(id))return;state.ejectReady=id;renderCartridgeState(cartridges[id].title+' is protruding from its dock. Drag it to the shelf or choose Remove.');}
 function ejectCart(id){if(!state.loaded.has(id))return;state.loaded.delete(id);if(state.active===id){closeActiveApp();state.active=[...state.loaded][0]||null;}if(state.display===id)state.display=[...state.loaded][0]||null;state.ejectReady=null;saveCartridgeState();renderCartridgeState(cartridges[id].title+' returned to the cartridge shelf. Your experience progress is preserved.');updateScreens();}
 function loadCart(id){if(!Object.prototype.hasOwnProperty.call(cartridges,id))return;if(!state.loaded.has(id)){if(state.loaded.size>=12){renderCartridgeState('The current software prototype supports 12 docked experiences. The expandable rail design can be extended further.');return;}state.loaded.add(id);}closeActiveApp();state.active=id;state.ejectReady=null;saveCartridgeState();renderCartridgeState(cartridges[id].title+' inserted and selected. Other cartridges remain docked.');updateScreens();}
+
+ // Direct finger interaction on the two Pie Duo displays. OrbitControls retains
+ // two-finger pinch zoom; single-finger taps and horizontal swipes target screen UI.
+ const touchRaycaster=new THREE.Raycaster(),touchPointer=new THREE.Vector2(),activePointers=new Map();
+ let screenGesture=null,screenGestureConsumed=false;
+ function hitPieScreen(clientX,clientY){
+   const rect=canvas.getBoundingClientRect();
+   touchPointer.set(((clientX-rect.left)/rect.width)*2-1,-((clientY-rect.top)/rect.height)*2+1);
+   touchRaycaster.setFromCamera(touchPointer,camera);
+   const hit=touchRaycaster.intersectObjects(interactiveScreens,false)[0];
+   if(!hit||!hit.uv)return null;
+   const side=hit.object.userData.pieSide;
+   const x=hit.uv.x*900,y=(1-hit.uv.y)*600;
+   return {side,x,y,unifiedX:side==='left'?x:900+x};
+ }
+ function openCartridgeFromScreen(id){
+   if(!Object.prototype.hasOwnProperty.call(cartridges,id))return;
+   loadCart(id);openActiveApp();
+ }
+ function activateScreenPoint(point){
+   if(!point)return false;
+   const {side,x,y,unifiedX}=point;
+   if(state.mode==='unified'){
+     if(unifiedX<850&&y>=310&&y<=490){openActiveApp();return true;}
+     if(unifiedX>=990&&y>=200&&y<=500){
+       const col=unifiedX<1370?0:1,row=Math.floor((y-210)/96);
+       const ids=['series','cluster','bible','academy','theater','store'];
+       const id=ids[row*2+col];if(id){openCartridgeFromScreen(id);return true;}
+     }
+     return false;
+   }
+   if(side==='left'&&x>=28&&x<=428&&y>=286&&y<=538){openActiveApp();return true;}
+   if(side==='right'&&x>=54&&x<=834&&y>=218&&y<=530){
+     const col=Math.floor((x-54)/265),row=Math.floor((y-218)/112);
+     const ids=['universe','series','cluster','bible','academy','theater','store'];
+     const id=ids[row*3+col];if(id&&col>=0&&col<3&&row>=0&&row<3){openCartridgeFromScreen(id);return true;}
+   }
+   return false;
+ }
+ function stepLoadedCartridge(direction){
+   const ids=[...state.loaded];if(ids.length<2)return;
+   const index=Math.max(0,ids.indexOf(state.active));
+   const next=ids[(index+direction+ids.length)%ids.length];
+   closeActiveApp();state.active=next;state.ejectReady=null;saveCartridgeState();
+   renderCartridgeState(cartridges[next].title+' selected by screen swipe.');updateScreens();
+ }
+ canvas.addEventListener('pointerdown',event=>{
+   activePointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
+   if(activePointers.size===1){
+     const point=hitPieScreen(event.clientX,event.clientY);
+     screenGesture=point?{x:event.clientX,y:event.clientY,point,time:performance.now()}:null;
+     screenGestureConsumed=!!point;
+     if(point)controls.enabled=false;
+   }else{
+     screenGesture=null;screenGestureConsumed=false;controls.enabled=true;
+   }
+ },{passive:true});
+ canvas.addEventListener('pointerup',event=>{
+   const start=activePointers.get(event.pointerId);activePointers.delete(event.pointerId);
+   if(start&&screenGesture&&activePointers.size===0){
+     const dx=event.clientX-screenGesture.x,dy=event.clientY-screenGesture.y;
+     if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.25){stepLoadedCartridge(dx<0?1:-1);}
+     else if(Math.hypot(dx,dy)<18){activateScreenPoint(hitPieScreen(event.clientX,event.clientY)||screenGesture.point);}
+   }
+   if(activePointers.size===0){screenGesture=null;controls.enabled=true;}
+ },{passive:true});
+ function cancelScreenGesture(event){activePointers.delete(event.pointerId);screenGesture=null;if(activePointers.size===0)controls.enabled=true;}
+ canvas.addEventListener('pointercancel',cancelScreenGesture,{passive:true});
+ canvas.addEventListener('lostpointercapture',cancelScreenGesture,{passive:true});
+
 document.getElementById('hinge').addEventListener('input',e=>setAngle(e.target.value));
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
 document.querySelectorAll('[data-orient]').forEach(b=>b.addEventListener('click',()=>setOrientation(b.dataset.orient)));
