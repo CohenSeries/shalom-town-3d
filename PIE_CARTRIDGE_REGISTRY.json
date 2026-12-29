@@ -105,6 +105,15 @@
       "implementationNotes": "Playable top-down 2D Canvas mechanics prototype; the planned third-person 3D adventure production is not implemented."
     },
     {
+      "id": "adventure",
+      "name": "Shalom Town 3D Adventure",
+      "category": "3d-adventure-prototype",
+      "launchStatus": "integrated-route",
+      "route": "../adventure-lab/",
+      "progressKey": "shalom-town-3d-mission-v1",
+      "implementationNotes": "First playable Three.js mission slice; geometric avatar and local save. Production rig, robust collision/navigation, and real-device QA remain outstanding."
+    },
+    {
       "id": "office",
       "name": "Pie Office",
       "category": "productivity",
