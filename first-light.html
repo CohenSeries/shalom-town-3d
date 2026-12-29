@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081923">
+<title>Shalom Town · First Light Mission | Pie Duo</title>
+<style>
+:root{color-scheme:dark;--gold:#e5c778;--ice:#a9e6ed;--panel:#102b37;--line:#47717c}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#081923;color:#eff8f7;font:14px/1.45 system-ui,sans-serif}canvas{display:block;width:100%;height:100%;touch-action:none}
+#hud{position:fixed;inset:0;pointer-events:none;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom);display:flex;flex-direction:column;justify-content:space-between}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.glass{background:#071a25c9;border:1px solid #8bd6dc55;backdrop-filter:blur(14px);border-radius:16px;padding:10px 13px;box-shadow:0 8px 30px #0004}.brand{font-size:11px;letter-spacing:.14em;color:var(--ice);font-weight:800}.mission{font-size:17px;font-weight:800;margin-top:3px}.objective{max-width:290px;font-size:12px;color:#d0e0df}.right{display:flex;gap:7px;pointer-events:auto}button{border:1px solid #9ddfe366;background:#0d2935;color:#eff8f7;border-radius:12px;padding:9px 12px;font:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.gold{background:linear-gradient(135deg,#f1d991,#b88d3c);color:#17242a;font-weight:800;border-color:#f6dfa0}
+.bottom{display:flex;justify-content:space-between;align-items:end;gap:12px}.progress{font-size:12px;color:#d5e4e2}.dots{display:flex;gap:6px;margin-top:7px}.dot{width:20px;height:6px;border-radius:8px;background:#36535c}.dot.on{background:var(--gold);box-shadow:0 0 12px #f0cf7a}.hint{max-width:250px;font-size:11px;color:#c0d4d4;text-align:right}
+#toast{position:fixed;left:50%;top:22%;transform:translate(-50%,-10px);opacity:0;transition:.25s;pointer-events:none;text-align:center;max-width:min(90vw,420px);z-index:4}#toast.show{opacity:1;transform:translate(-50%,0)}
+#touch{position:fixed;inset:auto 0 20px;display:none;justify-content:space-between;align-items:end;padding:0 20px;pointer-events:none}
+#stick{width:116px;height:116px;border:1px solid #b6e8e855;border-radius:50%;background:#08232e99;position:relative;pointer-events:auto;touch-action:none}
+#nub{width:46px;height:46px;position:absolute;left:34px;top:34px;border-radius:50%;background:#c8edf0aa;border:1px solid #fff8}
+#actions{display:grid;gap:8px;pointer-events:auto}#actions button{min-width:72px;min-height:48px;background:#0c2936dd;border-color:#a6e3e766}
+#modal{position:fixed;inset:0;display:grid;place-items:center;background:#031018c9;padding:20px;z-index:5}
+#modal .box{max-width:520px;width:100%;padding:26px;border-radius:22px;background:linear-gradient(145deg,#183a48,#0a202b);border:1px solid #9adfe077;box-shadow:0 25px 90px #0009}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.04;margin:8px 0 12px}p{color:#c9dcda}.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--ice);font-weight:900}
+@media(pointer:coarse){#touch{display:flex}.hint{display:none}.bottom{padding-bottom:132px}}
+@media(max-width:600px){.objective{max-width:190px}.mission{font-size:15px}.glass{padding:9px 10px}.right button{padding:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="hud">
+ <div class="top">
+  <div class="glass"><div class="brand">PIE DUO · PIE OS · SHALOM TOWN</div><div class="mission">First Light</div><div class="objective" id="objective">Explore the courtyard. Find three light fragments.</div></div>
+  <div class="right"><button id="sound" aria-pressed="false">Sound: Off</button><button id="reset">Restart</button><button id="exit">Exit</button></div>
+ </div>
+ <div class="bottom">
+  <div class="glass"><div class="progress" id="progress">Light fragments · 0 / 3</div><div class="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div></div>
+  <div class="glass hint">Move: WASD / arrows · Jump: Space · Interact: E · Gamepad supported</div>
+ </div>
+</div>
+<div id="toast" class="glass" role="status" aria-live="polite"></div>
+<div id="touch"><div id="stick"><div id="nub"></div></div><div id="actions"><button id="jump">Jump</button><button id="interact" class="gold">Interact</button></div></div>
+<div id="modal"><div class="box"><div class="eyebrow">A PIE DUO PLAYABLE 3D MISSION</div><h1>Restore the First Light.</h1><p>Explore a small 3D courtyard, collect three light fragments, meet your guide, and open the ancient gate. This is the first gameplay slice: one character, one third-person camera, collision, interaction, a companion, and saved mission progress.</p><p><strong>Controls:</strong> WASD / arrow keys, Space to jump, E to interact. On touch screens use the joystick and action buttons.</p><button class="gold" id="start">Enter the courtyard</button></div></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const $=id=>document.getElementById(id);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x91b8bf);scene.fog=new THREE.Fog(0x91b8bf,28,78);
+const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,140);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;document.body.prepend(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xd8f4ff,0x69543c,2.1));
+const sun=new THREE.DirectionalLight(0xffe2a3,3.0);sun.position.set(-12,24,10);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-28;sun.shadow.camera.right=28;sun.shadow.camera.top=28;sun.shadow.camera.bottom=-28;scene.add(sun);
+const mat=(color,roughness=.85,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+const stone=mat(0xc6b99b),sand=mat(0xbda77e),wall=mat(0xd9c9a6),dark=mat(0x3a4c4a),leaf=mat(0x49775c),gold=mat(0xe8c76d,.28,.55),water=mat(0x4babb5,.25,.25);
+function box(w,h,d,m,x,y,z){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;scene.add(o);return o}
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(90,90),sand);floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+const grid=new THREE.GridHelper(70,70,0x8c9f88,0x9caa8f);grid.position.y=.012;grid.material.transparent=true;grid.material.opacity=.12;scene.add(grid);
+// courtyard boundary and architecture
+for(let i=-1;i<=1;i++){box(1.1,5,42,wall,i*19,2.5,0);box(38,5,1.1,wall,0,2.5,i*19)}
+for(let i=-2;i<=2;i++){box(2.5,7,2.5,stone,i*8,3.5,-18);box(2.5,7,2.5,stone,i*8,3.5,18)}
+// gate
+box(7,5,.8,dark,0,2.5,-18.4);box(5.6,4,.35,gold,0,2.1,-18.85).material=mat(0x586e69,.55,.2);
+const gate=box(5.6,4,.45,mat(0x435e5c),0,2.1,-18.2);
+for(let x=-2;x<=2;x+=1)box(.12,4,.12,gold,x,2.1,-18.0);
+box(6,.35,1.1,gold,0,4.45,-18.2);
+// path stones
+for(let i=0;i<9;i++){let p=box(3,.16,2.1,stone,0,.1,12-i*3.2);p.rotation.y=(i%2?-.08:.08)}
+// low planters and trees
+for(const [x,z] of [[-13,-10],[13,-10],[-13,10],[13,10],[-15,0],[15,0]]){
+ box(3,.8,3,stone,x,.4,z);const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.25,.38,3,8),mat(0x72553a));trunk.position.set(x,2,z);trunk.castShadow=true;scene.add(trunk);
+ const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1.7,1),leaf);crown.position.set(x,4,z);crown.castShadow=true;scene.add(crown);
+}
+// water basin
+const basin= new THREE.Mesh(new THREE.CylinderGeometry(2.3,2.5,.5,32),stone);basin.position.set(-9,.25,-2);basin.receiveShadow=true;scene.add(basin);
+const pool=new THREE.Mesh(new THREE.CylinderGeometry(1.95,1.95,.12,32),water);pool.position.set(-9,.53,-2);scene.add(pool);
+// avatar with articulated limbs
+const player=new THREE.Group();scene.add(player);player.position.set(0,0,13);
+const skin=mat(0xb9784d),cloth=mat(0x2e5964),trim=mat(0xd6b86a),hair=mat(0x302a27);
+const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.48,.85,5,10),cloth);torso.position.y=1.45;torso.castShadow=true;player.add(torso);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.36,16,12),skin);head.position.y=2.35;head.castShadow=true;player.add(head);
+const haircap=new THREE.Mesh(new THREE.SphereGeometry(.37,16,8,0,Math.PI*2,0,Math.PI*.48),hair);haircap.position.y=2.48;player.add(haircap);
+const legs=[];const arms=[];
+for(const side of [-1,1]){const leg=new THREE.Group();leg.position.set(side*.23,.78,0);player.add(leg);const lm=new THREE.Mesh(new THREE.CapsuleGeometry(.16,.55,4,8),dark);lm.position.y=-.27;leg.add(lm);legs.push(leg);
+const arm=new THREE.Group();arm.position.set(side*.53,1.83,0);player.add(arm);const am=new THREE.Mesh(new THREE.CapsuleGeometry(.12,.52,4,8),skin);am.position.y=-.3;arm.add(am);arms.push(arm)}
+const belt=new THREE.Mesh(new THREE.TorusGeometry(.42,.045,6,24),trim);belt.rotation.x=Math.PI/2;belt.position.y=1.05;player.add(belt);
+// companion guide
+const guide=new THREE.Group();scene.add(guide);guide.position.set(2,0,8);
+const guideBody=new THREE.Mesh(new THREE.CapsuleGeometry(.38,.72,5,10),mat(0x9d7847));guideBody.position.y=1.25;guide.add(guideBody);
+const guideHead=new THREE.Mesh(new THREE.SphereGeometry(.3,14,12),mat(0x9a684c));guideHead.position.y=2.05;guide.add(guideHead);
+const guideGlow=new THREE.PointLight(0xf3d78b,1.8,7);guideGlow.position.y=2.4;guide.add(guideGlow);
+// three collectible light fragments
+const fragments=[];const fragmentPositions=[[-11,1,8],[11,1,-3],[0,1,-12]];
+for(const [x,y,z] of fragmentPositions){const g=new THREE.Group();g.position.set(x,y,z);const core=new THREE.Mesh(new THREE.OctahedronGeometry(.55),gold);core.castShadow=true;g.add(core);const ring=new THREE.Mesh(new THREE.TorusGeometry(.8,.035,8,40),new THREE.MeshBasicMaterial({color:0xffe8a4}));ring.rotation.x=Math.PI/2;g.add(ring);const light=new THREE.PointLight(0xffd879,2.2,6);g.add(light);scene.add(g);fragments.push({group:g,active:true,baseY:y})}
+// interaction pedestals / puzzle
+const pedestals=[];for(let i=0;i<3;i++){const x=[-6,0,6][i],z=-7;const base=new THREE.Mesh(new THREE.CylinderGeometry(.8,1,.7,8),stone);base.position.set(x,.35,z);base.castShadow=true;scene.add(base);const glyph=new THREE.Mesh(new THREE.IcosahedronGeometry(.42,0),new THREE.MeshStandardMaterial({color:0x718d8b,emissive:0x102f32,roughness:.3}));glyph.position.set(x,1,z);scene.add(glyph);pedestals.push({x,z,glyph,active:false})}
+const obstacles=[{x:-19,z:0,w:1.4,d:42},{x:19,z:0,w:1.4,d:42},{x:0,z:-19,w:38,d:1.4},{x:0,z:19,w:38,d:1.4},{x:-9,z:-2,w:5,d:5},{x:-13,z:-10,w:3,d:3},{x:13,z:-10,w:3,d:3},{x:-13,z:10,w:3,d:3},{x:13,z:10,w:3,d:3}];
+const state={collected:0,opened:false,started:false,guideTalked:false};const saveKey='pie-duo-first-light-v1';
+try{const s=JSON.parse(localStorage.getItem(saveKey)||'null');if(s){state.collected=Math.min(3,Math.max(0,s.collected|0));state.opened=!!s.opened;state.guideTalked=!!s.guideTalked}}catch{}
+function persist(){try{localStorage.setItem(saveKey,JSON.stringify({collected:state.collected,opened:state.opened,guideTalked:state.guideTalked}))}catch{}}
+for(let i=0;i<state.collected;i++){fragments[i].active=false;scene.remove(fragments[i].group)}
+if(state.opened)gate.position.y=-3.5;
+function ui(){ $('progress').textContent='Light fragments · '+state.collected+' / 3';document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i<state.collected));$('objective').textContent=state.opened?'The First Light is restored. Explore freely.':state.collected<3?'Find the remaining light fragments.':'Return to the ancient gate and interact.'}
+ui();
+const keys={};addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(e.key.toLowerCase()))e.preventDefault();if(e.key.toLowerCase()==='e')interact()});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+let moveTouch={x:0,y:0},jumpQueued=false;const stick=$('stick'),nub=$('nub');let stickId=null;
+stick.addEventListener('pointerdown',e=>{stickId=e.pointerId;stick.setPointerCapture(stickId);moveStick(e)});stick.addEventListener('pointermove',e=>{if(e.pointerId===stickId)moveStick(e)});function moveStick(e){const r=stick.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),len=Math.hypot(dx,dy),scale=Math.min(1,48/(len||1));moveTouch={x:dx*scale/48,y:dy*scale/48};nub.style.transform='translate('+moveTouch.x*34+'px,'+moveTouch.y*34+'px)'}function endStick(e){if(e.pointerId===stickId){stickId=null;moveTouch={x:0,y:0};nub.style.transform=''}}stick.addEventListener('pointerup',endStick);stick.addEventListener('pointercancel',endStick);
+$('jump').addEventListener('pointerdown',()=>jumpQueued=true);$('interact').addEventListener('click',interact);
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').classList.remove('show'),2400)}
+let velocityY=0,onGround=true,yaw=0,walkTime=0,gamepad=null;
+function collides(x,z){return obstacles.some(o=>Math.abs(x-o.x)<o.w/2+.48&&Math.abs(z-o.z)<o.d/2+.48)}
+function near(x,z,r=2.4){return Math.hypot(player.position.x-x,player.position.z-z)<r}
+function interact(){if(!state.started)return;
+ if(near(guide.position.x,guide.position.z,3.1)){state.guideTalked=true;persist();toast('Guide: Gather the light fragments. The gate will answer when all three are restored.');return}
+ if(near(0,-18,4.5)){if(state.collected===3){state.opened=true;gate.position.y=-3.5;persist();ui();toast('The gate opens. The First Light is restored!')}else toast('The gate is quiet. Find all three light fragments first.');return}
+ let p=pedestals.find(p=>!p.active&&near(p.x,p.z,2.2));if(p){p.active=true;p.glyph.material=new THREE.MeshStandardMaterial({color:0xf0d27c,emissive:0xb78328,emissiveIntensity:1.5});toast('A lightstone awakens. This is a discovery marker for the next mission.');return}
+ toast('Nothing to interact with here. Look for the guide, lightstones, or the gate.')}
+$('sound').addEventListener('click',()=>{const b=$('sound'),on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));b.textContent='Sound: '+(on?'On':'Off');toast(on?'Ambient sound is not included in this first slice.':'Sound off.')});
+$('reset').addEventListener('click',()=>{localStorage.removeItem(saveKey);location.reload()});$('exit').addEventListener('click',()=>{location.href='./duo-lab/'});
+$('start').addEventListener('click',()=>{$('modal').style.display='none';state.started=true;toast('Explore the courtyard. Your guide is nearby.')});
+let last=performance.now();
+function update(dt,t){if(!state.started)return;
+ // controller support maps to the same movement actions
+ let gx=0,gy=0;const pads=navigator.getGamepads?.()||[];for(const gp of pads){if(gp){gx=gp.axes[0]||0;gy=gp.axes[1]||0;if(gp.buttons[0]?.pressed)jumpQueued=true;if(gp.buttons[1]?.pressed)interact() ;break}}
+ let ix=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+moveTouch.x+gx;
+ let iz=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0)+moveTouch.y+gy;
+ const len=Math.hypot(ix,iz);if(len>1){ix/=len;iz/=len}
+ const moving=len>.08;const forward=new THREE.Vector3(ix,0,iz);if(moving){const targetYaw=Math.atan2(ix,iz);yaw=targetYaw;player.rotation.y=yaw;const speed=5.2*dt;const nx=player.position.x+ix*speed,nz=player.position.z+iz*speed;if(!collides(nx,player.position.z))player.position.x=THREE.MathUtils.clamp(nx,-17.5,17.5);if(!collides(player.position.x,nz))player.position.z=THREE.MathUtils.clamp(nz,-17.5,17.5);walkTime+=dt*10}else walkTime=0;
+ if((jumpQueued||keys[' '])&&onGround){velocityY=7.2;onGround=false}jumpQueued=false;velocityY-=18*dt;player.position.y=Math.max(0,player.position.y+velocityY*dt);if(player.position.y===0){velocityY=0;onGround=true}
+ legs.forEach((l,i)=>{l.rotation.x=moving?Math.sin(walkTime+i*Math.PI)*.62:0});arms.forEach((a,i)=>{a.rotation.x=moving?Math.sin(walkTime+i*Math.PI+Math.PI)*.5:0});
+ fragments.forEach((f,i)=>{if(!f.active)return;f.group.rotation.y+=dt*.8;f.group.position.y=f.baseY+Math.sin(t*.0015+i)*.2;if(near(f.group.position.x,f.group.position.z,1.5)){f.active=false;scene.remove(f.group);state.collected++;persist();ui();toast('Light fragment found · '+state.collected+' / 3')}})
+ // guide follows at a comfortable trailing distance
+ const dx=player.position.x-guide.position.x,dz=player.position.z-guide.position.z,dist=Math.hypot(dx,dz);if(dist>4){guide.position.x+=dx/dist*dt*2.4;guide.position.z+=dz/dist*dt*2.4;guide.rotation.y=Math.atan2(dx,dz)}
+ // smooth third-person follow camera
+ const back=new THREE.Vector3(Math.sin(yaw)*7,4.2,Math.cos(yaw)*7);const desired=player.position.clone().add(back);desired.y+=1.2;camera.position.lerp(desired,1-Math.pow(.001,dt));const look=player.position.clone().add(new THREE.Vector3(0,1.45,0));camera.lookAt(look);
+}
+function animate(now){requestAnimationFrame(animate);const dt=Math.min(.035,(now-last)/1000);last=now;update(dt,now);renderer.render(scene,camera)}
+camera.position.set(0,6,21);camera.lookAt(0,1,8);requestAnimationFrame(animate);
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7))});
+</script>
+</body>
+</html>
