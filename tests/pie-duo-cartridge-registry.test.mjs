@@ -16,6 +16,13 @@ test("cartridge registry has unique IDs across available and planned entries", (
   }
 });
 
+test("Cohen Laban experience uses the canonical Universe identity", () => {
+  const universe = registry.available.find((item) => item.id === "universe");
+  assert.equal(universe?.name, "Cohen Laban Universe");
+  assert.equal(universe?.category, "universe");
+  assert.equal(universe?.description, "Explore · Learn · Play · Collect");
+});
+
 test("prototype dock capacity is explicit and agrees with Device Lab", () => {
   assert.equal(registry.capacity.prototypeMaxDocked, 12);
   assert.match(deviceLab, /state\.loaded\.size>=12/);
