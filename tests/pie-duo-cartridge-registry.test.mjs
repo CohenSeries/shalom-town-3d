@@ -16,6 +16,13 @@ test("cartridge registry has unique IDs across available and planned entries", (
   }
 });
 
+test("Cohen Laban experience uses the canonical Universe identity", () => {
+  const universe = registry.available.find((item) => item.id === "universe");
+  assert.equal(universe?.name, "Cohen Laban Universe");
+  assert.equal(universe?.category, "universe");
+  assert.equal(universe?.description, "Explore · Learn · Play · Collect");
+});
+
 test("prototype dock capacity is explicit and agrees with Device Lab", () => {
   assert.equal(registry.capacity.prototypeMaxDocked, 12);
   assert.match(deviceLab, /state\.loaded\.size>=12/);
@@ -34,7 +41,9 @@ test("Bible Library opens the existing reader inside Pie OS", () => {
   const bible = registry.available.find((item) => item.id === "bible");
   assert.equal(bible?.launchStatus, "integrated-route");
   assert.equal(bible?.route, "../#/pie/bible");
-  assert.match(deviceLab, /bible:\{title:\x27Bible Library\x27,desc:\x27Read · Study · Compare\x27,url:\x27\.\.\/#\/pie\/bible\x27\}/);
+  assert.equal(bible?.name, 'Bible Library / Bible Scrolls');
+  assert.equal(bible?.description, 'Read · Study · Compare');
+  assert.ok(deviceLab.includes("const route=app.launchStatus==='integrated-route'?app.url:null"));
 });
 
 test("only experiences with declared routes claim integrated launch", () => {
@@ -44,7 +53,11 @@ test("only experiences with declared routes claim integrated launch", () => {
   }
 });
 
-test("progress preservation and state separation are explicit", () => {
+test("Ejecting a cartridge preserves its app data and separates dock state from progress", () => {
   assert.ok(registry.invariants.some((line) => /never deletes.*saved progress/i.test(line)));
   assert.ok(registry.invariants.some((line) => /active experience/i.test(line) && /showcase/i.test(line)));
+  const eject = deviceLab.slice(deviceLab.indexOf("function ejectCart"), deviceLab.indexOf("function loadCart"));
+  assert.match(eject, /state\.loaded\.delete\(id\)/);
+  assert.match(eject, /saveCartridgeState\(\)/);
+  assert.doesNotMatch(eject, /localStorage\.removeItem/);
 });
