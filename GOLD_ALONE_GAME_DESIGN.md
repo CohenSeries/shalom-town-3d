@@ -1,6 +1,6 @@
 # GOLD ALONE — Pie Duo Game Cartridge
 
-**Status:** Original concept + playable browser 2D Canvas mechanics prototype (prototype 0.2).  
+**Status:** Original concept + playable browser top-down 3D Three.js/WebGL gameplay prototype (prototype 0.3); the tactical map is a separate 2D Canvas overlay.  
 **Not yet:** Unreal Engine production, final 3D assets, cinematic voice acting, console release, or production QA.
 
 ## High concept
@@ -19,16 +19,16 @@ The inspiration is the broad genre feeling of clever home-defense slapstick, war
 4. **Player authorship:** multiple gadget orders and room routes; score rewards timing, creativity, combo chains, and protecting the Core.
 5. **Premium craft:** consistent character identity, stable camera, readable animation, synchronized sound, accessible controls, and predictable performance.
 
-## Playable vertical slice 0.1
+## Playable vertical slice 0.3
 
-The current browser cartridge at `gold-alone.html` is a top-down 2D Canvas mechanics proof, not a 3D game:
+The current browser cartridge at `gold-alone.html` is a top-down 3D gameplay prototype, not a completed third-person adventure:
 - Start screen and mission briefing.
 - Keyboard and touch movement.
 - Three gadget stations: Foam Burst, Holo-Decoy, and Glitter Slide.
 - Two AI raiders with pursuit and vault-seeking behavior.
 - Core integrity, countdown, gadget count, style score, combo chain, pause, replay, and sound toggle.
 - Responsive layout for phone and desktop.
-- The current renderer is the browser 2D Canvas API. Third-person 3D environments, rigged characters, 3D collision, 3D camera, and cinematic 3D animation are future production work.
+- Three.js/WebGL renders the 3D arena, actors, lighting and gameplay camera. A separate 2D Canvas tactical map is an overlay. A third-person player rig, third-person camera, authored 3D exploration, cinematic character animation and production-ready 3D collision remain future work.
 - Local simulation only; no account, cloud save, multiplayer, or Unreal assets are claimed.
 
 ## Full game structure

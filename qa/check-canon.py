@@ -30,8 +30,10 @@ checks = {
         "cohen-cluster-dual-save-v2",
     ],
     "gold-alone.html": [
-        "2D TOP-DOWN ACTION-ADVENTURE",
-        "canvas.getContext('2d')",
+        "new THREE.WebGLRenderer",
+        "tactical.getContext('2d')",
+        "DUAL DISPLAY",
+        "UNIFIED WIDE",
     ],
     "play.html": [
         "const facets=['Glyph','Meaning','Pictograph','Number'];",

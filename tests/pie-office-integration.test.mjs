@@ -5,14 +5,16 @@ import { readFile } from "node:fs/promises";
 const lab = await readFile(new URL("../duo-lab/index.html", import.meta.url), "utf8");
 const office = await readFile(new URL("../pie-office.html", import.meta.url), "utf8");
 
-test("Pie Office is registered as a first-class Pie OS cartridge", () => {
-  assert.match(lab, /office:\{title:'Pie Office'/);
-  assert.match(lab, /const tiles=\['Cohen Series','Cluster Dual','Bible Library','Ren Hebrew Academy','Theater','Storehouse','Pie Office'\]/);
-  assert.match(lab, /const ids=\['series','cluster','bible','academy','theater','store','office'\]/);
-  assert.match(lab, /row\*3\+col/);
-  assert.match(lab, /data-cart="office"/);
-  assert.match(lab, /'Pie Office'/);
-  assert.match(lab, /office:'\.\.\/pie-office\.html'/);
+test("Pie Office is registered in the shared Pie OS cartridge navigation", () => {
+  assert.ok(lab.includes("office:{title:'Pie Office'"));
+  assert.ok(lab.includes("const screenCartridgeTiles=["));
+  for (const id of ["universe","series","cluster","bible","academy","theater","store","alefbet","grammar","gold-alone","office"]) {
+    assert.ok(lab.includes("id:'" + id + "'"), "missing on-screen cartridge " + id);
+  }
+  assert.ok(lab.includes("row*3+col"));
+  assert.ok(lab.includes('data-cart="office"'));
+  assert.ok(lab.includes("'Pie Office'"));
+  assert.ok(lab.includes("office:'../pie-office.html'"));
 });
 
 test("Pie Office provides local documents, autosave, tasks, notes and export", () => {

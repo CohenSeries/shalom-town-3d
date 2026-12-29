@@ -11,7 +11,7 @@ The Device Lab is a separate, safe-to-test interactive 3D prototype. It includes
 - Dual display mode (two independent workspaces).
 - Unified display mode (one continuous workspace spanning both panels).
 - Focus mode, hinge-angle control, orbit/zoom, and landscape/portrait/tabletop presentation.
-- Local cartridge loading for Cohen Laban Universe, Cohen Series, Cluster Dual, Bible Library, Ren Hebrew Academy, Theater, Storehouse, Alef–Bet, and Hebrew Grammar.
+- Local cartridge loading for all 11 registered experiences, including dedicated Cohen Laban Universe and Cohen Series hubs, Alef–Bet Journey, and Hebrew Grammar Journey.
 
 The embedded cartridge workspace and cartridge actions in the Device Lab are a local prototype only. They do not imply accounts, cloud sync, purchases, physical cartridges, or a finished production service.
 
@@ -28,7 +28,7 @@ These are separate digital experiences/cartridges, not two chapters sharing one 
 
 ## Adventure-game implementation status
 
-The Device Lab is a 3D interactive model of the Pie Duo device, not a 3D adventure game. Shalom Town: Alef–Bet Journey and Hebrew Grammar Journey are separate playable learning prototypes. Gold Alone is currently a top-down 2D Canvas mechanics prototype. The historical Scholar RPG design entry is not proof of a current third-person game implementation. A true 3D adventure runtime with a player character, animated rig, third-person camera, collision, interactions, mission logic, and persistent progress remains a development target. See [the implementation status and acceptance gates](GAME_IMPLEMENTATION_STATUS.md).
+The Device Lab is a 3D interactive model of the Pie Duo device, not a 3D adventure game. Shalom Town: Alef–Bet Journey and Hebrew Grammar Journey are separate playable learning prototypes. Gold Alone is currently a top-down 3D Three.js/WebGL gameplay prototype with a 2D Canvas tactical-map overlay. The historical Scholar RPG design entry is not proof of a current third-person game implementation. A true 3D adventure runtime with a player character, animated rig, third-person camera, collision, interactions, mission logic, and persistent progress remains a development target. See [the implementation status and acceptance gates](GAME_IMPLEMENTATION_STATUS.md).
 
 [Open the existing Shalom Town 3D / Pie Duo application](https://cohenseries.github.io/shalom-town-3d/)
 
@@ -45,7 +45,7 @@ Motto: **Be a light. Be saved.**
 
 The Device Lab is the canonical interactive Pie Duo entry point. Its Pie OS cartridge shelf supports up to 12 simultaneously docked experiences in this browser prototype. Each inserted experience remains visible as a tab, can be selected independently, and has its own eject action. Ejecting first protrudes the selected tab; users can drag it back to the shelf or confirm removal. The removed experience remains available on the shelf for reinsertion, and its local progress is stored separately from the dock state.
 
-Learning content belongs to its cartridge; Pie OS supplies the launcher, display modes, navigation, and shared device shell. Alef–Bet, Hebrew Grammar, and Cluster Dual open inside the Pie OS application workspace rather than navigating away from Device Lab. Use **Pie OS Home** to close the running cartridge without ejecting it. Learning progress remains in each cartridge's own local storage; the dock inventory and active/display selections are stored separately. Other catalog entries without a dedicated playable app currently open a clearly labelled prototype placeholder rather than claiming a finished experience.
+Learning content belongs to its cartridge; Pie OS supplies the launcher, display modes, navigation, and shared device shell. Alef–Bet, Hebrew Grammar, and Cluster Dual open inside the Pie OS application workspace rather than navigating away from Device Lab. Use **Pie OS Home** to close the running cartridge without ejecting it. Learning progress remains in each cartridge's own local storage; the dock inventory and active/display selections are stored separately. The shelf exposes all 11 registered experiences. Universe and Cohen Series now open dedicated hubs; the Alef–Bet, Grammar, Cluster Dual, Bible Library, Gold Alone and Pie Office entries have their own launch routes. Ren Hebrew Academy, Theater and Storehouse remain clearly labelled prototype placeholders until their dedicated experiences are built.
 
 Cluster Dual now includes a holographic dimensional card arena, live player/rival card display, three rival challenge levels (Story, Strategist, Master), and a local two-player pass-and-play mode. In local mode each player receives a fresh four-card hand from the shared 88-card pool without same-round duplicate cards; Player 1's choice stays concealed until Player 2 chooses, Alef Trump/Reset rules apply symmetrically, and scores are tracked separately. Its round resolver has explicit tests for Alef/Tav cancellation, Alef Trump/Reset, Tav Final Gate, facet precedence, and number tie-breaks. The 3D treatment is a browser UI effect; it is not a claim of a finished console-grade game engine or online multiplayer.
 
