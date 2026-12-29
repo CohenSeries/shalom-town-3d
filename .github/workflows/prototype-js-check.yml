@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: 22
       - name: Test Pie Duo two-panel and unified display architecture
-        run: node --test tests/pie-duo-display-architecture.test.mjs tests/pie-duo-consistency.test.mjs tests/pie-duo-cartridge-registry.test.mjs tests/cluster-dual-quality.test.mjs tests/pie-office-integration.test.mjs
+        run: node --test tests/pie-duo-display-architecture.test.mjs tests/pie-duo-3d-adventure.test.mjs tests/pie-duo-consistency.test.mjs tests/pie-duo-cartridge-registry.test.mjs tests/cluster-dual-quality.test.mjs tests/pie-office-integration.test.mjs
       - name: Check Cohen Series canon and Pie Duo architecture copy
         run: python3 qa/check-canon.py
       - name: Validate all 66 Bible books and 12 compressed volumes
