@@ -20,3 +20,8 @@ test("Gold Alone includes upgraded authored 3D art and lighting", async () => {
  const game = await read("gold-alone-campaign.html");
  for (const phrase of ["new THREE.CapsuleGeometry", "function buildPlayer()", "function buildEnemy(", "const beacon=new THREE.PointLight", "mapSize.set(2048,2048)", "player.userData.cape.rotation.z"]) assert.ok(game.includes(phrase), "missing visual upgrade: " + phrase);
 });
+
+test("Gold Alone includes an optional 3D hoverboard ride mode", async () => {
+ const game = await read("gold-alone-campaign.html");
+ for (const phrase of ["id=\"hoverboard\"", "new THREE.BoxGeometry(.72,.12,1.18)", "function toggleHoverboard()", "keys.has('Shift')?11.2:8.2", "if(k==='h')toggleHoverboard()"]) assert.ok(game.includes(phrase), "missing hoverboard feature: " + phrase);
+});
