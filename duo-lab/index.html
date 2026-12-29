@@ -148,7 +148,7 @@ input:focus-visible, select:focus-visible {
 <main class="layout">
 <section class="stage">
 <div class="stagehead"><div><div class="eyebrow">01 / Device studio</div><div style="font-size:12px;color:#e4ecec;margin-top:3px">Crystal shell · gold hinge · live Pie OS</div></div><div class="anglepill" id="angleLabel">OPEN · 165°</div></div>
-<div class="viewport"><canvas id="device" aria-label="Interactive 3D model of the foldable Pie Duo device"></canvas></div>
+<div class="viewport"><canvas id="device" tabindex="0" role="application" aria-label="Interactive 3D model of the foldable Pie Duo device" aria-describedby="statusText" aria-keyshortcuts="Enter ArrowLeft ArrowRight Escape Home"></canvas></div>
 <div class="stagefoot"><div class="hint">Drag to orbit · scroll or pinch to zoom · change hinge angle below</div><div class="mini-actions"><button class="iconbtn" id="resetView">Reset view</button><button class="iconbtn" id="autoSpin">Auto orbit: off</button></div></div>
 </section>
 <aside class="side">
@@ -322,6 +322,21 @@ function loadCart(id){if(!Object.prototype.hasOwnProperty.call(cartridges,id))re
  function cancelScreenGesture(event){activePointers.delete(event.pointerId);screenGesture=null;if(activePointers.size===0)controls.enabled=true;}
  canvas.addEventListener('pointercancel',cancelScreenGesture,{passive:true});
  canvas.addEventListener('lostpointercapture',cancelScreenGesture,{passive:true});
+canvas.addEventListener('keydown',event=>{
+  if(event.altKey||event.ctrlKey||event.metaKey)return;
+  if(event.key==='Enter'){
+    event.preventDefault();
+    if(!state.appOpen)openActiveApp();
+    return;
+  }
+  if(event.key==='Escape'||event.key==='Home'){
+    if(state.appOpen){event.preventDefault();closeActiveApp();renderCartridgeState('Returned to Pie OS Home using the keyboard.');}
+    return;
+  }
+  if(event.key==='ArrowRight'||event.key==='ArrowLeft'){
+    if(state.loaded.size>1){event.preventDefault();stepLoadedCartridge(event.key==='ArrowRight'?1:-1);}
+  }
+});
 
 document.getElementById('hinge').addEventListener('input',e=>setAngle(e.target.value));
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
