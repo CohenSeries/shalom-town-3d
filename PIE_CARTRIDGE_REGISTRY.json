@@ -102,6 +102,14 @@
       "launchStatus": "integrated-route",
       "route": "../gold-alone.html",
       "progressKey": "gold-alone-local-progress-v1"
+    },
+    {
+      "id": "office",
+      "name": "Pie Office",
+      "category": "productivity",
+      "launchStatus": "integrated-route",
+      "route": "../pie-office.html",
+      "progressKey": "pie-office-local-v1"
     }
   ],
   "planned": [
