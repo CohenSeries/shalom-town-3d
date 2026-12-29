@@ -35,9 +35,9 @@
       "id": "series",
       "name": "Cohen Series",
       "category": "learning",
-      "launchStatus": "shell-placeholder",
-      "route": null,
-      "progressKey": null
+      "launchStatus": "integrated-route",
+      "route": "../cohen-series.html",
+      "progressKey": "cohen-series-letter-progress-v1"
     },
     {
       "id": "cluster",
