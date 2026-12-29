@@ -72,3 +72,32 @@ test("Focus mode keeps the companion panel on Pie OS Home while the selected pan
   assert.match(deviceLab, /state\.appOpen&&\(state\.mode!=='focus'\|\|!left\)/);
   assert.match(deviceLab, /if\(state\.mode==='focus'&&!left\)/);
 });
+
+
+test("Cartridge applications render as live CSS3D surfaces on the two physical displays", () => {
+  assert.match(deviceLab, /CSS3DObject,CSS3DRenderer/);
+  assert.match(deviceLab, /const cssRenderer=new CSS3DRenderer\(\)/);
+  assert.match(deviceLab, /const liveScreens=\{\}/);
+  assert.match(deviceLab, /const live=makeLiveSurface\(side\)/);
+  assert.match(deviceLab, /new CSS3DObject\(live\.root\)/);
+  assert.match(deviceLab, /const unifiedLive=makeLiveSurface\('unified',1867\)/);
+  assert.match(deviceLab, /function syncLiveDisplayMode\(\)/);
+  assert.match(deviceLab, /cssRenderer\.render\(scene,camera\)/);
+  assert.match(deviceLab, /surface\.frame\.src=target\.href/);
+  assert.match(deviceLab, /Live app surface/);
+});
+
+test("Unified mode uses one continuous live surface and keeps the hinge flat", () => {
+  assert.match(deviceLab, /unifiedObject\.position\.set\(0,0,\.205\)/);
+  assert.match(deviceLab, /unifiedObject\.scale\.set\(7\.58\/1867,2\.28\/600,1\)/);
+  assert.match(deviceLab, /state\.angleBeforeUnified=state\.angle;setAngle\(180\)/);
+  assert.match(deviceLab, /document\.getElementById\('hinge'\)\.disabled=m==='unified'/);
+  assert.match(deviceLab, /if\(state\.appOpen\)openActiveApp\(\)/);
+});
+
+test("Live display Home control closes the running app without ejecting its cartridge", () => {
+  assert.match(deviceLab, /home\.textContent='⌂ Pie OS Home'/);
+  assert.match(deviceLab, /home\.addEventListener\('click'/);
+  assert.match(deviceLab, /closeActiveApp\(\);renderCartridgeState\('Returned to Pie OS Home/);
+  assert.match(deviceLab, /state\.loaded\.delete\(id\)/);
+});
