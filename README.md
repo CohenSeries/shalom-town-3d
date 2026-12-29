@@ -6,7 +6,7 @@ Pie Duo is the parent digital platform. Pie OS lives inside it. Cohen Laban Univ
 
 **[Open the Pie Duo 3D Device Lab](https://cohenseries.github.io/shalom-town-3d/duo-lab/)**
 
-The Device Lab is a separate, safe-to-test interactive 3D prototype. It includes:
+The Device Lab is a 3D interactive model of the Pie Duo device, not a 3D adventure game. It is a separate, safe-to-test interactive 3D prototype. It includes:
 - A foldable two-panel Pie Duo model with a gold hinge and translucent color finishes.
 - Dual display mode (two independent workspaces).
 - Unified display mode (one continuous workspace spanning both panels).
