@@ -29,6 +29,8 @@ test('audio engine supports pause, resume, bus levels and graceful browser fallb
   assert.match(audio, /Number\.isFinite\(numeric\)/);
   assert.match(audio, /if \(!state\.enabled \|\| state\.paused\) return/);
   assert.match(audio, /if \(state\.paused\) return false/);
+  assert.match(audio, /if \(!text \|\| state\.paused\) return/);
+  assert.match(audio, /sfxTimers=\[\]/);
   assert.match(audio, /AudioContext \|\| window\.webkitAudioContext/);
   assert.match(audio, /speechSynthesis/);
 });
