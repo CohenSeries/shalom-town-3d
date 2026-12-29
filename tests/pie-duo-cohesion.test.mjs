@@ -56,3 +56,12 @@ test("the 3D Pie Duo model remains exactly two panels", () => {
   assert.match(lab, /data-mode="dual"/);
   assert.match(lab, /data-mode="unified"/);
 });
+test("Pie OS Home uses the canonical registry and eject keeps the featured cartridge valid", async () => {
+  const lab = await read("duo-lab/index.html");
+  assert.match(lab, /fetch\('\.\.\/PIE_CARTRIDGE_REGISTRY\.json'/);
+  assert.match(lab, /registry\.available/);
+  assert.match(lab, /screenCartridgeTiles\.splice/);
+  assert.match(lab, /for\(const tile of screenCartridgeTiles\)/);
+  assert.match(lab, /if\(state\.featured===id\)state\.featured=\[\.\.\.state\.loaded\]\[0\]\|\|null/);
+  assert.doesNotMatch(lab, /if\(state\.featured===id\)state\.display=/);
+});
