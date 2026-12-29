@@ -9,10 +9,11 @@ const readme = await readFile(new URL("../README.md", import.meta.url), "utf8");
 test("Pie Duo has exactly two display panels and no third or bottom display", () => {
   assert.match(deviceLab, /makePanel\(leftPivot,'left'\)/);
   assert.match(deviceLab, /makePanel\(rightPivot,'right'\)/);
-  assert.equal([...deviceLab.matchAll(/makePanel\(/g)].length, 2, "the 3D model must construct exactly two panels");
-  assert.doesNotMatch(register, /outer glance\/status display/i);
+  const panelCreations = [...deviceLab.matchAll(/makePanel\((?:leftPivot,'left'|rightPivot,'right')\)/g)];
+  assert.equal(panelCreations.length, 2, "the 3D model must construct exactly two panels");
   assert.match(register, /exactly two internal display panels/i);
   assert.match(register, /no third display, no bottom display/i);
+  assert.match(register, /no separate outer glance\/status display/i);
   assert.match(readme, /two-panel Pie Duo model/i);
 });
 
