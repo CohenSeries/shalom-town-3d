@@ -1,7 +1,7 @@
 # GOLD ALONE — Pie Duo Game Cartridge
 
-**Status:** Original concept + playable browser 2D Canvas mechanics prototype (prototype 0.2).  
-**Not yet:** Unreal Engine production, final 3D assets, cinematic voice acting, console release, or production QA.
+**Status:** Original concept + playable browser top-down 3D Three.js/WebGL gameplay prototype (prototype 0.3). The companion tactical map is a 2D Canvas overlay.  
+**Not yet:** Unreal Engine production, final 3D character assets, cinematic voice acting, third-person adventure, console release, or production QA.
 
 ## High concept
 
@@ -19,17 +19,20 @@ The inspiration is the broad genre feeling of clever home-defense slapstick, war
 4. **Player authorship:** multiple gadget orders and room routes; score rewards timing, creativity, combo chains, and protecting the Core.
 5. **Premium craft:** consistent character identity, stable camera, readable animation, synchronized sound, accessible controls, and predictable performance.
 
-## Playable vertical slice 0.1
+## Playable vertical slice 0.3
 
-The current browser cartridge at `gold-alone.html` is a top-down 2D Canvas mechanics proof, not a 3D game:
+The current browser cartridge at `gold-alone.html` is a top-down 3D gameplay prototype, not a complete third-person adventure:
+- Three.js/WebGL scene, perspective camera, lighting, 3D arena and game actors.
+- A separate second-display tactical map drawn with the browser 2D Canvas API.
+- Functional Pie Duo dual-display and unified-wide presentation controls.
 - Start screen and mission briefing.
 - Keyboard and touch movement.
 - Three gadget stations: Foam Burst, Holo-Decoy, and Glitter Slide.
 - Two AI raiders with pursuit and vault-seeking behavior.
 - Core integrity, countdown, gadget count, style score, combo chain, pause, replay, and sound toggle.
 - Responsive layout for phone and desktop.
-- The current renderer is the browser 2D Canvas API. Third-person 3D environments, rigged characters, 3D collision, 3D camera, and cinematic 3D animation are future production work.
 - Local simulation only; no account, cloud save, multiplayer, or Unreal assets are claimed.
+- This is not yet a third-person adventure: a rigged player character, third-person camera, character animation pipeline, authored environment exploration, and cinematic mission runtime remain future work.
 
 ## Full game structure
 
@@ -76,10 +79,9 @@ The production target is a third-person 3D game built with Unreal Engine 5-class
 - Audio uses a single managed mix graph with explicit bus routing and voice priority. No duplicate music loops after scene transitions.
 - Dialogue cues carry character, line ID, start marker, end marker, subtitle text, and localized asset reference. Lip-sync curves are aligned to the same cue.
 - If streaming or frame stalls cause a cue to miss its sync window, reschedule from the master clock or fail gracefully; never let dialogue continue over the wrong shot.
-- Automated checks compare cue start/end against animation and subtitle markers; manual review checks perceived sync on target devices.
 - Music and ambience duck under dialogue; accessibility includes subtitles, captioned sound cues, independent mix levels, and mute controls.
 
-## Technical performance and QA gates
+### Technical performance and QA gates
 
 - Target 60 fps on agreed high-end target hardware, with scalable presets and stable frame pacing; define lower-tier targets separately before optimization.
 - Test at 30/60/120 fps and variable frame times; gameplay movement must remain consistent.
