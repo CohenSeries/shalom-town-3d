@@ -105,3 +105,9 @@ test("Live display Home control closes the running app without ejecting its cart
   assert.match(deviceLab, /closeActiveApp\(\);renderCartridgeState\('Returned to Pie OS Home/);
   assert.match(deviceLab, /state\.loaded\.delete\(id\)/);
 });
+
+
+test("Cohen Series remains distinct from its Alef-Bet Journey cartridge route", () => {
+  assert.doesNotMatch(deviceLab, /const routes=\{[^}]*series:'\.\.\/shalom-town-alef-bet\.html'/);
+  assert.match(deviceLab, /alefbet:'\.\.\/shalom-town-alef-bet\.html'/);
+});
