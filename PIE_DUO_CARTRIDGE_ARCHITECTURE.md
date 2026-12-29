@@ -15,7 +15,7 @@ Cohen Laban Universe is one Pie Experience inside Pie OS. It is not the parent p
 
 `PIE_CARTRIDGE_REGISTRY.json` is the canonical list of cartridge identifiers, categories, routes, progress-key declarations, and implementation status. Do not add a cartridge only to a screen label: register it first, then implement its launch target and persistence behavior.
 
-The Device Lab currently enforces **12 simultaneously docked experiences** in its local browser prototype. This is a software limit, not a physical slot count or a manufacturing specification. The physical design remains expandable and must not be constrained by this prototype value.
+The Device Lab currently enforces **12 simultaneously docked experiences** in its local browser prototype. This is a software limit, not a physical slot count or a manufacturing specification. The physical design remains expandable and must not be constrained by this prototype value. The cartridge shelf and the on-device Pie OS Home screens in Dual and Unified modes must expose the same 11 available registry entries, in the same order, from one shared screen-tile list. Touch hit targets must use that same list and the same row/column geometry; a tile that looks tappable must launch its matching cartridge.
 
 ## Separate state domains
 
