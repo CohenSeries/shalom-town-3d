@@ -50,3 +50,19 @@ test("Game status document preserves platform hierarchy and Cohen Series canon",
     "exactly two internal displays",
   ]) assert.ok(status.includes(phrase), "missing canonical statement: " + phrase);
 });
+
+test("Shalom Town learning cartridges stop cleanly at their final mission", async () => {
+  const alefBet = await read("shalom-town-alef-bet.html");
+  const grammar = await read("shalom-town-hebrew-grammar.html");
+
+  // The final letter and final grammar mission are terminal states, not loops.
+  assert.match(alefBet, /index===21&&earned\.includes\(x\[0\]\)/);
+  assert.match(alefBet, /index===21\?"Journey complete"/);
+  assert.match(alefBet, /index===21\)return;index\+\+/);
+  assert.doesNotMatch(alefBet, /index=\(index\+1\)%22/);
+
+  assert.match(grammar, /current===5&&done\.includes\(5\)/);
+  assert.match(grammar, /current===5\?"Journey complete"/);
+  assert.match(grammar, /current===5\)return;current\+\+/);
+  assert.doesNotMatch(grammar, /current=\(current\+1\)%6/);
+});
