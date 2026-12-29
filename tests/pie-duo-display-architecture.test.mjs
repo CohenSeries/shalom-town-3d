@@ -82,3 +82,28 @@ test("Pie Duo device stage exposes keyboard-operable launch, navigation, and Hom
   assert.match(deviceLab, /event\.key==='Escape'\|\|event\.key==='Home'/);
   assert.match(deviceLab, /stepLoadedCartridge\(event\.key==='ArrowRight'\?1:-1\)/);
 });
+
+
+const gameRoom = await readFile(new URL("../pie-duo-room.html", import.meta.url), "utf8");
+
+test("The 3D game room keeps exactly two physical Pie Duo display leaves", () => {
+  assert.match(gameRoom, /const left=new THREE\.Group\(\),right=new THREE\.Group\(\)/);
+  assert.match(gameRoom, /device\.add\(left,right\)/);
+  assert.match(gameRoom, /makeDisplay\(left,'L'\);makeDisplay\(right,'R'\)/);
+  assert.doesNotMatch(gameRoom, /makeDisplay\([^)]*(?:bottom|third|lower)/i);
+  assert.match(gameRoom, /no lower\/third screen/i);
+});
+
+test("The 3D game room exposes independent dual-panel and unified-wide display modes", () => {
+  assert.match(gameRoom, /function setDisplayMode\(wide\)/);
+  assert.match(gameRoom, /leftScreenPlane\.visible=!wide;rightScreenPlane\.visible=!wide;wideScreenPlane\.visible=wide/);
+  assert.match(gameRoom, /id="displayMode"/);
+  assert.match(gameRoom, /DUAL DISPLAY/);
+  assert.match(gameRoom, /ONE CONTINUOUS PIE OS DISPLAY/);
+});
+
+test("The 3D game room exposes a user-controlled 90-degree device rotation", () => {
+  assert.match(gameRoom, /function setDeviceRotation\(turned\)/);
+  assert.match(gameRoom, /device\.rotation\.y=turned\?Math\.PI\/2:0/);
+  assert.match(gameRoom, /id="rotateDevice"/);
+});
