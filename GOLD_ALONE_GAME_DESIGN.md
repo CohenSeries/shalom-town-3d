@@ -1,6 +1,6 @@
 # GOLD ALONE — Pie Duo Game Cartridge
 
-**Status:** Original concept + playable browser top-down 3D Three.js/WebGL gameplay prototype (prototype 0.3); the tactical map is a separate 2D Canvas overlay.  
+**Status:** Playable browser-based third-person 3D campaign prototype (prototype 0.4) in `gold-alone-campaign.html`; three authored missions; Three.js/WebGL world and a separate tactical map on Pie Duo's second display.  
 **Not yet:** Unreal Engine production, final 3D assets, cinematic voice acting, console release, or production QA.
 
 ## High concept
@@ -19,17 +19,16 @@ The inspiration is the broad genre feeling of clever home-defense slapstick, war
 4. **Player authorship:** multiple gadget orders and room routes; score rewards timing, creativity, combo chains, and protecting the Core.
 5. **Premium craft:** consistent character identity, stable camera, readable animation, synchronized sound, accessible controls, and predictable performance.
 
-## Playable vertical slice 0.3
+## Playable campaign prototype 0.4
 
-The current browser cartridge at `gold-alone.html` is a top-down 3D gameplay prototype, not a completed third-person adventure:
-- Start screen and mission briefing.
-- Keyboard and touch movement.
-- Three gadget stations: Foam Burst, Holo-Decoy, and Glitter Slide.
-- Two AI raiders with pursuit and vault-seeking behavior.
-- Core integrity, countdown, gadget count, style score, combo chain, pause, replay, and sound toggle.
-- Responsive layout for phone and desktop.
-- Three.js/WebGL renders the 3D arena, actors, lighting and gameplay camera. A separate 2D Canvas tactical map is an overlay. A third-person player rig, third-person camera, authored 3D exploration, cinematic character animation and production-ready 3D collision remain future work.
-- Local simulation only; no account, cloud save, multiplayer, or Unreal assets are claimed.
+The Pie OS cartridge route opens `gold-alone-campaign.html`, a third-person 3D campaign prototype:
+- Three connected, authored missions: **The Last Light** (penthouse exploration and three power cells), **City Above** (skybridge relay activation under pursuit), and **The Golden Hour** (Core chamber shield puzzle and foreman encounter).
+- Third-person player character built from procedural 3D meshes, animated locomotion, camera-follow, pointer-drag orbit, and keyboard/touch movement.
+- Distinct environments with room-scale architecture, glass, lighting, snow particles, relay pylons, Core chamber landmarks and collectible objectives.
+- Enemy pursuit behavior; three non-lethal gadgets (Foam Burst, Holo-Decoy, Glitter Slide); objective gates, safe-room recovery, score, and campaign unlock persistence.
+- Pie Duo dual-display mode: the main display hosts the 3D world and the second display shows a live tactical map. Unified-wide mode expands the game view across the same two-display workspace.
+- Local browser progress only. No account, cloud sync, multiplayer, Unreal assets, final rigged character, production navmesh, or cinematic voice acting is claimed.
+- This is a playable campaign prototype, not yet a production-ready console game. Real-device performance, accessibility, collision/navigation polish, art direction review and external playtesting remain acceptance gates.
 
 ## Full game structure
 
