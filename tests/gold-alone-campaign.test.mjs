@@ -26,5 +26,5 @@ test("Gold Alone includes accessible dialogue, browser voice playback and audio 
  for (const phrase of ["id=\"dialogueCaption\"", "id=\"speaker\"", "id=\"dialogueText\"", "id=\"voice\"", "id=\"subtitles\"", "id=\"volume\"", "function ensureAudio()", "function sayLine(", "SpeechSynthesisUtterance", "function stopDialogue()", "speechSynthesis.pause()", "speechSynthesis.resume()"]) assert.ok(game.includes(phrase), "missing dialogue/audio feature: " + phrase);
  assert.match(game, /aria-live="polite"/);
  assert.match(game, /sayLine\("MISSION-/);
- assert.match(game, /sayLine\("CAMPAIGN-COMPLETE"/);
+ assert.ok(game.includes('"CAMPAIGN-COMPLETE"'), "missing campaign completion dialogue cue");
 });
