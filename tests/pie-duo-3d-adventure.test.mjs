@@ -54,3 +54,9 @@ test("The mission is registered, loadable, and launchable as a Pie OS cartridge"
   assert.match(deviceLab, /adventure:'\.\.\/adventure-lab\/'/);
   assert.match(deviceLab, /Shalom Town 3D Adventure/);
 });
+
+test("Reload restores collected glyphs and their individual UI indicators", () => {
+  assert.match(game, /p\.collected=true; p\.group\.visible=false/);
+  assert.match(game, /letter\.classList\.toggle\('found',state\.collected\.has\(id\)\)/);
+  assert.match(game, /countCopy\.textContent=String\(state\.collected\.size\)/);
+});
