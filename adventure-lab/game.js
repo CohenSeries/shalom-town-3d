@@ -144,11 +144,13 @@ function save() {
 function say(message, duration=2600) { messageEl.textContent=message; state.messageUntil=performance.now()+duration; }
 function updateHud() {
   glyphCountEl.textContent=String(state.collected.size);
+  const countCopy=document.querySelector('#glyph-count-copy'); if(countCopy) countCopy.textContent=String(state.collected.size);
+  for(const id of glyphs){const letter=document.querySelector('#letter-'+id);if(letter)letter.classList.toggle('found',state.collected.has(id));}
   objectiveEl.textContent=state.missionComplete?"Mission complete — Shalom Town is open.":state.gateOpen?"Return to the Crown Gate and interact.":"Gather the three Hebrew letters.";
   statusEl.textContent=state.missionComplete?"JOURNEY COMPLETE":state.gateOpen?"GATE UNLOCKED":"EXPLORATION";
 }
 loadSave();
-for (const p of pickups) if (state.collected.has(p.id)) p.group.visible=false;
+for (const p of pickups) if (state.collected.has(p.id)) { p.collected=true; p.group.visible=false; }
 if(state.gateOpen) gatePortal.material.opacity=.18;
 updateHud();
 
