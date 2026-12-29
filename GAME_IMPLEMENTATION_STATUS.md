@@ -8,7 +8,7 @@ Consistency branch: `fix/pie-duo-consistency-audit`
 
 The repository contains a working 3D visualization of the Pie Duo device and several interactive browser experiences. It does **not** currently provide verified evidence of a complete third-person 3D adventure game.
 
-Do not conflate the 3D device viewer with a 3D game world.
+Do not conflate the 3D device viewer with a 3D game world, or a top-down 3D prototype with a completed third-person adventure.
 
 ## Verified distinctions
 
@@ -17,15 +17,15 @@ Do not conflate the 3D device viewer with a 3D game world.
 | Pie Duo Device Lab | Three.js/WebGL interactive foldable-device visualization with exactly two display panels | Physical device, manufactured hardware, game engine |
 | Shalom Town: Alef–Bet Journey | Separate playable browser learning experience | Full third-person 3D adventure |
 | Shalom Town: Hebrew Grammar Journey | Separate six-mission browser learning experience | Full third-person 3D adventure |
-| Gold Alone | Top-down 2D Canvas mechanics prototype with touch/keyboard controls, gadgets, raider AI and local best score | 3D world, rigged characters, third-person camera, 3D collision, cinematic animation, console production |
+| Gold Alone | Top-down 3D Three.js/WebGL defense prototype, with a 2D Canvas tactical map, touch/keyboard controls, gadgets and raider AI | Third-person character rig, third-person camera, full 3D exploration, cinematic animation, console production |
 | Scholar RPG | Historical design specification in the architecture changelog | Current source implementation of the referenced RPG modules |
 
 ## Repository audit findings
 
 - `duo-lab/index.html` creates a Three.js renderer, camera, lights, model and interactive device controls. Its scene is the Pie Duo device model.
 - The current repository did not return the historical `src/game/rpg/state.ts`, `input.ts`, `camera.ts`, `world.ts`, or `hud.ts` paths when fetched on 2026-12-29. Code search did not locate an active third-person player runtime.
-- `gold-alone.html` explicitly obtains a 2D context with `canvas.getContext('2d')`. Its current mechanics are 2D even though the design document describes a future high-fidelity 3D production target.
-- The 3D game target is therefore a future milestone, not a completed or verified feature.
+- `gold-alone.html` uses Three.js/WebGL for its 3D arena and gameplay rendering. Its companion tactical map uses the browser 2D Canvas API. The current game is top-down, not a third-person adventure.
+- The third-person 3D game target is therefore a future milestone, not a completed or verified feature.
 
 ## Canonical product boundaries
 
