@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1b25">
+<title>Shalom Town · First 3D Mission | Pie Duo</title>
+<style>
+:root{color-scheme:dark;--ink:#f4f7f8;--muted:#b3c5c9;--gold:#d4af37;--glass:#102832d9;--line:#c2e0df33}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;background:#0b1b25;color:var(--ink)}
+body{min-height:100svh;background:radial-gradient(ellipse at 50% 0,#2a5962 0,#102a34 43%,#08151d 100%)}
+main{width:min(1440px,100%);margin:auto;padding:clamp(10px,2vw,24px)}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.brand{display:flex;align-items:center;gap:10px}.mark{width:38px;height:38px;border:1px solid #d4af37aa;border-radius:12px;display:grid;place-items:center;color:#f5d77d;background:#ffffff0b;font-size:20px}
+h1{font-size:clamp(15px,2vw,21px);letter-spacing:.1em;margin:0}.sub{font-size:10px;color:var(--muted);letter-spacing:.12em}
+.status{border:1px solid var(--line);border-radius:99px;padding:7px 11px;font-size:10px;letter-spacing:.08em;color:#cde7e3;background:#07182088}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:12px}
+.stage,.panel{border:1px solid var(--line);border-radius:20px;background:var(--glass);box-shadow:0 18px 55px #0005;overflow:hidden;backdrop-filter:blur(14px)}
+.stage{position:relative;min-height:540px}canvas{display:block;width:100%;height:min(70svh,760px);min-height:540px;touch-action:none;outline:none}
+.hud{position:absolute;inset:12px 12px auto;display:flex;justify-content:space-between;gap:8px;pointer-events:none}.chip{padding:8px 11px;border:1px solid #ffffff25;border-radius:12px;background:#071820c9;backdrop-filter:blur(10px);font-size:11px}.chip strong{color:#f1d782}
+.bottom{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:end;justify-content:space-between;gap:10px;pointer-events:none}.message{max-width:min(480px,65%);padding:10px 13px;border:1px solid #ffffff24;border-radius:13px;background:#071820d9;color:#e6f1ee;font-size:12px}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid #d7c16d66;background:#18343b;border-radius:12px;padding:11px 14px}button:focus-visible{outline:2px solid #f4d77d;outline-offset:3px}button:disabled{opacity:.55;cursor:default}
+#interact{pointer-events:auto;background:linear-gradient(135deg,#e7ca72,#b18a32);color:#172125;font-weight:750;min-width:120px}
+.panel{padding:16px;display:flex;flex-direction:column;gap:14px}.panel h2{font-size:11px;letter-spacing:.15em;color:#e8d18b;margin:0}.objective{font-size:13px;line-height:1.55;color:#e9f0ee}.counter{display:flex;align-items:center;justify-content:space-between;padding:12px;border:1px solid var(--line);border-radius:13px;background:#ffffff08}.counter strong{font-size:24px;color:#f1d782}.letters{display:flex;gap:8px}.letter{flex:1;text-align:center;border:1px solid var(--line);border-radius:11px;padding:10px 4px;font:28px/1.2 serif;color:#b8c7c8;background:#ffffff05}.letter.found{color:#f4d77d;border-color:#d4af3788;background:#d4af3719}
+.controls{font-size:11px;color:var(--muted);line-height:1.7}.controls b{color:#e8f1ef}.note{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:10px;color:#91a9af;line-height:1.6}
+#reset{font-size:11px;padding:9px 11px;background:#ffffff08;border-color:var(--line)}
+#joystick{display:none;position:absolute;left:16px;bottom:74px;width:104px;height:104px;border-radius:50%;border:1px solid #ffffff55;background:#07182077;touch-action:none;pointer-events:auto}
+#stick{position:absolute;left:50%;top:50%;width:42px;height:42px;margin:-21px;border-radius:50%;background:#d4af37bb;border:1px solid #fff8;box-shadow:0 4px 16px #0005;pointer-events:none}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.stage{min-height:440px}canvas{height:62svh;min-height:440px}.panel{display:grid;grid-template-columns:1fr 1fr}.note{grid-column:1/-1}.controls{grid-column:1/-1}}
+@media(max-width:560px){main{padding:9px}.stage{border-radius:15px;min-height:400px}canvas{height:62svh;min-height:400px}.panel{padding:13px;border-radius:15px}.bottom{bottom:10px;left:10px;right:10px}.message{font-size:10px;padding:9px;max-width:58%}#joystick{display:block}.hud{inset:9px 9px auto}.chip{font-size:9px;padding:7px 9px}#interact{min-width:104px;padding:12px 10px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><div class="mark">✦</div><div><h1>SHALOM TOWN</h1><div class="sub">COHEN SERIES · FIRST 3D MISSION · PIE DUO CARTRIDGE</div></div></div><div class="status" id="status">EXPLORATION</div></header>
+<div class="layout">
+<section class="stage" aria-label="Three-dimensional Shalom Town mission">
+<canvas id="world" aria-label="Explore Shalom Town in a three-dimensional environment"></canvas>
+<div class="hud"><div class="chip">MISSION 01 · <strong>THE THREE LETTERS</strong></div><div class="chip">HEBREW GLYPHS · <strong id="glyph-count">0</strong>/3</div></div>
+<div id="joystick" aria-label="Touch movement control"><div id="stick"></div></div>
+<div class="bottom"><div class="message" id="message" role="status" aria-live="polite">Explore the plaza. Find the glowing letters: Alef, Bet, and Gimel.</div><button id="interact" disabled>Explore</button></div>
+</section>
+<aside class="panel">
+<section><h2>YOUR OBJECTIVE</h2><p class="objective" id="objective">Gather the three Hebrew letters.</p></section>
+<section><h2>LETTER COLLECTION</h2><div class="counter"><span>Letters discovered</span><strong><span id="glyph-count-copy">0</span>/3</strong></div><div class="letters" aria-label="Collected Hebrew letters"><div class="letter" id="letter-א">א</div><div class="letter" id="letter-ב">ב</div><div class="letter" id="letter-ג">ג</div></div></section>
+<section><h2>CONTROLS</h2><div class="controls"><b>Keyboard</b> · WASD / arrow keys to move<br><b>Interact</b> · E or Space<br><b>Touch</b> · left movement pad + action button<br><b>Gamepad</b> · left stick + A button<br><b>Camera</b> · follows your character</div></section>
+<button id="reset">Reset mission progress</button>
+<div class="note">Prototype note: this is a real-time Three.js 3D gameplay slice with a geometric placeholder avatar, simple collision bounds, one companion, three collectibles, a gate objective and local save. A production character rig, authored animation, full collision/navigation, audio, and physical-device testing remain future work.</div>
+</aside>
+</div>
+</main>
+<script type="module" src="./game.js"></script>
+</body></html>

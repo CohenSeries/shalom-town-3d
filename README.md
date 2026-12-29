@@ -11,7 +11,7 @@ The Device Lab is a separate, safe-to-test interactive 3D prototype. It includes
 - Dual display mode (two independent workspaces).
 - Unified display mode (one continuous workspace spanning both panels).
 - Focus mode, hinge-angle control, orbit/zoom, and landscape/portrait/tabletop presentation.
-- Local cartridge loading for Cohen Laban Universe, Cohen Series, Cluster Dual, Bible Library, Ren Hebrew Academy, Theater, Storehouse, Alef–Bet, and Hebrew Grammar.
+- Local cartridge loading for Cohen Laban Universe, Cohen Series, Cluster Dual, Bible Library, Ren Hebrew Academy, Theater, Storehouse, Alef–Bet, Hebrew Grammar, and the first Shalom Town 3D Adventure mission.
 
 The embedded cartridge workspace and cartridge actions in the Device Lab are a local prototype only. They do not imply accounts, cloud sync, purchases, physical cartridges, or a finished production service.
 
@@ -24,11 +24,11 @@ Shalom Town is split into two independently playable learning cartridges, each w
 1. **[Shalom Town: Alef–Bet Journey](https://cohenseries.github.io/shalom-town-3d/shalom-town-alef-bet.html)** — a 22-letter recognition journey covering letter names, forms, sounds, traditional significance, and earned letter companions.
 2. **[Shalom Town: Hebrew Grammar Journey](https://cohenseries.github.io/shalom-town-3d/shalom-town-hebrew-grammar.html)** — a separate six-mission introduction to vocabulary, roots, prefixes, suffixes, verb forms, and sentence comprehension.
 
-These are separate digital experiences/cartridges, not two chapters sharing one save. Each has a distinct progress key and reset control. These are playable learning prototypes; they are not yet the full 3D action-adventure production.
+These are separate digital experiences/cartridges, not two chapters sharing one save. Each has a distinct progress key and reset control. The first 3D adventure slice is available at [Shalom Town 3D Adventure](https://cohenseries.github.io/shalom-town-3d/adventure-lab/) and can also be launched as a cartridge inside the Device Lab. It is an early playable mission, not yet a full production RPG.
 
 ## Adventure-game implementation status
 
-The Device Lab is a 3D interactive model of the Pie Duo device, not a 3D adventure game. Shalom Town: Alef–Bet Journey and Hebrew Grammar Journey are separate playable learning prototypes. Gold Alone is currently a top-down 2D Canvas mechanics prototype. The historical Scholar RPG design entry is not proof of a current third-person game implementation. A true 3D adventure runtime with a player character, animated rig, third-person camera, collision, interactions, mission logic, and persistent progress remains a development target. See [the implementation status and acceptance gates](GAME_IMPLEMENTATION_STATUS.md).
+The Device Lab is a 3D interactive model of the Pie Duo device, not the 3D adventure game. A first Three.js third-person mission slice now exists as a separate Shalom Town cartridge, with a geometric player, follow camera, touch/keyboard/gamepad movement, companion follow, three Hebrew-letter pickups, a Crown Gate objective, and browser-local save. The production character rig, robust collision/navigation, richer NPC behavior, environmental puzzle, and real-device acceptance remain future work. Gold Alone is currently a top-down 2D Canvas mechanics prototype. See [the implementation status and acceptance gates](GAME_IMPLEMENTATION_STATUS.md).
 
 [Open the existing Shalom Town 3D / Pie Duo application](https://cohenseries.github.io/shalom-town-3d/)
 
