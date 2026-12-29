@@ -62,7 +62,7 @@ let active=0,filter='ALL';
 const $=id=>document.getElementById(id);
 function save(){try{localStorage.setItem(key,JSON.stringify([...learned]));}catch{}}
 function tint(group){return (capsuleInfo.find(c=>c[0]===group)||capsuleInfo[0])[3];}
-function renderFilters(){const f=$('filters');f.replaceChildren();[['ALL','All letters'],...capsuleInfo.map(c=>[c[0],c[0]==='Tav'?'Tav Final Gate':c[0]==='C0'?'Alef Gate':c[0]+' · '+c[1]])].forEach(([id,label])=>{const b=document.createElement('button');b.className='filter'+(filter===id?' active':'');b.textContent=label;b.addEventListener('click',()=>{filter=id;render();});f.append(b);});}
+function renderFilters(){const f=$('filters');f.replaceChildren();[['ALL','All letters'],...capsuleInfo.map(c=>[c[0],c[0]==='Tav'?'Tav Final Gate':c[0]==='C0'?'Alef Gate':c[0]+' · '+c[1]])].forEach(([id,label])=>{const b=document.createElement('button');b.className='filter'+(filter===id?' active':'');b.textContent=label;b.addEventListener('click',()=>{filter=id;render();});f.append(b);});const p=document.createElement('span');p.className='progress';p.id='progress';f.append(p);}
 function renderCards(){const grid=$('letters');grid.replaceChildren();letters.forEach((l,i)=>{if(filter!=='ALL'&&l.g!==filter)return;const b=document.createElement('button');b.className='letter'+(learned.has(l.n)?' done':'');b.style.setProperty('--tint',tint(l.g));b.setAttribute('aria-pressed',String(i===active));b.setAttribute('aria-label',l.n+' '+l.m+' '+l.p);b.innerHTML='<div class="glyphs"><span class="modern" lang="he" dir="rtl">'+l.m+'</span><span class="paleo" lang="phnx">'+l.p+'</span></div><div class="name">'+l.n+'</div><div class="meta">'+l.g+' · '+l.gate+'</div>';b.addEventListener('click',()=>{active=i;renderDetail();renderCards();});grid.append(b);});}
 function renderDetail(){const l=letters[active];$('detailModern').textContent=l.m;$('detailPaleo').textContent=l.p;$('detailName').textContent=l.n;$('detailGate').textContent=l.g==='C0'?'C0 · ALEF GATE':l.g==='Tav'?'TAV · FINAL GATE':l.g+' · '+l.gate.toUpperCase();$('detailSound').textContent='Common transliteration: '+l.sound;$('detailDesc').textContent=l.desc||l.gate+'. This letter belongs to the '+l.g+' capsule in the Cohen Series sequence.';$('markLearned').textContent=learned.has(l.n)?'Mark not learned':'Mark learned';$('previous').disabled=active===0;$('next').disabled=active===letters.length-1;}
 function renderCapsules(){const c=$('capsules');c.replaceChildren();capsuleInfo.forEach(info=>{const el=document.createElement('div');el.className='capsule';el.style.setProperty('--tint',info[3]);const count=letters.filter(l=>l.g===info[0]).length;el.innerHTML='<b>'+info[0]+' · '+info[1]+'</b><span>'+info[2]+' · '+count+' letter'+(count===1?'':'s')+'</span>';c.append(el);});}
@@ -71,7 +71,7 @@ $('markLearned').addEventListener('click',()=>{const name=letters[active].n;if(l
 $('previous').addEventListener('click',()=>{active=Math.max(0,active-1);renderDetail();renderCards();});
 $('next').addEventListener('click',()=>{active=Math.min(letters.length-1,active+1);renderDetail();renderCards();});
 document.addEventListener('keydown',e=>{if(e.target.closest('button'))return;if(e.key==='ArrowRight'){active=Math.min(letters.length-1,active+1);renderDetail();renderCards();}if(e.key==='ArrowLeft'){active=Math.max(0,active-1);renderDetail();renderCards();}});
-const progress=document.createElement('span');progress.className='progress';progress.id='progress';$('filters').append(progress);render();
+render();
 </script>
 </body>
 </html>
