@@ -8,6 +8,15 @@ Base: `efc0f2852c25d1eba7f0ad563f2a9b66e024b389`
 
 The repository now contains a first playable browser-first Three.js 3D mission slice at `adventure-lab/`, registered as a Pie OS cartridge in the Device Lab. This is an early gameplay proof, not a complete third-person adventure production.
 
+## Canonical platform and Cohen Series rules
+
+- Pie Duo is the parent digital platform.
+- Pie OS is the operating environment inside Pie Duo.
+- Cohen Laban Universe and Cohen Series are experiences inside Pie OS.
+- Cohen Series contains 22 Hebrew letters, Alef Gate / C0, seven capsules C1–C7, and the separate Tav Final Gate.
+- Current motto: **Be a light. Be saved.**
+- Pie Duo has exactly two internal displays; the featured cartridge is not a third screen.
+
 ## Verified implementation in this branch
 
 | Component | Current implementation | Remaining work |
