@@ -9,7 +9,6 @@ test("Shalom Town mission is a real Three.js 3D runtime embedded as a Pie Duo ex
   assert.match(html, /id="world"/);
   assert.ok(game.includes("three@0.160.0"));
   assert.match(html, /\.\/game\.js/);
-  assert.match(html, /\.\/game\.js/);
   assert.match(game, /new THREE\.WebGLRenderer/);
   assert.match(game, /new THREE\.PerspectiveCamera/);
   assert.match(game, /renderer\.setAnimationLoop/);
