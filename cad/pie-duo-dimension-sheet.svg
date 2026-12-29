@@ -8,27 +8,27 @@
 <!-- front view -->
 <rect x="50" y="125" width="930" height="560" rx="18" class="panel"/>
 <text x="85" y="170" class="head">01 / FRONT ORTHOGRAPHIC — OPEN / DUAL DISPLAY</text>
-<rect x="180" y="230" width="330" height="380" rx="18" class="glass"/>
-<rect x="520" y="230" width="330" height="380" rx="18" class="glass"/>
-<rect x="205" y="260" width="280" height="320" rx="10" class="screen"/>
-<rect x="545" y="260" width="280" height="320" rx="10" class="screen"/>
-<rect x="510" y="220" width="20" height="400" rx="8" class="gold"/>
-<text x="345" y="415" class="txt" text-anchor="middle">LEFT DISPLAY</text>
-<text x="685" y="415" class="txt" text-anchor="middle">RIGHT DISPLAY</text>
-<text x="345" y="445" class="small" text-anchor="middle">Independent content</text>
-<text x="685" y="445" class="small" text-anchor="middle">Independent content</text>
+<rect x="230" y="230" width="264" height="380" rx="18" class="glass"/>
+<rect x="534" y="230" width="264" height="380" rx="18" class="glass"/>
+<rect x="242" y="260" width="240" height="320" rx="10" class="screen"/>
+<rect x="546" y="260" width="240" height="320" rx="10" class="screen"/>
+<rect x="494" y="220" width="40" height="400" rx="8" class="gold"/>
+<text x="362" y="415" class="txt" text-anchor="middle">LEFT DISPLAY</text>
+<text x="666" y="415" class="txt" text-anchor="middle">RIGHT DISPLAY</text>
+<text x="362" y="445" class="small" text-anchor="middle">Independent content</text>
+<text x="666" y="445" class="small" text-anchor="middle">Independent content</text>
 <!-- width dimension -->
-<path class="line" d="M180 205V190 M850 205V190 M180 195H850 M180 187l-8 8 8 8 M850 187l8 8-8 8"/>
-<text x="515" y="185" class="dim" text-anchor="middle">284 overall width</text>
+<path class="line" d="M230 205V190 M798 205V190 M230 195H798 M230 187l-8 8 8 8 M798 187l8 8-8 8"/>
+<text x="514" y="185" class="dim" text-anchor="middle">284 overall width</text>
 <!-- height dimension -->
-<path class="line" d="M145 230H125 M145 610H125 M132 230V610 M124 230l8 -8 8 8 M124 610l8 8 8 -8"/>
-<text x="112" y="420" class="dim" text-anchor="middle" transform="rotate(-90 112 420)">190 overall height</text>
+<path class="line" d="M205 230H185 M205 610H185 M192 230V610 M184 230l8 -8 8 8 M184 610l8 8 8 -8"/>
+<text x="170" y="420" class="dim" text-anchor="middle" transform="rotate(-90 112 420)">190 overall height</text>
 <text x="515" y="650" class="dim" text-anchor="middle">132 leaf · 20 hinge zone · 132 leaf</text>
 <!-- side view -->
 <rect x="1010" y="125" width="540" height="300" rx="18" class="panel"/>
 <text x="1045" y="170" class="head">02 / SIDE PROFILE</text>
-<rect x="1120" y="250" width="320" height="28" rx="8" class="glass"/>
-<rect x="1120" y="282" width="320" height="8" rx="4" class="gold"/>
+<rect x="1120" y="250" width="320" height="18" rx="6" class="glass"/>
+<rect x="1120" y="270" width="320" height="3" rx="2" class="gold"/>
 <path class="line" d="M1120 320V340 M1440 320V340 M1120 332H1440 M1120 324l-8 8 8 8 M1440 324l8 8-8 8"/>
 <text x="1280" y="365" class="dim" text-anchor="middle">9 leaf thickness (visual ref.)</text>
 <text x="1280" y="400" class="small" text-anchor="middle">Hinge projection shown schematically</text>
