@@ -44,6 +44,16 @@ test("Tav closes a non-Alef round and facet tier precedes number tie-break", () 
   assert.equal(scoreRound(card("ב", "Bet", 2, "Number"), card("ג", "Gimel", 3, "Number")).winner, -1);
 });
 
+test("Local two-player mode uses concealed pass-and-play turns and independent scores", () => {
+  assert.match(play, /value="local">2 players · Pass & play/);
+  assert.match(play, /function playLocalTurn\(card\)/);
+  assert.match(play, /function resolveLocalRound\(first,second\)/);
+  assert.match(play, /localScores=\{one:0,two:0\}/);
+  assert.match(play, /Player 1 selection is hidden/);
+  assert.match(play, /PASS DEVICE · PLAYER 2/);
+  assert.match(play, /Player 2 wins this round/);
+});
+
 test("Game presentation includes dimensional cards, strategic rival levels, and reduced-motion support", () => {
   assert.match(play, /duel-showcase/);
   assert.match(play, /transform:rotateY\(13deg\)/);
