@@ -34,6 +34,8 @@ test("Alef Trump and Reset have distinct, testable outcomes", () => {
     ["Glyph", "Meaning", "Pictograph", "Number"], "reset"
   );
   assert.equal(reset(card("א", "Alef", 1), card("ב", "Bet", 2)).winner, 0);
+  assert.equal(reset(card("ב", "Bet", 2), card("א", "Alef", 1)).winner, 0);
+  assert.equal(scoreRound(card("ב", "Bet", 2), card("א", "Alef", 1)).winner, -1);
 });
 
 test("Tav closes a non-Alef round and facet tier precedes number tie-break", () => {
@@ -49,6 +51,8 @@ test("Local two-player mode uses concealed pass-and-play turns and independent s
   assert.match(play, /function playLocalTurn\(card\)/);
   assert.match(play, /function resolveLocalRound\(first,second\)/);
   assert.match(play, /localScores=\{one:0,two:0\}/);
+  assert.match(play, /deck\.filter\(c=>!localFirstHandIds\.includes\(c\.id\)\)/);
+  assert.match(play, /localFirstHandIds=hand\.map\(c=>c\.id\)/);
   assert.match(play, /Player 1 selection is hidden/);
   assert.match(play, /PASS DEVICE · PLAYER 2/);
   assert.match(play, /Player 2 wins this round/);
