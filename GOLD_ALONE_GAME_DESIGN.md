@@ -26,9 +26,18 @@ The Pie OS cartridge route opens `gold-alone-campaign.html`, a third-person 3D c
 - Third-person player character built from procedural 3D meshes, animated locomotion, camera-follow, pointer-drag orbit, and keyboard/touch movement.
 - Distinct environments with room-scale architecture, glass, lighting, snow particles, relay pylons, Core chamber landmarks and collectible objectives.
 - Enemy pursuit behavior; three non-lethal gadgets (Foam Burst, Holo-Decoy, Glitter Slide); objective gates, safe-room recovery, score, and campaign unlock persistence.
+- Optional hoverboard ride mode with a visible 3D board, hover animation, faster travel, and a Shift speed burst; toggle from the field-kit control or press H.
 - Pie Duo dual-display mode: the main display hosts the 3D world and the second display shows a live tactical map. Unified-wide mode expands the game view across the same two-display workspace.
 - Local browser progress only. No account, cloud sync, multiplayer, Unreal assets, final rigged character, production navmesh, or cinematic voice acting is claimed.
 - This is a playable campaign prototype, not yet a production-ready console game. Real-device performance, accessibility, collision/navigation polish, art direction review and external playtesting remain acceptance gates.
+
+## Experience direction: a world worth wandering
+
+Gold Alone should feel like stepping into a playful, cinematic holiday adventure—not simply entering a sequence of defense arenas. The signature tone is clever, mischievous, warm-hearted home-defense comedy: cozy rooms, surprising hiding places, improvised harmless pranks, expressive reactions, collectible inventions, and a story that grows beyond the home.
+
+The long-form RPG direction is a connected, free-roam Meridian City with the penthouse as a safe home base. Players can explore at their own pace, discover side missions and neighborhood characters, collect blueprints and keepsakes, customize gadgets, and return to the main story when ready. The hoverboard is a traversal option, not a mandatory vehicle; walking, jumping, and exploration remain fully playable. The current browser campaign implements the hoverboard toggle and speed burst, while a seamless open-city hub, side-quest system, character customization, and deeper narrative chapters remain future production work.
+
+Mission design should mix story beats with playful sandbox opportunities: scout a room, spot environmental clues, gather harmless prank components, choose a route, set up a clever distraction, and improvise when a plan goes hilariously wrong. The player should feel resourceful and adventurous, not trapped in a combat loop.
 
 ## Full game structure
 
