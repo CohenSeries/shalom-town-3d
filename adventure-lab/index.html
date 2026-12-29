@@ -50,7 +50,4 @@ button{font:inherit;color:inherit;cursor:pointer;border:1px solid #d7c16d66;back
 </div>
 </main>
 <script type="module" src="./game.js"></script>
-<script>
-const ids=["א","ב","ג"];const count=document.querySelector("#glyph-count");const copy=document.querySelector("#glyph-count-copy");const observer=new MutationObserver(()=>{copy.textContent=count.textContent;for(const id of ids){const el=document.getElementById("letter-"+id);if(el)el.classList.toggle("found",document.querySelector("#message").textContent.includes("Letter "+id+" collected")||Number(count.textContent)>=ids.indexOf(id)+1);}});observer.observe(count,{childList:true,characterData:true,subtree:true});observer.observe(document.querySelector("#message"),{childList:true,characterData:true,subtree:true});
-</script>
 </body></html>
