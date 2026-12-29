@@ -35,12 +35,6 @@ checks = {
         "Alef and Tav cancel each other out; this clash is a draw with no points",
     ],
 }
-registry = Path("PIE_CARTRIDGE_REGISTRY.json").read_text(encoding="utf-8")
-if '"id": "bible"' not in registry or '"route": "../#/pie/bible"' not in registry:
-    print("FAIL: PIE_CARTRIDGE_REGISTRY.json must register the Bible reader route")
-    failed = True
-else:
-    print("PASS: Bible reader route is registered in the cartridge registry")
 forbidden = {
     "about.html": ["23 letter levels", "23 letters"],
     "index.html": ["one Pie Duo cartridge slot", "23 levels Alef to Tav", "four simultaneous digital cartridges"],
@@ -48,6 +42,12 @@ forbidden = {
     "play.html": ["Number value decides ordinary rounds.", "Number value decides the round."],
 }
 failed = False
+registry = Path("PIE_CARTRIDGE_REGISTRY.json").read_text(encoding="utf-8")
+if '"id": "bible"' not in registry or '"route": "../#/pie/bible"' not in registry:
+    print("FAIL: PIE_CARTRIDGE_REGISTRY.json must register the Bible reader route")
+    failed = True
+else:
+    print("PASS: Bible reader route is registered in the cartridge registry")
 for filename, required in checks.items():
     content = Path(filename).read_text(encoding="utf-8")
     for phrase in required:
