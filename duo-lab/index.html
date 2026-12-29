@@ -182,9 +182,20 @@ if(!registryResponse.ok)throw new Error('Pie Duo cartridge registry unavailable;
 const cartridgeRegistry=await registryResponse.json();
 // Validate registry entries before exposing any cartridge to Pie OS.
 if(cartridgeRegistry?.schemaVersion!==1||!Array.isArray(cartridgeRegistry.available))throw new Error('Pie Duo cartridge registry has an unsupported schema.');
-const registryEntries=cartridgeRegistry.available.filter(entry=>entry&&typeof entry.id==='string'&&/^[a-z0-9-]+$/.test(entry.id)&&typeof entry.name==='string'&&['integrated-route','shell-placeholder'].includes(entry.launchStatus)&&
- (entry.route===null||(typeof entry.route==='string'&&entry.route.startsWith('../')&&!entry.route.startsWith('../../')&&!entry.route.includes('\\')&&!/^[a-z][a-z0-9+.-]*:/i.test(entry.route))));
-const cartridges=Object.fromEntries(registryEntries.map(entry=>[entry.id,{title:entry.name,desc:(entry.description||entry.category.replace(/-/g,' ')),url:entry.route,launchStatus:entry.launchStatus,progressKey:entry.progressKey||null}]));
+const registryEntries=cartridgeRegistry.available;
+const registryIds=new Set();
+for(const entry of registryEntries){
+ if(!entry||typeof entry.id!=='string'||!/^[a-z0-9-]+$/.test(entry.id)||registryIds.has(entry.id)||typeof entry.name!=='string'||!entry.name.trim()||typeof entry.category!=='string'||typeof entry.description!=='string'||!['integrated-route','shell-placeholder'].includes(entry.launchStatus))throw new Error('Pie Duo cartridge registry contains an invalid or duplicate entry.');
+ registryIds.add(entry.id);
+ if(entry.launchStatus==='integrated-route'&&typeof entry.route!=='string')throw new Error('Integrated cartridge '+entry.id+' is missing its route.');
+ if(entry.launchStatus==='shell-placeholder'&&entry.route!==null)throw new Error('Placeholder cartridge '+entry.id+' must not declare a launch route.');
+ if(entry.route!==null){
+  if(!entry.route.startsWith('../')||entry.route.startsWith('../../')||entry.route.includes('\\\\'))throw new Error('Cartridge '+entry.id+' has an unsafe route.');
+  const target=new URL(entry.route,document.baseURI),appRoot=new URL('../',document.baseURI);
+  if(target.origin!==location.origin||!target.pathname.startsWith(appRoot.pathname))throw new Error('Cartridge '+entry.id+' route escapes the Pie Duo application origin.');
+ }
+}
+const cartridges=Object.fromEntries(registryEntries.map(entry=>[entry.id,{title:entry.name,desc:entry.description,url:entry.route,launchStatus:entry.launchStatus,progressKey:entry.progressKey||null}]));
 const canvas=document.getElementById('device');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
