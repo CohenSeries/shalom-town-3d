@@ -7,9 +7,9 @@ export function createPieDuoAudio({ getMasterTime = () => 0 } = {}) {
     enabled: true, subtitles: true, voice: true,
     volumes: { master: 0.82, music: 0.24, ambience: 0.20, sfx: 0.48, voice: 0.92 },
     context: null, buses: {}, active: false, paused: false,
-    musicNodes: [], ambienceNodes: [], queue: [], spoken: new Set(),
+    musicNodes: [], ambienceNodes: [], sfxTimers: [], queue: [], spoken: new Set(),
     currentVoice: null, currentPriority: -1, voiceDucking: false, lastCueTime: -1,
-    captionTimer: 0, controls: null
+    captionTimer: 0, captionElement: null, controls: null
   };
   const doc = document;
   const ensureGraph = () => {
@@ -27,15 +27,24 @@ export function createPieDuoAudio({ getMasterTime = () => 0 } = {}) {
   };
   const unlock = async () => {
     const ctx = ensureGraph();
+    if (state.paused) return false;
     if (ctx && ctx.state !== 'running') { try { await ctx.resume(); } catch {} }
     state.active = true;
     return !!ctx;
   };
   const setBusVolume = (name, value) => {
     if (!(name in state.volumes)) return;
-    state.volumes[name] = Math.max(0, Math.min(1, Number(value)));
-    if (name === 'master' && state.master) state.master.gain.setTargetAtTime(state.enabled ? state.volumes.master : 0, state.context.currentTime, .025);
-    else if (state.buses[name] && state.context) state.buses[name].gain.setTargetAtTime(name === 'music' && state.voiceDucking ? state.volumes.music * .24 : state.volumes[name], state.context.currentTime, .025);
+    const numeric = Number(value);
+    if (!Number.isFinite(numeric)) return;
+    state.volumes[name] = Math.max(0, Math.min(1, numeric));
+    if (name === 'master' && state.master) {
+      state.master.gain.setTargetAtTime(state.enabled ? state.volumes.master : 0, state.context.currentTime, .025);
+      if (state.currentVoice) state.currentVoice.volume = state.volumes.voice * state.volumes.master;
+    } else if (name === 'voice' && state.currentVoice) {
+      state.currentVoice.volume = state.volumes.voice * state.volumes.master;
+    } else if (state.buses[name] && state.context) {
+      state.buses[name].gain.setTargetAtTime(name === 'music' && state.voiceDucking ? state.volumes.music * .24 : state.volumes[name], state.context.currentTime, .025);
+    }
     const input = state.controls?.querySelector('[data-volume="'+name+'"]');
     if (input) input.value = String(state.volumes[name]);
   };
@@ -63,17 +72,28 @@ export function createPieDuoAudio({ getMasterTime = () => 0 } = {}) {
     el.innerHTML = '<span style="display:block;color:#f3c76c;font-size:10px;letter-spacing:.18em;margin-bottom:3px"></span><span></span>';
     el.children[0].textContent = speaker;
     el.children[1].textContent = text;
-    clearTimeout(state.captionTimer);
-    state.captionTimer = setTimeout(() => { if (el && !state.currentVoice) el.hidden = true; }, duration);
+    state.captionElement = el;
+    const scheduleHide = delay => {
+      clearTimeout(state.captionTimer);
+      state.captionTimer = setTimeout(() => {
+        if (state.currentVoice) { scheduleHide(300); return; }
+        if (state.captionElement === el) el.hidden = true;
+      }, delay);
+    };
+    scheduleHide(duration);
   };
   const stopVoice = () => {
     if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch {} }
     state.currentVoice = null; state.currentPriority = -1;
     state.voiceDucking = false;
     if (state.buses.music && state.context) state.buses.music.gain.setTargetAtTime(state.volumes.music, state.context.currentTime, .18);
+    if (state.captionElement) {
+      clearTimeout(state.captionTimer);
+      state.captionTimer = setTimeout(() => { if (!state.currentVoice && state.captionElement) state.captionElement.hidden = true; }, 300);
+    }
   };
   const say = ({ id, character = 'NARRATOR', text = '', locale = 'en-US', priority = 1, duration = 4200 } = {}) => {
-    if (!text) return;
+    if (!text || state.paused) return;
     const cueId = id || character + ':' + text;
     caption(text, character, duration);
     if (state.spoken.has(cueId) || !state.enabled || !state.voice || !('speechSynthesis' in window)) return;
@@ -85,6 +105,7 @@ export function createPieDuoAudio({ getMasterTime = () => 0 } = {}) {
     const voices = window.speechSynthesis.getVoices?.() || [];
     const voice = voices.find(v => v.lang.toLowerCase() === locale.toLowerCase()) || voices.find(v => v.lang.toLowerCase().startsWith(locale.slice(0,2).toLowerCase()));
     if (voice) utterance.voice = voice;
+    utterance.volume = state.volumes.voice * state.volumes.master;
     state.currentVoice = utterance; state.currentPriority = priority;
     state.voiceDucking = true;
     if (state.buses.music && state.context) state.buses.music.gain.setTargetAtTime(state.volumes.music * .24, state.context.currentTime, .12);
@@ -92,14 +113,18 @@ export function createPieDuoAudio({ getMasterTime = () => 0 } = {}) {
       if (state.currentVoice === utterance) {
         state.currentVoice = null; state.currentPriority = -1; state.voiceDucking = false;
         if (state.buses.music && state.context) state.buses.music.gain.setTargetAtTime(state.volumes.music, state.context.currentTime, .2);
+        if (state.captionElement) {
+          clearTimeout(state.captionTimer);
+          state.captionTimer = setTimeout(() => { if (!state.currentVoice && state.captionElement) state.captionElement.hidden = true; }, 700);
+        }
       }
     };
     try { window.speechSynthesis.speak(utterance); } catch { state.currentVoice = null; }
   };
   const playTone = (frequency = 440, duration = .12, bus = 'sfx', type = 'sine') => {
-    if (!state.enabled) return;
+    if (!state.enabled || state.paused) return;
     const ctx = ensureGraph(); if (!ctx) return;
-    if (ctx.state === 'suspended') ctx.resume().catch(()=>{});
+    if (ctx.state === 'suspended' && !state.paused) ctx.resume().catch(()=>{});
     const osc = ctx.createOscillator(), gain = ctx.createGain();
     osc.type = type; osc.frequency.setValueAtTime(Math.max(40,Math.min(2200,frequency)),ctx.currentTime);
     gain.gain.setValueAtTime(.0001,ctx.currentTime);
@@ -114,13 +139,14 @@ export function createPieDuoAudio({ getMasterTime = () => 0 } = {}) {
     complete: [[523,.12],[659,.12],[784,.24]], click: [[740,.045]]
   };
   const playSfx = name => {
+    if (!state.enabled || state.paused) return;
     const seq = patterns[name] || patterns.click;
-    seq.forEach(([f,d],i)=>setTimeout(()=>playTone(f,d),i*95));
+    seq.forEach(([f,d],i)=>{ const timer=setTimeout(()=>{state.sfxTimers=state.sfxTimers.filter(item=>item!==timer);playTone(f,d);},i*95);state.sfxTimers.push(timer); });
     const captions = {collect:'Sound cue: bright crystal chime',relay:'Sound cue: relay activation',gadget:'Sound cue: gadget deployment',warning:'Sound cue: pursuit warning',complete:'Sound cue: mission complete'};
     if (captions[name]) caption(captions[name],'SOUND DESCRIPTION',1500);
   };
   const startPad = (busName, freqs, volume, nodesKey) => {
-    if (!state.enabled || state[nodesKey].length) return;
+    if (!state.enabled || state.paused || state[nodesKey].length) return;
     const ctx = ensureGraph(); if (!ctx) return;
     for (const f of freqs) {
       const osc = ctx.createOscillator(), gain = ctx.createGain();
@@ -139,12 +165,12 @@ export function createPieDuoAudio({ getMasterTime = () => 0 } = {}) {
     if (state.paused || !Number.isFinite(masterTime)) return;
     while (state.queue.length && state.queue[0].start <= masterTime) {
       const cue = state.queue.shift();
-      if (cue.end && masterTime > cue.end) continue;
+      if (Number.isFinite(cue.end) && masterTime > cue.end) continue;
       say(cue);
     }
     state.lastCueTime = masterTime;
   };
-  const pause = () => { state.paused=true; stopVoice(); if(state.context?.state==='running')state.context.suspend().catch(()=>{}); };
+  const pause = () => { state.paused=true; for(const timer of state.sfxTimers)clearTimeout(timer); state.sfxTimers=[]; stopVoice(); if(state.context?.state==='running')state.context.suspend().catch(()=>{}); };
   const resume = async () => { state.paused=false; await unlock(); };
   const updateControlLabels = () => {
     if (!state.controls) return;

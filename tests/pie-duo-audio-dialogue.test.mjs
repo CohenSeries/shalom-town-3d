@@ -17,13 +17,20 @@ test('dialogue supports master-clock cues, priority and subtitle announcements',
   assert.match(audio, /aria-live/);
   assert.match(audio, /voiceDucking/);
   assert.match(audio, /volumes\.music \* \.24/);
+  assert.match(audio, /utterance\.volume = state\.volumes\.voice \* state\.volumes\.master/);
   assert.match(audio, /SpeechSynthesisUtterance/);
+  assert.match(audio, /scheduleHide\(300\)/);
 });
 
 test('audio engine supports pause, resume, bus levels and graceful browser fallbacks', () => {
   assert.match(audio, /const pause =/);
   assert.match(audio, /const resume =/);
   assert.match(audio, /setBusVolume/);
+  assert.match(audio, /Number\.isFinite\(numeric\)/);
+  assert.match(audio, /if \(!state\.enabled \|\| state\.paused\) return/);
+  assert.match(audio, /if \(state\.paused\) return false/);
+  assert.match(audio, /if \(!text \|\| state\.paused\) return/);
+  assert.match(audio, /sfxTimers=\[\]/);
   assert.match(audio, /AudioContext \|\| window\.webkitAudioContext/);
   assert.match(audio, /speechSynthesis/);
 });
