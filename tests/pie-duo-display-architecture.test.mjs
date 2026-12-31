@@ -66,7 +66,6 @@ test("Display mode and physical orientation are separate controls", () => {
   assert.match(deviceLab, /data-orient="portrait"/);
 });
 
-
 test("Focus mode keeps the companion panel on Pie OS Home while the selected panel runs the app", () => {
   assert.match(deviceLab, /Focus keeps the companion panel on Pie OS Home/);
   assert.match(deviceLab, /state\.appOpen&&\(state\.mode!=='focus'\|\|!left\)/);
@@ -83,13 +82,12 @@ test("Pie Duo device stage exposes keyboard-operable launch, navigation, and Hom
   assert.match(deviceLab, /stepLoadedCartridge\(event\.key==='ArrowRight'\?1:-1\)/);
 });
 
-
 test("The first Pie OS cartridge controls are real 3D meshes attached to both panel groups", async () => {
   const spatial = await readFile(new URL("../duo-lab/spatial-cartridge-controls.js", import.meta.url), "utf8");
   assert.match(deviceLab, /import \{createSpatialCartridgeControls\} from '\.\/spatial-cartridge-controls\.js'/);
   assert.match(deviceLab, /const spatialUI=createSpatialCartridgeControls\(THREE,g,side\)/);
   assert.match(deviceLab, /spatialButtonMeshes\.push\(\.\.\.spatialUI\.buttons\.map\(item=>item\.face\)\)/);
-  assert.match(deviceLab, /intersectObjects\(\[\.\.\.spatialButtonMeshes,\.\.\.interactiveScreens\],false\)/);
+  assert.match(deviceLab, /intersectObjects\(\[\.\.\.spatialWindowManager\.hitTargets,\.\.\.spatialButtonMeshes,\.\.\.interactiveScreens\],false\)/);
   assert.match(deviceLab, /if\(point\.cartridgeId\)\{openCartridgeFromScreen\(point\.cartridgeId\);return true;\}/);
   assert.match(spatial, /new THREE\.BoxGeometry\(0\.72, 0\.27, 0\.055\)/);
   assert.match(spatial, /new THREE\.MeshPhysicalMaterial/);
@@ -97,8 +95,23 @@ test("The first Pie OS cartridge controls are real 3D meshes attached to both pa
   assert.match(spatial, /function setActive\(activeId, loadedIds = \[\]\)/);
   assert.equal((spatial.match(/id: '(?:universe|series|bible|cluster)'/g) || []).length, 4);
   assert.match(spatial, /function makeRaisedLabel\(THREE, text, material\)/);
-  assert.match(spatial, /new THREE\\.BoxGeometry\\(cell, cell, 0\\.012\\)/);
+  assert.match(spatial, /new THREE\.BoxGeometry\(cell, cell, 0\.012\)/);
   assert.match(spatial, /accessibleLabel/);
   assert.match(spatial, /label: 'SERIES'/);
   assert.match(spatial, /label: 'BIBLE'/);
+});
+
+
+test("Pie OS apps create real spatial windows on the existing two displays", () => {
+  assert.match(deviceLab, /import \{createSpatialWindowManager\} from '\.\/spatial-window-manager\.js'/);
+  assert.match(deviceLab, /createSpatialWindowManager\(THREE,panels\)/);
+  assert.match(deviceLab, /const spatialWindowManager=createSpatialWindowManager\(THREE,panels\)/);
+  assert.match(deviceLab, /function syncSpatialAppWindow\(\)/);
+  assert.match(deviceLab, /spatialWindowManager\.span\(id,state\.mode==='unified'\)/);
+  assert.match(deviceLab, /state\.appOpen=true;syncSpatialAppWindow\(\)/);
+  assert.match(deviceLab, /spatialWindowManager\.close\(activeSpatialWindowId\)/);
+  assert.match(deviceLab, /\.\.\.spatialWindowManager\.hitTargets/);
+  assert.match(deviceLab, /point\.windowAction==='close'/);
+  assert.match(deviceLab, /point\.windowAction==='focus'/);
+  assert.match(deviceLab, /makePanel\(leftPivot,'left'\);makePanel\(rightPivot,'right'\)/);
 });
