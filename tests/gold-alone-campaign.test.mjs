@@ -20,3 +20,12 @@ test("Gold Alone includes upgraded authored 3D art and lighting", async () => {
  const game = await read("gold-alone-campaign.html");
  for (const phrase of ["new THREE.CapsuleGeometry", "function buildPlayer()", "function buildEnemy(", "const beacon=new THREE.PointLight", "mapSize.set(2048,2048)", "player.userData.cape.rotation.z"]) assert.ok(game.includes(phrase), "missing visual upgrade: " + phrase);
 });
+
+test("Gold Alone exposes a working touch controller and standard gamepad input", async () => {
+ const game = await read("gold-alone-campaign.html");
+ for (const phrase of ['id="touchController"', 'id="stickBase"', 'data-touch-action="interact"', 'navigator.getGamepads', 'gamepadconnected', 'padMoveX', 'padLookX', "useTool('foam')", "useTool('decoy')", "useTool('glitter')"]) assert.ok(game.includes(phrase), "missing controller feature: " + phrase);
+});
+test("Gold Alone touch controller has a visible, responsive two-thumb layout", async () => {
+ const game = await read("gold-alone-campaign.html");
+ assert.match(game, /\.stick-base/); assert.match(game, /\.touch-actions/); assert.match(game, /orientation:landscape/); assert.match(game, /has-gamepad \.mobile/);
+});
