@@ -100,3 +100,18 @@ test("The first Pie OS cartridge controls are real 3D meshes attached to both pa
   assert.match(spatial, /label: 'SERIES'/);
   assert.match(spatial, /label: 'BIBLE'/);
 });
+
+
+test("Pie OS apps create real spatial windows on the existing two displays", () => {
+  assert.match(deviceLab, /import \{createSpatialWindowManager\} from '\.\/spatial-window-manager\.js'/);
+  assert.match(deviceLab, /createSpatialWindowManager\(THREE,panels\)/);
+  assert.match(deviceLab, /const spatialWindowManager=createSpatialWindowManager\(THREE,panels\)/);
+  assert.match(deviceLab, /function syncSpatialAppWindow\(\)/);
+  assert.match(deviceLab, /spatialWindowManager\.span\(id,state\.mode==='unified'\)/);
+  assert.match(deviceLab, /state\.appOpen=true;syncSpatialAppWindow\(\)/);
+  assert.match(deviceLab, /spatialWindowManager\.close\(activeSpatialWindowId\)/);
+  assert.match(deviceLab, /\.\.\.spatialWindowManager\.hitTargets/);
+  assert.match(deviceLab, /point\.windowAction==='close'/);
+  assert.match(deviceLab, /point\.windowAction==='focus'/);
+  assert.match(deviceLab, /makePanel\(leftPivot,'left'\);makePanel\(rightPivot,'right'\)/);
+});
