@@ -97,7 +97,7 @@ test("The first Pie OS cartridge controls are real 3D meshes attached to both pa
   assert.match(spatial, /function setActive\(activeId, loadedIds = \[\]\)/);
   assert.equal((spatial.match(/id: '(?:universe|series|bible|cluster)'/g) || []).length, 4);
   assert.match(spatial, /function makeRaisedLabel\(THREE, text, material\)/);
-  assert.match(spatial, /new THREE\\.BoxGeometry\\(cell, cell, 0\\.012\\)/);
+  assert.match(spatial, /new THREE\.BoxGeometry\(cell, cell, 0\.012\)/);
   assert.match(spatial, /accessibleLabel/);
   assert.match(spatial, /label: 'SERIES'/);
   assert.match(spatial, /label: 'BIBLE'/);
