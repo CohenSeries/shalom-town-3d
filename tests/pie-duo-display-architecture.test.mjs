@@ -87,7 +87,7 @@ test("The first Pie OS cartridge controls are real 3D meshes attached to both pa
   assert.match(deviceLab, /import \{createSpatialCartridgeControls\} from '\.\/spatial-cartridge-controls\.js'/);
   assert.match(deviceLab, /const spatialUI=createSpatialCartridgeControls\(THREE,g,side\)/);
   assert.match(deviceLab, /spatialButtonMeshes\.push\(\.\.\.spatialUI\.buttons\.map\(item=>item\.face\)\)/);
-  assert.match(deviceLab, /intersectObjects\(\[\.\.\.spatialButtonMeshes,\.\.\.interactiveScreens\],false\)/);
+  assert.match(deviceLab, /intersectObjects\(\[\.\.\.spatialWindowManager\.hitTargets,\.\.\.spatialButtonMeshes,\.\.\.interactiveScreens\],false\)/);
   assert.match(deviceLab, /if\(point\.cartridgeId\)\{openCartridgeFromScreen\(point\.cartridgeId\);return true;\}/);
   assert.match(spatial, /new THREE\.BoxGeometry\(0\.72, 0\.27, 0\.055\)/);
   assert.match(spatial, /new THREE\.MeshPhysicalMaterial/);
