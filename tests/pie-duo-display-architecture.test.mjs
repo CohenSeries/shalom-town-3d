@@ -66,7 +66,6 @@ test("Display mode and physical orientation are separate controls", () => {
   assert.match(deviceLab, /data-orient="portrait"/);
 });
 
-
 test("Focus mode keeps the companion panel on Pie OS Home while the selected panel runs the app", () => {
   assert.match(deviceLab, /Focus keeps the companion panel on Pie OS Home/);
   assert.match(deviceLab, /state\.appOpen&&\(state\.mode!=='focus'\|\|!left\)/);
@@ -83,7 +82,6 @@ test("Pie Duo device stage exposes keyboard-operable launch, navigation, and Hom
   assert.match(deviceLab, /stepLoadedCartridge\(event\.key==='ArrowRight'\?1:-1\)/);
 });
 
-
 test("The first Pie OS cartridge controls are real 3D meshes attached to both panel groups", async () => {
   const spatial = await readFile(new URL("../duo-lab/spatial-cartridge-controls.js", import.meta.url), "utf8");
   assert.match(deviceLab, /import \{createSpatialCartridgeControls\} from '\.\/spatial-cartridge-controls\.js'/);
@@ -97,7 +95,7 @@ test("The first Pie OS cartridge controls are real 3D meshes attached to both pa
   assert.match(spatial, /function setActive\(activeId, loadedIds = \[\]\)/);
   assert.equal((spatial.match(/id: '(?:universe|series|bible|cluster)'/g) || []).length, 4);
   assert.match(spatial, /function makeRaisedLabel\(THREE, text, material\)/);
-  assert.match(spatial, /new THREE\\.BoxGeometry\\(cell, cell, 0\\.012\\)/);
+  assert.match(spatial, /new THREE\.BoxGeometry\(cell, cell, 0\.012\)/);
   assert.match(spatial, /accessibleLabel/);
   assert.match(spatial, /label: 'SERIES'/);
   assert.match(spatial, /label: 'BIBLE'/);
